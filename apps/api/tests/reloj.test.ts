@@ -1,5 +1,9 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import request from "supertest";
+import express from "express";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createApp } from "../src/app";
 import { createFakeClock, systemClock, diaMadrid } from "../src/clock";
 import { openDb } from "../src/db/index";
@@ -77,6 +81,38 @@ describe("HU-103 Reloj simulable en Europe/Madrid", () => {
     const b = diaMadrid(T_NOV30_2330);
     expect(a).toBe("2026-11-30");
     expect(b).toBe("2026-11-30");
+  });
+
+  it("[HU-103] CA5 [borde] ningún .ts de domain/ lee el reloj del sistema", () => {
+    const dir = fileURLToPath(new URL("../src/domain/", import.meta.url));
+    const ficheros: string[] = [];
+    const recorrer = (d: string) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = join(d, e.name);
+        if (e.isDirectory()) recorrer(p);
+        else if (e.name.endsWith(".ts")) ficheros.push(p);
+      }
+    };
+    recorrer(dir);
+    const infractores = ficheros.filter((f) => {
+      const src = readFileSync(f, "utf8");
+      return src.includes("new Date(") || src.includes("Date.now(");
+    });
+    expect(infractores).toEqual([]);
+  });
+
+  it("[HU-103] CA6 [borde] un endpoint devuelve la hora del reloj simulado y cambia tras advance", async () => {
+    const clock = createFakeClock(T_NOV15_10);
+    const app = express();
+    app.locals.clock = clock;
+    app.get("/hora", (req, res) => {
+      res.json({ now: req.app.locals.clock.now().toISOString() });
+    });
+    const r1 = await request(app).get("/hora");
+    expect(r1.body.now).toBe("2026-11-15T09:00:00.000Z");
+    clock.advance(10 * 60_000);
+    const r2 = await request(app).get("/hora");
+    expect(r2.body.now).toBe("2026-11-15T09:10:00.000Z");
   });
 
   it("[HU-103] CA6 Inyección en la API", () => {
