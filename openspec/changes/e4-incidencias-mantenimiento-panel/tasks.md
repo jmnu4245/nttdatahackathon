@@ -2,14 +2,14 @@
 
 - [ ] 1.1 Modificar `apps/api/src/db/schema.sql`: tabla `incidencias(id TEXT PK, vehiculo_id TEXT FK vehiculos, usuario_id TEXT FK usuarios, tipo TEXT CHECK IN ('FRENOS','PINCHAZO','BATERIA','LUCES','CADENA','OTRO'), gravedad TEXT CHECK IN ('GRAVE','LEVE'), descripcion TEXT, estado TEXT CHECK IN ('ABIERTA','EN_REPARACION','RESUELTA'), creada_en TEXT, resuelta_en TEXT NULL)`; asegurar `prestamos.sin_cobro INTEGER NOT NULL DEFAULT 0` (definida por E3; añadir solo si no existe). Cubre HU-400 CA1.
 - [ ] 1.2 Modificar `apps/api/src/db/seed.ts` y `seed-data.ts`: `INCIDENCIAS` con `INC-001` (B-060, u2, FRENOS, GRAVE, "Freno trasero sin respuesta", ABIERTA, `2026-11-29T09:00:00Z`, `resuelta_en` null) insertada con `INSERT OR IGNORE` dentro de `seedDatabase` (nunca pisa el estado). Cubre HU-400 CA1-CA4.
-- [ ] 1.3 Tests `apps/api/test/incidencias-seed.test.ts` con nombres `[HU-400] CA1 ...` a `CA4`.
+- [ ] 1.3 Tests `apps/api/tests/incidencias-seed.test.ts` con nombres `[HU-400] CA1 ...` a `CA4`.
 
 ## 2. Dominio puro (HU-401, HU-402, HU-406, HU-408)
 
 - [ ] 2.1 Crear `apps/api/src/domain/incidencias.ts` (`now: Date`, sin BD): `type TipoIncidencia`, `type Gravedad`, `type EstadoIncidencia`; `gravedadDeTipo(tipo): Gravedad` (FRENOS/PINCHAZO GRAVE, resto LEVE); `validarDescripcion(d: unknown): string` (trim, 5-200; si no lanza `AppError('DESCRIPCION_INVALIDA', ...)` 422); `validarTipoAplicable(tipo, vehiculoTipo): void` (`BATERIA` solo `PATINETE`, si no `TIPO_NO_APLICABLE` 422). Cubre HU-401 CA3-CA9, CA13.
 - [ ] 2.2 En el mismo fichero: `esDuplicada(existentes: {tipo, estado}[], tipo): boolean` (`estado != 'RESUELTA'` y mismo tipo; se filtran usuario y vehículo en el repo); `superaLimiteDiario(creadasHoy: number): boolean` (`>= 5`); `inicioFinDiaMadrid(now): { desde: Date; hasta: Date }`; `esTransicionValida(origen, destino): boolean` (solo ABIERTA->EN_REPARACION y EN_REPARACION->RESUELTA). Cubre HU-402 CA1-CA13, HU-406 CA4.
 - [ ] 2.3 En el mismo fichero: `ordenarCola(items)` (GRAVE primero, `creadaEn` ASC, `id` ASC); `calcularDisponibilidad(disponibles: number, total: number, averiados: number): number` (1 decimal, `0` si denominador 0); `ventana7d(now): { desde: Date; hasta: Date }` (`now - 7*24h` a `now`, inclusiva). Cubre HU-405 CA4-CA6, HU-408 CA4-CA7, CA15.
-- [ ] 2.4 Tests `apps/api/test/domain/incidencias.test.ts` con nombres `[HU-401] CA5 ...`, etc.
+- [ ] 2.4 Tests `apps/api/tests/domain/incidencias.test.ts` con nombres `[HU-401] CA5 ...`, etc.
 
 ## 3. Repositorio (HU-401 a HU-408)
 
@@ -29,16 +29,16 @@
 - [ ] 5.2 En el mismo fichero: `PATCH /api/incidencias/:id` con zod `{ estado }`. Orden: `requireRole('OPERARIO')` (403); 404 `INCIDENCIA_NO_ENCONTRADA`; 422 `PARAMETRO_INVALIDO`; 409 `TRANSICION_INVALIDA` (incluye mismo estado). Al pasar a `RESUELTA`: `resueltaEn = now` (reloj inyectable `req.app.locals.clock`). Responde 200 con la incidencia. Cubre HU-406 CA1-CA10.
 - [ ] 5.3 En el mismo PATCH, al resolver y en la misma transacción: si el vehículo está `AVERIADO` y `!hayGravesSinResolver(db, vehiculoId)` -> `DISPONIBLE` (misma `estacion_id`); si `tipo = 'BATERIA'` -> `vehiculos.bateria = 100` (estado intacto); vehículos no `AVERIADO` no se tocan; `EN_REPARACION` no cambia vehículo ni batería. Cubre HU-407 CA1-CA12, HU-406 CA9.
 - [ ] 5.4 Registrar los routers en `apps/api/src/app.ts` (`createApp`) con el `errorHandler` de E0.
-- [ ] 5.5 Tests `apps/api/test/incidencias.test.ts`, `incidencias-efecto.test.ts`, `incidencias-cola.test.ts` (Supertest, reloj martes 1-dic-2026 09:10) con nombres `[HU-401] CA1 ...`.
+- [ ] 5.5 Tests `apps/api/tests/incidencias.test.ts`, `incidencias-efecto.test.ts`, `incidencias-cola.test.ts` (Supertest, reloj martes 1-dic-2026 09:10) con nombres `[HU-401] CA1 ...`.
 
 ## 6. API del panel (HU-408)
 
 - [ ] 6.1 Crear `apps/api/src/routes/panel.ts`: `GET /api/panel` con `requireRole('GESTOR')` (403 `ROL_NO_AUTORIZADO`). Responde 200 `{ disponibilidadPct: number, viajesHoy: number, ingresosHoyCent: number, incidenciasAbiertas: { total, grave, leve }, topEstaciones: { id, nombre, salidas }[] }`. Día natural y reglas según design.md decisión 13; reloj inyectable. Registrar en `createApp`. Cubre HU-408 CA1-CA17.
-- [ ] 6.2 Tests `apps/api/test/panel.test.ts` con nombres `[HU-408] CA1 ...` a `CA17` (fronteras 23:59/00:00 y 09:09/09:10).
+- [ ] 6.2 Tests `apps/api/tests/panel.test.ts` con nombres `[HU-408] CA1 ...` a `CA17` (fronteras 23:59/00:00 y 09:09/09:10).
 
 ## 7. Frontend (HU-409, HU-410)
 
 - [ ] 7.1 Crear `apps/web/src/components/FormularioIncidencia.tsx`: selector `tipo` y `textarea` `descripcion` con `<label>`, contador `n/200` visible, botón enviar; `BATERIA` solo si el vehículo es patinete; envía `POST /api/vehiculos/:id/incidencias`; mensaje distinto por `code` (`DESCRIPCION_INVALIDA`, `TIPO_NO_APLICABLE`, `INCIDENCIA_DUPLICADA`, `LIMITE_INCIDENCIAS`) en `apps/web/src/lib/mensajesError.ts`; confirmación y limpieza al éxito; si `gravedad = GRAVE` avisa de que el vehículo queda fuera de servicio; sin scroll horizontal en móvil. Cubre HU-409 CA1-CA7.
 - [ ] 7.2 Modificar ficha de vehículo (HU-004) y `PrestamoEnCurso` (HU-208): botón "Reportar incidencia" que abre `FormularioIncidencia` para ese vehículo. Cubre HU-409 CA8.
 - [ ] 7.3 Crear `apps/web/src/pages/PanelPage.tsx` (ruta `/panel`): para `GESTOR` muestra "Disponibilidad 100,0 %", "Viajes hoy", "Ingresos 0,00 €" (`formatEuros`), "Incidencias N (M grave)" y top con texto informativo si está vacío; para `OPERARIO` la cola (gravedad, vehículo, tipo, descripción, estado) con botones "Tomar" (-> `EN_REPARACION`) y "Resolver" (-> `RESUELTA`) vía `PATCH`; el gestor no ve botones; `USUARIO` o 403 `ROL_NO_AUTORIZADO` muestra mensaje de acceso no autorizado en castellano. Gravedad con texto, contraste 4,5:1, responsive. Cubre HU-410 CA1-CA9.
-- [ ] 7.4 Tests de componentes `apps/web/test/FormularioIncidencia.test.tsx` y `PanelPage.test.tsx` con nombres `[HU-409] CA1 ...`, `[HU-410] CA1 ...`.
+- [ ] 7.4 Tests de componentes `apps/web/tests/FormularioIncidencia.test.tsx` y `PanelPage.test.tsx` con nombres `[HU-409] CA1 ...`, `[HU-410] CA1 ...`.

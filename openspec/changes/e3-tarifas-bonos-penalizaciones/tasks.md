@@ -6,14 +6,14 @@
 - [ ] 1.4 En el mismo fichero: `bonoVigente(bonos: Bono[], instante: Date): Bono|null` (día en `Europe/Madrid`, `desde <= dia <= hasta`, inclusivo); `diaMadrid(d: Date): string`. Cubre HU-302 CA7-CA11, HU-303 CA5.
 - [ ] 1.5 Crear `apps/api/src/domain/penalizaciones.ts` (puro): `calcularBloqueo(excesos: Date[]): Date|null` (ultimo = máximo; `n` = excesos con `>= ultimo - 30*24h`; `n >= 2` -> `ultimo + 7*24h`, si no `null`), `contarExcesos30d(excesos: Date[], now: Date): number`. Cubre HU-305 CA1, CA4-CA9.
 - [ ] 1.6 Crear `apps/api/src/domain/bonos.ts` (puro): `calcularHasta(desde: string): string` (+29 días calendario), `solapa(a: {desde,hasta}, b: {desde,hasta}): boolean`, `validarContratacion(ctx: { hoy: string; tipo: unknown; desde: unknown; existentes: Bono[] }): { tipo; desde; hasta }` lanza `AppError` en orden `PARAMETRO_INVALIDO` (422), `FECHA_NO_PERMITIDA` (422, `desde < hoy`), `BONO_YA_ACTIVO` (409). Cubre HU-306 CA1-CA8, CA11-CA13.
-- [ ] 1.7 Tests `apps/api/test/domain/tarifas.test.ts`, `penalizaciones.test.ts`, `bonos.test.ts` con nombres `[HU-301] CA3 ...`.
+- [ ] 1.7 Tests `apps/api/tests/domain/tarifas.test.ts`, `penalizaciones.test.ts`, `bonos.test.ts` con nombres `[HU-301] CA3 ...`.
 
 ## 2. Repositorio y semilla (HU-300; issue #11)
 
 - [ ] 2.1 Crear `apps/api/src/repo/bonos.ts`: `bonosDeUsuario(db, usuarioId): Bono[]`, `crearBono(db, usuarioId, tipo, desde, hasta): Bono`. Cubre HU-306 CA1.
 - [ ] 2.2 Crear `apps/api/src/repo/cobros.ts`: `pagadoHoyCent(db, usuarioId, now): number` (suma `importe_cent` de `FINALIZADO` con `fin` en el día Madrid de `now`, sin recargo), `excesosDeUsuario(db, usuarioId): Date[]` (`fin` de préstamos `excedido = 1` `FINALIZADO`, más el instante de detección de los `EN_CURSO` marcados), `guardarBloqueo(db, usuarioId, hasta: Date): void` (`bloqueado_hasta = max(actual, hasta)`). Cubre HU-303 CA5, CA6, HU-305 CA6-CA8.
 - [ ] 2.3 Modificar `apps/api/src/db/seed.ts`: bono PLUS de u2 (2026-11-15..2026-12-14), bono BASICO de u3 (2026-11-01..2026-11-30); dos préstamos `FINALIZADO` de u3 en B-001 (2026-11-02 10:00-14:30 Madrid) y B-002 (2026-11-20 10:00-14:30 Madrid), `excedido = 1`, `minutos = 270`, `importe_cent = 0`, `recargo_cent = 500`, `bono_aplicado = 'BASICO'`; `usuarios.bloqueado_hasta` de u3 = 2026-11-27 14:30 Madrid (`2026-11-27T13:30:00.000Z`). IDs fijos con `INSERT OR IGNORE`; sin duplicados al repetir `npm run seed`; u1, u4, u5 sin bonos ni excedidos. Cubre HU-300 CA1-CA6.
-- [ ] 2.4 Test `apps/api/test/seed-e3.test.ts` (`[HU-300] CA1 ...` a CA6).
+- [ ] 2.4 Test `apps/api/tests/seed-e3.test.ts` (`[HU-300] CA1 ...` a CA6).
 
 ## 3. API REST (HU-301 a HU-307; issues #12-#18)
 
@@ -23,11 +23,11 @@
 - [ ] 3.4 Crear `apps/api/src/routes/bonos.ts`: `POST /api/usuarios/:id/bonos` (`requireUser`; cuerpo zod `{ tipo: 'BASICO'|'PLUS', desde: 'YYYY-MM-DD' }`). Orden: 422 `USUARIO_NO_ENCONTRADO` (cabecera), 403 `NO_ES_TITULAR`, 422 `PARAMETRO_INVALIDO`, 422 `FECHA_NO_PERMITIDA`, 409 `BONO_YA_ACTIVO`. Éxito 201 `{ id, usuarioId, tipo, desde, hasta }`. Errores sin efectos. Cubre HU-306 CA1-CA14.
 - [ ] 3.5 Crear `apps/api/src/routes/cuenta.ts`: `GET /api/usuarios/:id/cuenta` (`requireUser`; 422 `USUARIO_NO_ENCONTRADO`, 403 `NO_ES_TITULAR` primero, incluso con `:id` inexistente). Respuesta 200 con el cuerpo del `design.md` (decisión 10): `bono` vigente hoy o `null`, `viajeEnCurso`, `bloqueo {hasta}` si `bloqueado_hasta > now`, `pagadoHoyCent`, `topeDiarioCent = 600`, `excesos30dias`, `historial` (solo `FINALIZADO`, `inicio` DESC, con `totalCent`). Cubre HU-307 CA1-CA14.
 - [ ] 3.6 Registrar los routers en `apps/api/src/app.ts` (`createApp`) reutilizando `errorHandler` de E0.
-- [ ] 3.7 Tests Supertest `apps/api/test/tarifas.test.ts`, `bonos.test.ts`, `bloqueo.test.ts`, `cuenta.test.ts` con `createFakeClock` (martes 2026-12-01) y semilla de E1/E3: un test por CA (`it('[HU-306] CA4 ...')`).
+- [ ] 3.7 Tests Supertest `apps/api/tests/tarifas.test.ts`, `bonos.test.ts`, `bloqueo.test.ts`, `cuenta.test.ts` con `createFakeClock` (martes 2026-12-01) y semilla de E1/E3: un test por CA (`it('[HU-306] CA4 ...')`).
 
 ## 4. Frontend (HU-308, HU-309; issues #19, #20)
 
 - [ ] 4.1 Ampliar `apps/web/src/lib/mensajesError.ts` con `FECHA_NO_PERMITIDA` y `BONO_YA_ACTIVO` (se prefiere el `message` de la API). Cubre HU-309 CA3, CA4.
 - [ ] 4.2 Crear `apps/web/src/pages/MiCuentaPage.tsx` (ruta `/cuenta`, enlace en `Header.tsx`): `GET /api/usuarios/:id/cuenta` con `apiFetch`; título "Mi cuenta · {nombre}"; "Bono: ninguno" o tipo y fechas; "Hoy has pagado X de 6,00 € (tope diario)"; aviso de excesos (0 oculto; 1 "Llevas 1 exceso de uso en los últimos 30 días. Al segundo: 7 días bloqueada."; N>=2 sin bloqueo "Llevas N excesos de uso en los últimos 30 días."; con bloqueo se sustituye por aviso con fecha fin en Madrid); viaje en curso (código y vehículo); historial más reciente primero con código, vehículo, ruta, fecha, duración e importe `1,00 €`; mensaje de historial vacío. Castellano, responsive, labels. Cubre HU-308 CA1-CA12.
 - [ ] 4.3 Crear `apps/web/src/components/ContratarBono.tsx` y montarlo en `MiCuentaPage.tsx`: botón "Contratar bono" (siempre disponible, también con bono vigente) -> formulario con `<label>` + `<select>` de tipo (`BASICO` "5 € / 30 días", `PLUS` "9 € / 30 días") y `<label>` + `<input type="date">` (`min` y valor por defecto = hoy); confirma con `POST /api/usuarios/:id/bonos`; en éxito recarga la cuenta; en error muestra el `message` de la API. Cubre HU-309 CA1-CA5.
-- [ ] 4.4 Tests de componentes `apps/web/test/MiCuentaPage.test.tsx`, `ContratarBono.test.tsx` con nombres `[HU-308] CA4 ...` y `[HU-309] CA2 ...`.
+- [ ] 4.4 Tests de componentes `apps/web/tests/MiCuentaPage.test.tsx`, `ContratarBono.test.tsx` con nombres `[HU-308] CA4 ...` y `[HU-309] CA2 ...`.

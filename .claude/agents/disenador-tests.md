@@ -7,7 +7,7 @@ skills:
   - test-conventions
 hooks:
   PreToolUse:
-    # First tool call: snapshot of pre-existing changes (brief, requirements copied from origin/main).
+    # First tool call: snapshot of pre-existing changes (e.g. the brief).
     - matcher: "*"
       hooks:
         - type: command

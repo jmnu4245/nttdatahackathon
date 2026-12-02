@@ -9,7 +9,6 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 ## 2026-12-02 · Tests antes de implementar, desde la spec
 - **Decisión:** `disenador-tests` escribe los tests a partir del encargo, la historia, la spec y la épica, **sin leer el código**. Al terminar quedan en rojo. El implementador los pone en verde.
 - **Por qué:** quien escribe el código no lo valida (revisión independiente). Los tests trazan a los criterios de aceptación: `it("[HU-XXX] CAn …")` (ver la entrada de alineación con `design.md`).
-- **Pendiente:** decidir cómo se verifican los propios tests. De momento no hay puerta humana en este paso.
 
 ## 2026-12-02 · Guardarraíles de disenador-tests: reglas impuestas, no pedidas
 - **Decisión:** tres líneas de defensa:
@@ -43,5 +42,46 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 - Las instrucciones de agentes y skills se escriben en **inglés**. La documentación del equipo y las evidencias, en español.
 
 ## 2026-12-02 · Los requisitos se leen de origin/main
+- **Sustituida el 2026-12-02:** los requisitos ya están en main.
 - **Decisión:** las épicas, las historias y los changes se leen con `git fetch origin` y `git show origin/main:<ruta>`. En `main` local no están. El coordinador copia al árbol del agente los que este necesite.
 - **Por qué:** el equipo publica los requisitos en `origin/main`. Leer `main` local da ficheros que no existen o que están desactualizados.
+
+## 2026-12-02 · Coordinador = sesión principal
+- **Decisión:** el coordinador se ejecuta con `/ciclo` y `/cambio`; `.claude/agents/coordinador.md` es su definición y nunca se lanza como subagente.
+- **Por qué:** solo la sesión principal puede lanzar subagentes y parar en las puertas.
+- **Quién la aplica:** coordinador.
+
+## 2026-12-02 · Revisor como QA independiente
+- **Decisión:** un agente nuevo, `revisor` (sonnet, sin Write/Edit), da `APTO` / `NO APTO` con el origen del fallo y un informe de seguridad. El coordinador guarda su informe en `docs/evidencias/qa/`.
+- **Por qué:** quien escribe el código no lo valida.
+- **Quién la aplica:** coordinador, revisor.
+
+## 2026-12-02 · Diseñador e implementador en paralelo
+- **Decisión:** se lanzan a la vez desde el mismo encargo. El implementador nunca lee los tests: solo los ejecuta si ya existen. Los tests se integran con `git cherry-pick` del commit del diseñador. El revisor actúa por unidad (change) cuando todas sus tareas están en `[x]`.
+- **Por qué:** son dos lecturas independientes de la spec.
+- **Quién la aplica:** coordinador.
+
+## 2026-12-02 · Topes
+- **Decisión:** 2 vueltas del revisor; el implementador, hasta 3 intentos (haiku, haiku, sonnet); el resto, 2 reintentos. Después decide una persona.
+- **Por qué:** según el hint del evento, Haiku cuesta ~20 veces menos que Sonnet; un segundo intento con Haiku compensa si acierta más a menudo que el cociente de precios (H/S). Lo verificamos con el coste real de budget.js y la tabla de modelo por tarea de los informes QA; si el coste real es mucho más parecido, se revisa.
+- **Quién la aplica:** coordinador.
+
+## 2026-12-02 · Registro de puertas
+- **Decisión:** solo el coordinador escribe en `docs/evidencias/puertas.md`, y solo después de que una persona lo apruebe explícitamente en el chat. Ningún subagente lo edita.
+- **Por qué:** la decisión es humana; la escritura no tiene por qué serlo.
+- **Quién la aplica:** coordinador.
+
+## 2026-12-02 · Esquema oficial
+- **Decisión:** el esquema oficial es `docs/evidencias/sistema-agentes.drawio` (con los PNG en la raíz). El diagrama recoge solo la estructura (roles, flujo, contratos, puertas). Los hooks, las skills y los ficheros concretos van en `docs/evidencias/sistema-agentes.md` y en la definición de cada agente.
+- **Por qué:** así el diagrama no se queda viejo con cada cambio.
+- **Quién la aplica:** todo el equipo.
+
+## 2026-12-02 · Carpeta de tests
+- **Decisión:** siempre `apps/<ws>/tests/` (en plural). Los `tasks.md` de E0–E4 decían `test/`; se corrigieron solo las rutas, sin cambio de comportamiento ni nueva P2.
+- **Por qué:** coherencia con el hook del diseñador y con `test-conventions`.
+- **Quién la aplica:** autor-specs, disenador-tests.
+
+## 2026-12-02 · Skills sin symlinks
+- **Decisión:** `.claude/skills/openspec*` son copias de `.agents/skills/`. Si alguien ejecuta `openspec update`, debe volver a copiar las 7 carpetas.
+- **Por qué:** los symlinks no funcionan en Windows ni en NTFS desde Linux.
+- **Quién la aplica:** todo el equipo.

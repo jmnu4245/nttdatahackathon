@@ -15,7 +15,7 @@
 // Auto-commit: when the verdict is OK and the agent ran in its own linked worktree,
 // commits exactly the files listed in the verdict (git add -- <files>, never -A) on the
 // worktree's branch, with the message "[<HU-XXX or Tarea-N>] tests: <Tarea-N>". The
-// coordinator then integrates with `git merge --ff-only <worktree branch>`.
+// coordinator then integrates it with `git cherry-pick <sha>`.
 // Never commits on REJECT/ERROR, nor in the main working tree (git-dir == git-common-dir).
 // The outcome is appended to the verdict file as "commit: <sha>", "commit: skipped (...)"
 // or "commit: ERROR <reason>"; a failed commit never changes the verdict.

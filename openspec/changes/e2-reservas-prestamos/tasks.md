@@ -3,7 +3,7 @@
 - [ ] 1.1 Modificar `apps/api/src/db/schema.sql`: tablas `reservas` y `prestamos` (ver design.md), `UNIQUE(codigo)`, y columna `usuarios.bloqueado_hasta TEXT NULL` si no existe. Cubre HU-201 CA3.
 - [ ] 1.2 Crear `apps/api/src/domain/prestamos.ts` (funciones puras, `now: Date`): `dentroDeHorario(now): boolean` (07:00:00-22:00:00 inclusivo, Madrid); `validarAcceso(ctx: { now; vehiculo; usuarioId; bloqueado: boolean; tieneActivo: boolean; reservaPropia: Reserva|null; accion: 'reservar'|'desbloquear' }): void` que lanza `AppError` en orden R1 `FUERA_DE_SERVICIO`, R2 `VEHICULO_NO_DISPONIBLE`, R3 `USUARIO_BLOQUEADO`, R4 `PRESTAMO_ACTIVO`, R5 `BATERIA_INSUFICIENTE`, R6 `RESERVA_CADUCADA` (todos 409 `{ code, message }` en castellano); `generarCodigo(rnd): string` (`/^BC-[A-Z0-9]{4}$/`). Cubre HU-200 CA3-CA8, CA13-CA18, CA20, CA21, HU-201 CA7-CA19, HU-202 CA1-CA6.
 - [ ] 1.3 En el mismo fichero: `calcularMinutos(inicio: Date, fin: Date): number` (`ceil(ms/60000)`), `esExcedido(inicio, fin, yaExcedido: boolean): boolean` (`> 4 h` en ms, 4 h exactas no), `bateriaTrasViaje(tipo, bateria: number|null, minutos: number): number|null` (`max(0, b - floor(minutos/3))`, null si bici). Cubre HU-204 CA2-CA4, HU-205 CA1-CA7, HU-206 CA1-CA5.
-- [ ] 1.4 Tests `apps/api/test/domain/prestamos.test.ts` con nombres `[HU-202] CA1 ...`, etc.
+- [ ] 1.4 Tests `apps/api/tests/domain/prestamos.test.ts` con nombres `[HU-202] CA1 ...`, etc.
 
 ## 2. Repositorio (HU-200, HU-201, HU-203, HU-204)
 
@@ -18,11 +18,11 @@
 - [ ] 3.4 En el mismo fichero: `GET /api/prestamos/en-curso` (`requireUser`) -> préstamo `EN_CURSO` del usuario o `204`/`null` según convención de E1 (se fija 200 `null`); incluye `excedido`. Soporte de HU-208 CA1, CA5, CA7.
 - [ ] 3.5 Crear `apps/api/src/routes/mantenimiento.ts`: `POST /api/mantenimiento/ejecutar` -> usa `req.app.locals.clock.now()`, `caducarReservas` (reserva `CADUCADA`, vehículo `DISPONIBLE`) y `marcarExcedidos`; responde 200 `{ reservasCaducadas: number, prestamosExcedidos: number }`; idempotente. Cubre HU-203 CA1-CA10, HU-206 CA6-CA8, CA10.
 - [ ] 3.6 Registrar los routers en `apps/api/src/app.ts` (`createApp`) reutilizando `errorHandler` de E0.
-- [ ] 3.7 Tests Supertest `apps/api/test/reservas.test.ts`, `desbloqueo.test.ts`, `precedencia.test.ts`, `devolucion.test.ts`, `bateria.test.ts`, `mantenimiento.test.ts`, `excedidos.test.ts`: un test por CA (`it('[HU-201] CA7 ...')`) con `createFakeClock`, semilla de E1 en BD en memoria; estados ST-07 llena y usuario bloqueado preparados en el test.
+- [ ] 3.7 Tests Supertest `apps/api/tests/reservas.test.ts`, `desbloqueo.test.ts`, `precedencia.test.ts`, `devolucion.test.ts`, `bateria.test.ts`, `mantenimiento.test.ts`, `excedidos.test.ts`: un test por CA (`it('[HU-201] CA7 ...')`) con `createFakeClock`, semilla de E1 en BD en memoria; estados ST-07 llena y usuario bloqueado preparados en el test.
 
 ## 4. Frontend (HU-207, HU-208)
 
 - [ ] 4.1 Crear `apps/web/src/lib/mensajesError.ts`: `mensajeError(code: string, fallback?: string): string` con texto específico en castellano para FUERA_DE_SERVICIO, VEHICULO_NO_DISPONIBLE, USUARIO_BLOQUEADO, PRESTAMO_ACTIVO, BATERIA_INSUFICIENTE, RESERVA_CADUCADA, NO_ES_TITULAR, ESTACION_NO_OPERATIVA, ESTACION_LLENA. Cubre HU-207 CA4, HU-208 CA4.
 - [ ] 4.2 Crear `apps/web/src/components/AccionesVehiculo.tsx` y usarlo en la ficha de estación (`EstacionPage.tsx`): botones "Reservar 10 min" y "Desbloquear" (con `aria-label`), llamadas con `apiFetch` (`X-User-Id`), muestra expiración, código `BC-XXXX`, error por `code`, aviso de batería según `reservable`/`bateriaBaja`, deshabilitado si no DISPONIBLE salvo reserva propia. Cubre HU-207 CA1-CA9.
 - [ ] 4.3 Crear `apps/web/src/components/PrestamoEnCurso.tsx` y montarlo en `components/Header.tsx` o página principal: carga `GET /api/prestamos/en-curso`, muestra código, vehículo, origen, cronómetro y aviso "excedido" si > 4 h; `<label>` + `<select>` de estaciones (marca llena/inactiva sin deshabilitar); "Devolver" -> `POST /api/prestamos/:id/devolver`; muestra minutos al finalizar y errores por `code`. No se renderiza sin préstamo. Cubre HU-208 CA1-CA8.
-- [ ] 4.4 Tests de componentes `apps/web/test/*.test.tsx` con nombres `[HU-207] CA4 ...` y `[HU-208] CA4 ...`.
+- [ ] 4.4 Tests de componentes `apps/web/tests/*.test.tsx` con nombres `[HU-207] CA4 ...` y `[HU-208] CA4 ...`.
