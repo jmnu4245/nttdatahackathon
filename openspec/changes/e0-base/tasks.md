@@ -1,7 +1,7 @@
 ## 1. Monorepo (HU-100)
 
 - [x] 1.1 Crear `/package.json` raíz con `"workspaces": ["apps/*","packages/*"]` y scripts `dev` (`npm run dev --workspaces --if-present`), `test`, `build` (igual patrón) y `seed` (`npm run seed -w apps/api`). Cubre HU-100 CA4, CA3.
-- [ ] 1.2 Crear `/apps/api/package.json`, `tsconfig.json` (strict), `src/server.ts` (escucha 3001, `createApp()`), scripts `dev` (tsx watch), `build`, `test` (vitest), `seed` (`tsx src/db/seed.ts`; solo crea esquema en E0, datos en HU-001). Deps: express, better-sqlite3, zod. Cubre HU-100 CA1, CA3.
+- [x] 1.2 Crear `/apps/api/package.json`, `tsconfig.json` (strict), `src/server.ts` (escucha 3001, `createApp()`), scripts `dev` (tsx watch), `build`, `test` (vitest), `seed` (`tsx src/db/seed.ts`; solo crea esquema en E0, datos en HU-001). Deps: express, better-sqlite3, zod. Cubre HU-100 CA1, CA3.
 - [ ] 1.3 Crear `/apps/api/src/db/index.ts`: `openDb(path = 'apps/api/data/bicicampus.db'): Database` (crea directorio, aplica esquema `usuarios`); `/.gitignore` ignora `apps/api/data/*.db`. Sin servicios externos. Cubre HU-100 CA2.
 - [ ] 1.4 Crear `/apps/web` (Vite react-ts) con `vite.config.ts` puerto 5173 y proxy `/api` a `http://localhost:3001`; script `test` con vitest. Cubre HU-100 CA1.
 
