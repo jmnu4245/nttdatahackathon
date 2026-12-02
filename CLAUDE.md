@@ -7,8 +7,8 @@ Guía compartida para personas y subagentes. Trabajamos en **castellano**.
 - `docs/decisiones.md`: decisiones cerradas de producto y contrato técnico. **Prevalecen** sobre textos antiguos en `docs/historias/` o `docs/plan/`.
 - `docs/historias/HU-XXX.md` y `docs/plan/E*-plan.md`: historias de usuario con criterios Gherkin y orden de ejecución.
 - `openspec/specs/`: especificación viva. `openspec/changes/e<N>-<slug>/`: changes activos (agrupados por épica).
-- `docs/evidencias/puertas.md`: registro de puertas humanas (`P1`, `P2`, `P3`, `PC`). **Solo lo editan personas.**
-- `docs/evidencias/sistema-agentes.drawio.xml`: arquitectura del sistema de agentes y contratos.
+- `docs/evidencias/puertas.md`: registro de puertas humanas (`P1`, `P2`, `P3`, `PC`). **Lo escribe solo el coordinador tras la aprobación explícita de una persona; ningún subagente lo edita.**
+- `docs/evidencias/sistema-agentes.drawio`: diagrama oficial del sistema de agentes (pestañas «Flujo principal» y «Cambios de requisitos»). Detalle de agentes y contratos en `docs/evidencias/sistema-agentes.md`.
 - `.claude/hints/`: stack, estándares, seguridad y flujo de GitHub.
 
 ## Convenciones e IDs
@@ -28,5 +28,5 @@ Guía compartida para personas y subagentes. Trabajamos en **castellano**.
 ## Reglas comunes de todos los subagentes
 - Reciben **RUTAS**, nunca contenido pegado.
 - Ante ambigüedad o falta de aprobación en `docs/evidencias/puertas.md`: responder `BLOQUEADO: <motivo>` y parar.
-- Máximo 2 reintentos ante fallos técnicos; si persiste, parar y explicar el fallo.
+- Topes: 2 vueltas de corrección del revisor y hasta 3 intentos del implementador (haiku, haiku, sonnet); el resto, 2 reintentos. Si persiste, parar y explicar el fallo.
 - Respetar estrictamente las `tools:` y los `hooks:` del frontmatter de cada agente (no tocar `.claude/settings.json` ni `.claude/hooks/**`).

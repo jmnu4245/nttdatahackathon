@@ -46,7 +46,7 @@
         <mxCell id="v14" value="&lt;b&gt;Diseñador de tests&lt;/b&gt; · sonnet&lt;br&gt;tests desde la spec, sin ver el código&lt;br&gt;(worktree propio · deben fallar)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="240" y="1070" width="260" height="75" as="geometry" />
         </mxCell>
-        <mxCell id="v15" value="&lt;b&gt;Implementador&lt;/b&gt; · haiku (sonnet si falla)&lt;br&gt;una tarea · código hasta poner&lt;br&gt;los tests en verde, sin leerlos" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+        <mxCell id="v15" value="&lt;b&gt;Implementador&lt;/b&gt; · haiku (sonnet al 2.º fallo)&lt;br&gt;una tarea · código hasta poner&lt;br&gt;los tests en verde, sin leerlos" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="630" y="1100" width="260" height="75" as="geometry" />
         </mxCell>
         <mxCell id="v16" value="apps/&amp;lt;ws&amp;gt;/tests/*.test.ts&lt;br&gt;«[HU-XXX] CAn …» + Tarea-N.tests.md" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
@@ -64,7 +64,7 @@
         <mxCell id="v20" value="&lt;b&gt;Documentador&lt;/b&gt; · haiku&lt;br&gt;modo C: openspec archive · CHANGELOG&lt;br&gt;trazabilidad · PR «Closes #n»" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="360" y="1365" width="260" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="v21" value="&lt;b&gt;Puerta 3&lt;/b&gt; · persona&lt;br&gt;push + revisar PR&lt;br&gt;CI en verde → merge" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+        <mxCell id="v21" value="&lt;b&gt;Puerta 3&lt;/b&gt; · persona&lt;br&gt;revisar PR&lt;br&gt;CI en verde → merge" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="380" y="1455" width="220" height="100" as="geometry" />
         </mxCell>
         <mxCell id="v22" value="main" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
@@ -241,7 +241,7 @@
         <mxCell id="v11" value="&lt;b&gt;Puerta 2&lt;/b&gt; · persona" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="390" y="945" width="200" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="v12" value="&lt;b&gt;Flujo normal&lt;/b&gt; (página 1) · /ciclo&lt;br&gt;los tests se actualizan primero → implementador&lt;br&gt;→ revisor → documentador → Puerta 3 → main" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;dashed=1;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+        <mxCell id="v12" value="&lt;b&gt;Flujo normal&lt;/b&gt; (página 1) · /ciclo&lt;br&gt;diseñador de tests e implementador en paralelo&lt;br&gt;→ revisor → documentador → Puerta 3 → main" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;dashed=1;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
           <mxGeometry x="340" y="1065" width="300" height="70" as="geometry" />
         </mxCell>
         <mxCell id="v13" value="docs/evidencias/cambios-requisitos.md&lt;br&gt;qué se rompió · qué se rehízo · coste real" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
