@@ -37,6 +37,11 @@ const baseName = path.basename(relNoExt);
 const appDir = path.join(ROOT, 'apps', appName);
 
 const candidates = [
+  path.join(appDir, 'test', `${relNoExt}.test.ts`),
+  path.join(appDir, 'test', `${relNoExt}.test.tsx`),
+  path.join(appDir, 'test', `${relNoExt}.spec.ts`),
+  path.join(appDir, 'test', `${baseName}.test.ts`),
+  path.join(appDir, 'test', `${baseName}.test.tsx`),
   path.join(appDir, 'tests', `${relNoExt}.test.ts`),
   path.join(appDir, 'tests', `${relNoExt}.test.tsx`),
   path.join(appDir, 'tests', `${relNoExt}.spec.ts`),
