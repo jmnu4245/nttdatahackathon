@@ -17,7 +17,7 @@
 - [ ] 3.1 Crear `/apps/api/src/clock.ts`: `type Clock = { now(): Date }`, `systemClock: Clock`, `createFakeClock(start: Date): Clock & { advance(ms: number): void; set(d: Date): void }`, `diaMadrid(now: Date): string` (`YYYY-MM-DD`, `Europe/Madrid`). Cubre HU-103 CA1-CA4.
 - [ ] 3.2 Crear `/apps/api/src/app.ts`: `createApp(opts?: { clock?: Clock; db?: Database }): Express` con `clock` por defecto `systemClock`, expuesto en `app.locals.clock`; los handlers llaman `req.app.locals.clock.now()` y pasan `now` al dominio. Cubre HU-103 CA6.
 - [ ] 3.3 Crear la carpeta `/apps/api/src/domain/` donde toda función dependiente del tiempo recibe `now: Date` y no usa `new Date()` ni `Date.now()` (añadir regla ESLint o test que haga grep en `src/domain`). Cubre HU-103 CA5.
-- [ ] 3.4 Tests `/apps/api/tests/reloj.test.ts`: `[HU-103] CA1`..`CA6` (CA4 con `process.env.TZ` distinto, instante 2026-11-30T23:30 Madrid da `2026-11-30`; CA6 con ruta de prueba que devuelve `clock.now()`).
+- [x] 3.4 Tests `/apps/api/tests/reloj.test.ts`: `[HU-103] CA1`..`CA6` (CA4 con `process.env.TZ` distinto, instante 2026-11-30T23:30 Madrid da `2026-11-30`; CA6 con ruta de prueba que devuelve `clock.now()`).
 
 ## 4. Usuarios y X-User-Id (HU-101)
 
