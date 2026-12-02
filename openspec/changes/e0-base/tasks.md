@@ -35,4 +35,4 @@
 
 ## 6. Cierre
 
-- [ ] 6.1 Verificar `npm run build` y `npm test` en raíz en verde, y que cada test lleva `[HU-XXX] CAn` en el nombre.
+- [x] 6.1 Verificar `npm run build` y `npm test` en raíz en verde, y que cada test lleva `[HU-XXX] CAn` en el nombre.
