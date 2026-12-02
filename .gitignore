@@ -8,6 +8,7 @@ coverage/
 *.db
 *.db-journal
 apps/api/data/
+apps/api/data/*.db
 .DS_Store
 .vscode/
 .idea/
