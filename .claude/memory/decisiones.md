@@ -8,7 +8,7 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 
 ## 2026-12-02 · Tests antes de implementar, desde la spec
 - **Decisión:** `disenador-tests` escribe los tests a partir del encargo, la historia, la spec y la épica, **sin leer el código**. Al terminar quedan en rojo. El implementador los pone en verde.
-- **Por qué:** quien escribe el código no lo valida (revisión independiente). Los tests trazan a los escenarios: `describe("US-n / Ek …")`.
+- **Por qué:** quien escribe el código no lo valida (revisión independiente). Los tests trazan a los criterios de aceptación: `it("[HU-XXX] CAn …")` (ver la entrada de alineación con `design.md`).
 - **Pendiente:** decidir cómo se verifican los propios tests. De momento no hay puerta humana en este paso.
 
 ## 2026-12-02 · Guardarraíles de disenador-tests: reglas impuestas, no pedidas
@@ -27,10 +27,17 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 - **Utilidades de test:** van solo en `apps/<ws>/tests/`, nunca en `src/`. Así el bloqueo de lectura no necesita más excepciones que `*.test.*`.
 - **Regla:** nunca ejecutar el sistema con `--dangerously-skip-permissions`.
 
-## 2026-12-02 · Contrato técnico de testabilidad (propuesta, a validar con quien diseñe el implementador)
-- **Decisión:** la API expone `createApp({ db, now })`, con `now: () => Date`, y `createDb(path)` acepta `":memory:"`. Las reglas de negocio van en `apps/api/src/domain/**` como funciones puras con `now: Date`.
-- **Por qué:** los tests se escriben antes que el código, así que tienen que saber cómo se construye la app. El reloj inyectado es obligatorio por los estándares (caducidad de 10 min, excesos de 4 h).
-- **Dónde:** skill `.claude/skills/test-conventions`. La deben cargar el implementador y el diseñador de tests.
+## 2026-12-02 · Contrato técnico de testabilidad (resuelto: manda `e0-base/design.md`)
+- **Decisión:** la propuesta inicial queda sustituida por el contrato de `openspec/changes/e0-base/design.md` y `tasks.md` (1.3, 3.1, 3.2):
+  - `createApp(opts?: { clock?: Clock; db?: Database }): Express` en `apps/api/src/app.ts`.
+  - `type Clock = { now(): Date }` y `createFakeClock(start)` con `advance(ms)` y `set(date)` en `apps/api/src/clock.ts`. Lo crea el implementador; los tests lo importan de `../src/clock`.
+  - `openDb(path)` en `apps/api/src/db/index.ts`. Los tests usan `":memory:"` e insertan ellos los datos (p. ej. los 5 usuarios semilla).
+  - El tiempo se simula con `clock.advance(...)` o `clock.set(...)`, nunca con esperas ni con el reloj real.
+  - Las reglas de negocio van en `apps/api/src/domain/**` como funciones puras con `now: Date`.
+  - Nombres: `it("[HU-XXX] CAn <título>")`, un `it` por criterio; bordes `[HU-XXX] CAn [borde] …`; `describe("HU-XXX <título>")` opcional.
+  - Tests y helpers solo en `apps/<ws>/tests/`.
+- **Por qué:** los tests se escriben antes que el código, así que tienen que saber cómo se construye la app, y el coordinador comprueba los nombres con `Grep`. Si hay conflicto, mandan `design.md`/`tasks.md` y después `docs/decisiones.md`.
+- **Dónde:** skill `.claude/skills/test-conventions` y `.claude/agents/disenador-tests.md`.
 
 ## 2026-12-02 · Idioma
 - Las instrucciones de agentes y skills se escriben en **inglés**. La documentación del equipo y las evidencias, en español.
