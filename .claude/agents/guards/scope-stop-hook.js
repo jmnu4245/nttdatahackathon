@@ -12,6 +12,14 @@
 //   .claude/scratchpad/verify-scope/latest-<agent>.txt   copy of the last run; also the only
 //                                                       file when no Tarea-<N> can be derived
 //
+// Auto-commit: when the verdict is OK and the agent ran in its own linked worktree,
+// commits exactly the files listed in the verdict (git add -- <files>, never -A) on the
+// worktree's branch, with the message "[<HU-XXX or Tarea-N>] tests: <Tarea-N>". The
+// coordinator then integrates with `git merge --ff-only <worktree branch>`.
+// Never commits on REJECT/ERROR, nor in the main working tree (git-dir == git-common-dir).
+// The outcome is appended to the verdict file as "commit: <sha>", "commit: skipped (...)"
+// or "commit: ERROR <reason>"; a failed commit never changes the verdict.
+//
 // Hooks bypass the permission system, so this needs no allow rule in settings.json.
 // The agent itself cannot forge the verdict: its Write/Edit hook only allows test files.
 // It always exits 0: it reports, it never blocks the agent from stopping
@@ -21,6 +29,37 @@ const path = require('node:path');
 const { verifyScope, formatVerdict, git } = require('./verify-scope.js');
 
 const agent = process.argv[2];
+
+/** HU id from the brief's "Historia:" line (docs/encargos/Tarea-N.md), or null. */
+function storyOf(workDir, taskId) {
+  try {
+    const brief = fs.readFileSync(path.join(workDir, 'docs', 'encargos', `${taskId}.md`), 'utf8');
+    const m = brief.match(/^\s*-?\s*Historia:.*?\b(HU-\d+)\b/m);
+    return m ? m[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Commits r.files on the agent's worktree branch. Returns the "commit: ..." line. */
+function commitAccepted(r, taskId) {
+  const gitDir = path.resolve(r.dir, git(r.dir, 'rev-parse', '--git-dir').trim());
+  const commonDir = path.resolve(r.dir, git(r.dir, 'rev-parse', '--git-common-dir').trim());
+  if (gitDir === commonDir) return 'commit: skipped (main working tree, verdict only)';
+  if (r.files.length === 0) return 'commit: skipped (no changes)';
+  const files = r.files.map(({ file }) => file);
+  const task = taskId ?? 'Tarea-desconocida';
+  const message = `[${(taskId && storyOf(r.dir, taskId)) || task}] tests: ${task}`;
+  try {
+    git(r.dir, 'add', '--', ...files);
+    // --only: commit just these paths even if something else is staged in the index.
+    git(r.dir, 'commit', '--only', '-m', message, '--', ...files);
+    return `commit: ${git(r.dir, 'rev-parse', 'HEAD').trim()}`;
+  } catch (err) {
+    const reason = String(err.stderr || err.message).trim().split('\n').join(' | ');
+    return `commit: ERROR ${reason}`;
+  }
+}
 
 let raw = '';
 process.stdin.on('data', (c) => (raw += c));
@@ -61,6 +100,15 @@ process.stdin.on('end', () => {
       formatVerdict(r),
       '',
     ].join('\n');
+    if (r.ok) {
+      let commitLine;
+      try {
+        commitLine = commitAccepted(r, taskId);
+      } catch (err) {
+        commitLine = `commit: ERROR ${String(err.message).trim().split('\n').join(' | ')}`;
+      }
+      body += `${commitLine}\n`;
+    }
   } catch (err) {
     // Fail closed: if the check cannot run, the coordinator must treat it as a rejection.
     body = [

@@ -46,7 +46,10 @@ Las épicas, las historias y los changes de OpenSpec están en **`origin/main`**
 1. Lanzarlo con `isolation: "worktree"`, para que trabaje aislado del implementador. No hace falta que el árbol esté limpio: en su primera herramienta, el agente guarda un *baseline* con los cambios que ya existían (el encargo, los requisitos copiados de `origin/main`…). Lo guarda en `.claude/scratchpad/verify-scope/baseline-<agent_id>.json`. Solo cuentan como suyos los ficheros nuevos o con contenido distinto al del baseline. Si falta el baseline, la comprobación es estricta: cuenta todo lo que salga en `git status`.
 2. Al terminar, el hook del agente deja el veredicto de alcance en **`.claude/scratchpad/verify-scope/Tarea-<N>.txt`**. Si el agente no escribió `Tarea-<N>.tests.md`, solo queda `latest-disenador-tests.txt`. El coordinador lo lee con `Read`, sin confirmación. La línea `baseline:` indica si se usó el baseline.
 3. Según la primera línea del fichero:
-   - `verdict: OK` → acepta los tests e integra el worktree. Integra solo los ficheros del veredicto, no los que ya estaban en el baseline.
+   - `verdict: OK` → acepta los tests. El hook Stop ya ha hecho commit en la rama del worktree solo de los ficheros del veredicto (`git add -- <ficheros>`, nunca `-A`), con el mensaje `[<HU-XXX o Tarea-N>] tests: <Tarea-N>`. El coordinador integra con `git merge --ff-only <rama del worktree>`. Según la línea `commit:` del veredicto:
+     - `commit: <sha>` → integrar con `git merge --ff-only`.
+     - `commit: ERROR <motivo>` → el veredicto sigue siendo OK, pero no hay commit: revisar el motivo y hacer el commit a mano, solo de los ficheros del veredicto.
+     - `commit: skipped (main working tree, …)` → el agente no corrió en un worktree; no hay nada que integrar con merge.
    - `verdict: REJECT` o `verdict: ERROR` → rechaza la tarea, descarta los cambios (pide confirmación humana) y la relanza o avisa.
    - **No existe el fichero** → respaldo: `git status --porcelain --untracked-files=all` en el worktree y aplicar las reglas de alcance a mano. Si hay duda, rechazar.
 4. Comprobar que `checked_at` es posterior al lanzamiento del agente, para no leer un veredicto antiguo.
