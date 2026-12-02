@@ -1,4 +1,4 @@
-Veredicto actual: NO APTO
+Veredicto actual: APTO
 
 ## Tareas
 | Tarea | Modelo que la resolvió | Intentos |
@@ -39,3 +39,29 @@ Origen del fallo: test (huecos de cobertura; el código no muestra desviaciones 
 - Secretos: ✅ ninguno. IA en el producto: ✅ ninguna.
 - Dependencias: ✅ `npm audit` 0. Aviso menor no bloqueante: `package.json` usa `"latest"` en varias dependencias (no reproducible).
 - El implementador no tocó tests: ✅. El diseñador no tocó `src/`: ✅ (5 commits de tests solo en `apps/*/tests/**`, `Tarea-N.tests.md` y casillas de `tasks.md`).
+
+## Vuelta 2 — APTO
+
+Veredicto: APTO
+Origen del fallo: —
+
+Los tres hallazgos de la vuelta 1 están resueltos y no hay regresiones. Se corrigieron solo los tests (commits `60747d6` reloj CA5/CA6 y `985ef9c` HU-100 CA1..CA4); el código no se tocó.
+
+| Criterio | Test (fichero · nombre) | Resultado |
+|---|---|---|
+| HU-100 CA1 | `apps/api/tests/monorepo.test.ts` · "[HU-100] CA1 Arranque con un solo comando" | ✅ (script `dev`, puerto 5173, proxy `/api` a `http://localhost:3001`) |
+| HU-100 CA2 | `monorepo.test.ts` · "[HU-100] CA2 Sin servicios externos" | ✅ |
+| HU-100 CA3 | `monorepo.test.ts` · "[HU-100] CA3 Script seed disponible en la raíz" (+ borde) | ✅ |
+| HU-100 CA4 | `monorepo.test.ts` · "[HU-100] CA4 Scripts esperados por CI" | ✅ |
+| HU-103 CA5 | `reloj.test.ts` · "[HU-103] CA5 Funciones puras" + borde (recorre `src/domain` buscando `new Date(` y `Date.now(`) | ✅ |
+| HU-103 CA6 | `reloj.test.ts` · "[HU-103] CA6 Inyección en la API" + borde vía HTTP con `advance` | ✅ (matiz: el borde usa una app Express mínima, no `createApp`) |
+| HU-101, HU-102, HU-104, HU-103 CA1–CA4 | sin cambios desde la vuelta 1 | ✅ |
+
+### Ejecución
+- npm test: api 5 ficheros / 46 tests; web 1 fichero / 7 tests; todo en verde.
+- npm run build: api y web sin errores. npm audit: 0 vulnerabilidades.
+- `tsc --noEmit` en la raíz no aplica (sin tsconfig); lo cubre el `tsc` de `npm run build`.
+
+### Seguridad
+- Entradas, secretos, IA en el producto: ✅ sin hallazgos. El implementador no tocó tests y el diseñador no tocó `src/`: ✅.
+- Aviso menor no bloqueante: `package.json` usa `"latest"` en varias dependencias (el `package-lock.json` ya está commiteado).
