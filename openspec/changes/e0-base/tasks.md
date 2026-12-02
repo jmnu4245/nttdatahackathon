@@ -30,7 +30,7 @@
 ## 5. Importes (HU-104)
 
 - [x] 5.1 Crear `/apps/web/src/lib/formatEuros.ts`: `formatEuros(centimos: number): string`; `Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'})` sobre `centimos/100` calculado con enteros (`Math.trunc`, resto) para evitar coma flotante; reemplazar ` ` y ` ` por espacio normal. Cubre HU-104 CA1, CA5.
-- [ ] 5.2 Crear `/apps/api/src/domain/importes.ts`: `assertCentimos(n: number): number` lanza `AppError('PARAMETRO_INVALIDO', 'El importe debe ser un número entero de céntimos')` (422) si `!Number.isInteger(n)`; `sumarCentimos(...n: number[]): number`. Cubre HU-104 CA2, CA3, CA4.
+- [x] 5.2 Crear `/apps/api/src/domain/importes.ts`: `assertCentimos(n: number): number` lanza `AppError('PARAMETRO_INVALIDO', 'El importe debe ser un número entero de céntimos')` (422) si `!Number.isInteger(n)`; `sumarCentimos(...n: number[]): number`. Cubre HU-104 CA2, CA3, CA4.
 - [x] 5.3 Tests `/apps/web/tests/formatEuros.test.ts` (tabla de CA1 completa, sin U+00A0) y `/apps/api/tests/importes.test.ts`: `[HU-104] CA1`..`CA5`.
 
 ## 6. Cierre
