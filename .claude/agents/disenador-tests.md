@@ -22,6 +22,11 @@ hooks:
         - type: command
           command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/no-implementation-reads.js"
           timeout: 10
+  Stop:
+    - hooks:
+        - type: command
+          command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/scope-stop-hook.js" disenador-tests
+          timeout: 30
 ---
 
 # Role
@@ -89,7 +94,7 @@ If a test **passes** before the implementation exists, it proves nothing: rewrit
 # Hard rules
 
 - Only create or edit test files (`*.test.js|ts|tsx`, files under `apps/*/tests/`) and `docs/encargos/Tarea-N.tests.md`. Hooks enforce this; do not try to work around them.
-- Tests must not touch the file system or the network (no `fs` writes, no `child_process`, no `fetch` to external hosts). After you finish, the coordinator runs `verify-scope.js` (git diff + git status): **any** change outside your scope rejects and reverts your whole task.
+- Tests must not touch the file system or the network (no `fs` writes, no `child_process`, no `fetch` to external hosts). When you finish, a hook runs a scope check (`git status` of your working tree) and the coordinator reads its verdict: **any** change outside your scope rejects and reverts your whole task.
 - Never write implementation code, stubs of the unit under test, or fixtures that make the tests pass.
 - Never mock the module under test. Mock only the outer boundaries the conventions allow (clock, database instance).
 - Never use the real clock (`Date.now()`, `new Date()` without arguments), `setTimeout` or sleeps to simulate time.

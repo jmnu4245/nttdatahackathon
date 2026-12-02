@@ -32,3 +32,13 @@ coordinador ──escribe──▶ docs/encargos/Tarea-N.md ──lee──▶ i
 ## Salidas que dejan los agentes aquí
 
 - `Tarea-N.tests.md`: mapa de trazabilidad escenario → test → requisito, escrito por `disenador-tests`.
+
+## Qué hace el coordinador cuando termina `disenador-tests`
+
+1. Lanzarlo con `isolation: "worktree"`, para que trabaje aislado del implementador.
+2. Al terminar, el hook del agente deja el veredicto de alcance en `.claude/scratchpad/verify-scope/Tarea-N.txt`, o en `latest-disenador-tests.txt` si no hay `Tarea-N.tests.md`. El coordinador lo lee con `Read`, sin confirmación.
+3. Según la primera línea del fichero:
+   - `verdict: OK` → acepta los tests e integra el worktree.
+   - `verdict: REJECT` o `verdict: ERROR` → rechaza la tarea, descarta los cambios (pide confirmación humana) y la relanza o avisa.
+   - **No existe el fichero** → respaldo: `git status --porcelain --untracked-files=all` en el worktree y aplicar las reglas de alcance a mano. Si hay duda, rechazar.
+4. Comprobar que `checked_at` es posterior al lanzamiento del agente, para no leer un veredicto antiguo.
