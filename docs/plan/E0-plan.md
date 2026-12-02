@@ -1,6 +1,6 @@
 # Plan E0 · Contexto y base transversal
 
-Estado de las historias: `HU-100` a `HU-104` en `aprobada` (Puerta 1); `HU-105` en `borrador` (checklist transversal de QA). Rango HU-100..199 reservado a E0.
+Estado de las historias: `HU-100` a `HU-105` en `aprobada` (Puerta 1). Rango HU-100..199 reservado a E0.
 
 | Orden | Historia | Título | Prioridad | Estimación | Dependencias |
 |---|---|---|---|---|---|

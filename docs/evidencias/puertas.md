@@ -59,3 +59,5 @@ Formato obligatorio de fila aprobada:
 | P2 | e0-base | APROBADA | 2026-12-02 | Spec y contrato técnico de E0 aprobados |
 | P2 | e1-estaciones-flota | APROBADA | 2026-12-02 | Spec y contrato técnico de E1 aprobados |
 | P2 | e2-reservas-prestamos | APROBADA | 2026-12-02 | Spec y contrato técnico de E2 aprobados (usuarios.bloqueado_hasta TEXT NULL confirmado) |
+| P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-02 | Spec y contrato técnico de E3 aprobados (sin_cobro, bono futuro null, bloqueo.hasta UTC) |
+| P2 | e4-incidencias-mantenimiento-panel | APROBADA | 2026-12-02 | Spec y contrato técnico de E4 aprobados (PATCH 403→404→422→409, sin_cobro confirmado) |
