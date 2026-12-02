@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /*
  * PreToolUse (Bash) guardrail for the implementador agent.
- * Closes the Bash loophole left by guard-puertas.js (which only sees Edit|Write).
+ * Closes the Bash loophole left by guard-puertas.js (which only sees Edit|Write) and by
+ * no-test-reads.js (which only sees Read|Grep|Glob): no writing code/tests through the shell,
+ * no publishing, and no READING tests through the shell. Running them (npx vitest run) is fine.
  * Heuristic (regex based): reduces the loophole, does not fully close it.
  */
 'use strict';
@@ -47,6 +49,25 @@ if (/\bgit\s+(push|pull|merge|rebase|reset|checkout|switch)\b/.test(cmd) || /^gh
 
 if (/\bnpm\s+run\s+dev\b/.test(cmd)) {
   deny('[Guardarraíl] No arranques el servidor: ejecuta solo los tests afectados.');
+}
+
+// Reading tests by shell. Each pipeline segment is checked on its own, so
+// `npx vitest run tests/x.test.ts | grep FAIL` is allowed (the grep reads the output, not a test).
+const READERS = String.raw`(?:cat|type|Get-Content|gc|head|tail|less|more|grep|rg|sed|awk|Select-String|findstr)`;
+const TEST_TARGET = String.raw`(?:(?:^|[\s"'\\/])tests[\\/]|\.(?:test|spec)\.|Tarea-[^\s"']*\.tests\.md)`;
+const reader = new RegExp(String.raw`(?:^|[\s(])${READERS}(?=\s|$)`, 'i');
+const target = new RegExp(TEST_TARGET, 'i');
+// Recursive search from a directory that contains tests (., apps, apps/<ws>, docs/encargos).
+const wideDir = /(?:^|\s)["']?(?:\.[\\/]?|(?:\.[\\/])?apps[\\/]?|(?:\.[\\/])?apps[\\/][^\s\\/"']+[\\/]?|(?:\.[\\/])?docs[\\/]encargos[\\/]?)["']?(?=\s|$)/i;
+
+const readsTests = cmd.split(/[|;&\n]+/).some((seg) => {
+  if (!reader.test(seg)) return false;
+  if (target.test(seg)) return true;
+  return /\b(?:grep|rg|Select-String|findstr)\b/i.test(seg) && wideDir.test(seg);
+});
+
+if (readsTests) {
+  deny('[Guardarraíl] El implementador no lee los tests (ni por Bash): impleméntalos desde la spec. Puedes ejecutarlos con npx vitest run <fichero>.');
 }
 
 process.exit(0);
