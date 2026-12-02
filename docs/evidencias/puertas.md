@@ -18,6 +18,7 @@ Formato obligatorio de fila aprobada:
 | P1 | HU-102 | APROBADA | 2026-12-02 | E0 · Contrato de errores de negocio y validación |
 | P1 | HU-103 | APROBADA | 2026-12-02 | E0 · Reloj simulable en Europe/Madrid |
 | P1 | HU-104 | APROBADA | 2026-12-02 | E0 · Importes en céntimos y formato en euros |
+| P1 | HU-105 | APROBADA | 2026-12-02 | E0 · Interfaz en castellano, responsive y accesible |
 | P1 | HU-001 | APROBADA | 2026-12-02 | E1 · Datos semilla (estaciones, flota y usuarios demo) |
 | P1 | HU-002 | APROBADA | 2026-12-02 | E1 · Listado de estaciones con disponibilidad |
 | P1 | HU-003 | APROBADA | 2026-12-02 | E1 · Semáforo de estación |
@@ -55,3 +56,8 @@ Formato obligatorio de fila aprobada:
 | P1 | HU-408 | APROBADA | 2026-12-02 | E4 · API del panel de indicadores de flota |
 | P1 | HU-409 | APROBADA | 2026-12-02 | E4 · Interfaz para reportar una incidencia |
 | P1 | HU-410 | APROBADA | 2026-12-02 | E4 · Interfaz del panel de flota y cola del operario |
+| P2 | e0-base | APROBADA | 2026-12-02 | Spec y contrato técnico de E0 aprobados |
+| P2 | e1-estaciones-flota | APROBADA | 2026-12-02 | Spec y contrato técnico de E1 aprobados |
+| P2 | e2-reservas-prestamos | APROBADA | 2026-12-02 | Spec y contrato técnico de E2 aprobados (usuarios.bloqueado_hasta TEXT NULL confirmado) |
+| P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-02 | Spec y contrato técnico de E3 aprobados (sin_cobro, bono futuro null, bloqueo.hasta UTC) |
+| P2 | e4-incidencias-mantenimiento-panel | APROBADA | 2026-12-02 | Spec y contrato técnico de E4 aprobados (PATCH 403→404→422→409, sin_cobro confirmado) |

@@ -3,6 +3,18 @@ name: autor-specs
 description: Convierte una historia HU-XXX aprobada en un change OpenSpec (proposal, design, tasks.md ejecutable y specs delta). Escribe solo en openspec/.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
+hooks:
+  PreToolUse:
+    - matcher: "Write|Edit"
+      hooks:
+        - type: command
+          command: |
+            node -e 'const p=require("path"),R=process.env.CLAUDE_PROJECT_DIR||process.cwd();let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let f="";try{f=(JSON.parse(s).tool_input||{}).file_path||""}catch(e){}const r=p.relative(R,p.resolve(R,f)).split(p.sep).join("/");if(!r.startsWith("openspec/changes/")||r.startsWith("openspec/changes/archive/")){console.error("BLOQUEADO (autor-specs): solo se escribe en openspec/changes/<id>/. Ruta denegada: "+r);process.exit(2)}})'
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: |
+            node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let c="";try{c=((JSON.parse(s).tool_input||{}).command||"").trim()}catch(e){}const meta=/[;&|`$<>\n\r]/.test(c);const ok=/^openspec (list|status|show|validate|instructions|new|view)( |$)/.test(c);if(meta||!ok){console.error("BLOQUEADO (autor-specs): Bash solo permite comandos openspec sin metacaracteres. Comando denegado: "+c);process.exit(2)}})'
 ---
 
 Eres el autor de especificaciones de BiciCampus. Trabajas en castellano.
