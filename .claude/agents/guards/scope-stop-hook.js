@@ -4,11 +4,13 @@
 //   node .claude/agents/guards/scope-stop-hook.js <agent>
 //
 // When the agent finishes, runs verify-scope on the agent's working tree (its worktree
-// when launched with isolation: "worktree") and writes the verdict to the MAIN
-// repository, where the coordinator reads it with the Read tool (no permission prompt):
+// when launched with isolation: "worktree"), against the baseline that
+// scope-baseline-hook.js took on the agent's first tool call, and writes the verdict
+// to the MAIN repository, where the coordinator reads it with the Read tool:
 //
-//   .claude/scratchpad/verify-scope/<Tarea-N | agent-id>.txt   one file per run
-//   .claude/scratchpad/verify-scope/latest-<agent>.txt         copy of the last run
+//   .claude/scratchpad/verify-scope/Tarea-<N>.txt        the verdict (N from Tarea-<N>.tests.md)
+//   .claude/scratchpad/verify-scope/latest-<agent>.txt   copy of the last run; also the only
+//                                                       file when no Tarea-<N> can be derived
 //
 // Hooks bypass the permission system, so this needs no allow rule in settings.json.
 // The agent itself cannot forge the verdict: its Write/Edit hook only allows test files.
@@ -41,7 +43,10 @@ process.stdin.on('end', () => {
     const commonDir = path.resolve(workDir, git(workDir, 'rev-parse', '--git-common-dir').trim());
     mainRepo = path.dirname(commonDir);
 
-    const r = verifyScope(agent, workDir);
+    const key = String(input.agent_id || input.session_id || '').replace(/[^\w.-]/g, '_');
+    const baseFile = path.join(mainRepo, '.claude', 'scratchpad', 'verify-scope', `baseline-${key}.json`);
+    const baseline = key && fs.existsSync(baseFile) ? JSON.parse(fs.readFileSync(baseFile, 'utf8')) : null;
+    const r = verifyScope(agent, workDir, baseline);
     const task = r.files.map(({ file }) => file.match(/^docs\/encargos\/(Tarea-\d+)\.tests\.md$/)).find(Boolean);
     taskId = task ? task[1] : null;
     body = [
@@ -50,6 +55,7 @@ process.stdin.on('end', () => {
       `task: ${taskId ?? 'unknown'}`,
       `agent_id: ${input.agent_id ?? 'unknown'}`,
       `worktree: ${r.dir}`,
+      `baseline: ${baseline ? `${path.relative(mainRepo, baseFile)} (${r.baselined} pre-existing change(s) ignored, taken_at ${baseline.taken_at})` : 'none (strict: every change in git status counts)'}`,
       `checked_at: ${now}`,
       '',
       formatVerdict(r),
@@ -73,8 +79,7 @@ process.stdin.on('end', () => {
   try {
     const outDir = path.join(mainRepo, '.claude', 'scratchpad', 'verify-scope');
     fs.mkdirSync(outDir, { recursive: true });
-    const name = (taskId ?? input.agent_id ?? now.replace(/[:.]/g, '-')).replace(/[^\w.-]/g, '_');
-    fs.writeFileSync(path.join(outDir, `${name}.txt`), body);
+    if (taskId) fs.writeFileSync(path.join(outDir, `${taskId}.txt`), body);
     fs.writeFileSync(path.join(outDir, `latest-${agent}.txt`), body);
   } catch (err) {
     process.stderr.write(`scope-stop-hook: could not write verdict: ${err.message}\n`);

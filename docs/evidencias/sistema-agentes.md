@@ -32,7 +32,7 @@ flowchart LR
 | 1 · Antes de cada herramienta | Hook `test-files-only.js` (Write/Edit) | Escribir implementación, encargos o configuración. |
 | | Hook `bash-tests-only.js` (Bash) | `git`, `gh` con escritura, `npm`, `npx tsx -e`; encadenar, redirigir o expandir órdenes. |
 | | Hook `no-implementation-reads.js` (Read/Grep/Glob) | Leer o buscar en `apps/*/src/**`: los tests salen de la spec, no del código. |
-| 2 · Al terminar el agente | Hook `Stop` → `scope-stop-hook.js` → `verify-scope.js` (`git status` del worktree). El veredicto queda en `.claude/scratchpad/verify-scope/` y el coordinador lo lee. | Cualquier cambio fuera de `*.test.*` y `Tarea-N.tests.md`, también los que haga un test al ejecutarse. La tarea se rechaza y se deshace (deshacer pide confirmación humana). |
+| 2 · Al terminar el agente | Hook `Stop` → `scope-stop-hook.js` → `verify-scope.js`. Hace `git status` del worktree y lo compara con el baseline que `scope-baseline-hook.js` guarda en la primera herramienta del agente. El veredicto queda en `.claude/scratchpad/verify-scope/Tarea-<N>.txt` y el coordinador lo lee. | Cualquier cambio fuera de `*.test.*` y `Tarea-N.tests.md`, también los que haga un test al ejecutarse. La tarea se rechaza y se deshace (deshacer pide confirmación humana). |
 | 3 · Aislamiento | Worktree propio por agente | Que los cambios de agentes en paralelo se confundan con los suyos. |
 
 Los hooks se ejecutan en cualquier modo de permisos, a diferencia de las reglas de `settings.json`. El sistema no se ejecuta nunca con `--dangerously-skip-permissions`.

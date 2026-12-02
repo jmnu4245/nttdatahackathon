@@ -7,6 +7,12 @@ skills:
   - test-conventions
 hooks:
   PreToolUse:
+    # First tool call: snapshot of pre-existing changes (brief, requirements copied from origin/main).
+    - matcher: "*"
+      hooks:
+        - type: command
+          command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/scope-baseline-hook.js"
+          timeout: 10
     - matcher: "Write|Edit"
       hooks:
         - type: command
@@ -22,6 +28,7 @@ hooks:
         - type: command
           command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/no-implementation-reads.js"
           timeout: 10
+  # Scope verdict -> .claude/scratchpad/verify-scope/Tarea-<N>.txt (read by the coordinator).
   Stop:
     - hooks:
         - type: command
@@ -94,7 +101,7 @@ If a test **passes** before the implementation exists, it proves nothing: rewrit
 # Hard rules
 
 - Only create or edit test files (`*.test.js|ts|tsx`, files under `apps/*/tests/`) and `docs/encargos/Tarea-N.tests.md`. Hooks enforce this; do not try to work around them.
-- Tests must not touch the file system or the network (no `fs` writes, no `child_process`, no `fetch` to external hosts). When you finish, a hook runs a scope check (`git status` of your working tree) and the coordinator reads its verdict: **any** change outside your scope rejects and reverts your whole task.
+- Tests must not touch the file system or the network (no `fs` writes, no `child_process`, no `fetch` to external hosts). When you finish, a hook runs a scope check (`git status` of your working tree, compared with a snapshot taken at your first tool call) and writes the verdict to `.claude/scratchpad/verify-scope/Tarea-<N>.txt`, which the coordinator reads: **any** change you make outside your scope rejects and reverts your whole task.
 - Never write implementation code, stubs of the unit under test, or fixtures that make the tests pass.
 - Never mock the module under test. Mock only the outer boundaries the conventions allow (clock, database instance).
 - Never use the real clock (`Date.now()`, `new Date()` without arguments), `setTimeout` or sleeps to simulate time.
