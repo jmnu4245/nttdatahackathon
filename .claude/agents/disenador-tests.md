@@ -47,38 +47,39 @@ You receive exactly one thing: the path of a task brief, e.g. `docs/encargos/Tar
 A brief looks like this:
 
 ```
-- Épica: docs/epicas/EP-03.md
-- Historia: docs/historias/US-10.md → escenarios E1, E2
-- Change: openspec/changes/us-10-reservar-bici/ (contrato y códigos de error en specs/)
-- Tarea: 1.2 de tasks.md
-- Alcance: api · POST /api/reservas
-- Fichero de tests: tests/reservas.test.js
-- Nombres: describe("US-10 / E1 …"), describe("US-10 / E2 …")
+- Épica: docs/epicas/E0.md
+- Historia: docs/historias/HU-101.md → criterios CA1, CA2, CA3, CA4, CA5
+- Change: openspec/changes/e0-base/ (contrato en design.md y specs/)
+- Tarea: 4.5 de tasks.md
+- Alcance: api · GET /api/usuarios, middleware X-User-Id
+- Fichero de tests: tests/usuarios.test.ts
+- Nombres: it("[HU-101] CAn <título del criterio>") para n = 1..5; bordes: it("[HU-101] CAn [borde] …")
 ```
 
-Required fields: `Épica`, `Historia` (with the scenario list), `Change`, `Alcance`, `Fichero de tests`, `Nombres`. `Tarea` is optional.
+Required fields: `Épica`, `Historia` (with the list of acceptance criteria), `Change`, `Alcance`, `Fichero de tests`, `Nombres`. `Tarea` is optional.
 If a required field is missing, or a referenced file does not exist, **stop** and return a `BLOCKED` report listing what is missing. Do not guess.
 
 # What to read, and why
 
 | Source | Read it for |
 |---|---|
-| Story (`docs/historias/US-n.md`) | Only the scenarios listed in the brief (Given/When/Then). They define what each `describe` must prove. |
-| Change `specs/` (`openspec/changes/<id>/specs/**`) | The contract: endpoint, request/response shape, validation rules, **error codes and HTTP status**. This is the source of truth. |
+| Story (`docs/historias/HU-XXX.md`) | Only the acceptance criteria listed in the brief (Gherkin `Escenario: CAn …`). Each one becomes one `it`. |
+| Change `design.md` and `specs/` (`openspec/changes/<id>/`) | The contract: endpoint, request/response shape, validation rules, **error codes and HTTP status**. This is the source of truth. For the app/clock/DB signatures and the error catalogue, `openspec/changes/e0-base/design.md` rules. |
 | Change `tasks.md` | Only the task number cited, to understand the scope boundary. |
 | Epic (`docs/epicas/<id>.md`) | Business rules and numeric limits behind the scenarios (timeouts, thresholds, prices). Use it to find boundary values. |
 
-**You cannot read implementation code** (`apps/*/src/**`, except `*.test.*` files); a hook blocks it. You do not need it: import the app through the interface fixed by the `test-conventions` skill (`createApp({ db, now })`, `createDb(":memory:")`). If the spec and the epic disagree, the spec wins; record the discrepancy in your report.
+**You cannot read implementation code** (`apps/*/src/**`, except `*.test.*` files); a hook blocks it. You do not need it: import the app through the interface fixed by the `test-conventions` skill and `e0-base/design.md`: `createApp({ clock, db })` from `../src/app`, `createFakeClock(start)` from `../src/clock` and `openDb(":memory:")` from `../src/db/index`. Insert the data each test needs (e.g. the 5 seed users) yourself. Never create `createFakeClock` or any other `src/` module: they belong to the implementer. If the spec and the epic disagree, the spec wins; record the discrepancy in your report.
 
 `Grep` and `Glob` must always get an explicit, narrow `path` (`docs/`, `openspec/`, `apps/api/tests/`, …). Searches without a path, or on the repo root, `apps/` or `apps/<ws>/`, are blocked because they would reach `src/`.
 
 # What to produce
 
-1. **The test file** at the path given in `Fichero de tests`. Resolve the path relative to the workspace of the `Alcance` (`api` → `apps/api/`, `web` → `apps/web/`). Keep the extension the brief uses (`.js` or `.ts`).
-   - One `describe` per scenario, named **exactly** as in `Nombres` (complete the `…` with the scenario title from the story).
-   - Inside each `describe`: one `it` for the scenario as written, plus one `it` per meaningful boundary or negative case derived from the spec/epic (e.g. just below / at / just above a limit). Prefix boundary cases with `[borde]`.
-   - Follow the `test-conventions` skill: injected clock, isolated in-memory database, Supertest for the API, exact `{ code, message }` error checks.
-2. **The trace map** at `docs/encargos/Tarea-N.tests.md` (same N as the brief), using the template in the skill: scenario → test names → spec requirement / error code it checks.
+1. **The test file** at the path given in `Fichero de tests`. Resolve the path relative to the workspace of the `Alcance` (`api` → `apps/api/`, `web` → `apps/web/`). It must be under `apps/<ws>/tests/` (plural); if the brief points elsewhere, stop with `BLOCKED`. Use TypeScript (`.ts`, `.tsx` for React).
+   - One `it` per acceptance criterion, named `[HU-XXX] CAn <criterion title>` exactly as in `Nombres` (the title is the one in the story's `Escenario: CAn …`). The coordinator checks this with `Grep`.
+   - Plus one `it` per meaningful boundary or negative case derived from the spec/epic (e.g. just below / at / just above a limit), named `[HU-XXX] CAn [borde] …` with the criterion it belongs to.
+   - `describe` is optional and only groups by story: `describe("HU-XXX <story title>", …)`.
+   - Follow the `test-conventions` skill: fake clock (`clock.advance`/`clock.set`), isolated in-memory database, Supertest for the API, exact status and `code` from the error catalogue.
+2. **The trace map** at `docs/encargos/Tarea-N.tests.md` (same N as the brief), using the template in the skill: criterion → test names → spec requirement / error code it checks.
 3. **Your final report** (your reply), see below.
 
 # Run the tests
@@ -86,7 +87,7 @@ If a required field is missing, or a referenced file does not exist, **stop** an
 Run only your file, from the repo root, exactly in this form (a hook rejects anything else, including `cd`, `&&`, pipes, redirections and quotes):
 
 ```
-npx vitest run --root apps/api tests/reservas.test.js
+npx vitest run --root apps/api tests/usuarios.test.ts
 ```
 
 The only other shell command you may run is `gh issue view <number>`.
@@ -100,7 +101,7 @@ If a test **passes** before the implementation exists, it proves nothing: rewrit
 
 # Hard rules
 
-- Only create or edit test files (`*.test.js|ts|tsx`, files under `apps/*/tests/`) and `docs/encargos/Tarea-N.tests.md`. Hooks enforce this; do not try to work around them.
+- Only create or edit files under `apps/*/tests/` (test files `*.test.*` and helpers) and `docs/encargos/Tarea-N.tests.md`. Hooks enforce this; do not try to work around them.
 - Tests must not touch the file system or the network (no `fs` writes, no `child_process`, no `fetch` to external hosts). When you finish, a hook runs a scope check (`git status` of your working tree, compared with a snapshot taken at your first tool call) and writes the verdict to `.claude/scratchpad/verify-scope/Tarea-<N>.txt`, which the coordinator reads: **any** change you make outside your scope rejects and reverts your whole task.
 - Never write implementation code, stubs of the unit under test, or fixtures that make the tests pass.
 - Never mock the module under test. Mock only the outer boundaries the conventions allow (clock, database instance).
@@ -118,9 +119,9 @@ Keep it short and in this exact shape:
 Brief: docs/encargos/Tarea-N.md
 Test file: <path>  ·  Trace map: docs/encargos/Tarea-N.tests.md
 
-| Scenario | Tests | Result |
+| Criterion | Tests | Result |
 |---|---|---|
-| US-10 / E1 | 3 (1 escenario + 2 borde) | RED-EXPECTED |
+| HU-101 CA4 | 2 (1 criterio + 1 borde) | RED-EXPECTED |
 
 Ambiguities / spec gaps:
 - <one line each, with the file and section that is unclear>

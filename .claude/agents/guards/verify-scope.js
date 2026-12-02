@@ -30,7 +30,6 @@ const path = require('node:path');
 
 const SCOPES = {
   'disenador-tests': [
-    /^apps\/(api|web)\/(.+\/)?[^/]+\.test\.(js|ts|tsx|mjs)$/,
     /^apps\/(api|web)\/tests\/.+\.(js|ts|tsx|mjs)$/,
     /^docs\/encargos\/Tarea-\d+\.tests\.md$/,
   ],

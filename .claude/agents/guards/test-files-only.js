@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // PreToolUse guard for the disenador-tests agent.
-// Allows Write/Edit only on test files and on docs/encargos/Tarea-N.tests.md.
+// Allows Write/Edit only under apps/<ws>/tests/ and on docs/encargos/Tarea-N.tests.md.
 // Exit code 2 blocks the tool call and shows stderr to the agent.
 const path = require('node:path');
 
@@ -22,15 +22,14 @@ process.stdin.on('end', () => {
   const rel = path.relative(root, path.resolve(root, filePath)).split(path.sep).join('/');
 
   const allowed = [
-    /^apps\/(api|web)\/(.+\/)?[^/]+\.test\.(js|ts|tsx|mjs)$/, // *.test.* inside a workspace
-    /^apps\/(api|web)\/tests\/.+\.(js|ts|tsx|mjs)$/, // helpers under a tests/ folder
+    /^apps\/(api|web)\/tests\/.+\.(js|ts|tsx|mjs)$/, // test files and helpers under apps/<ws>/tests/
     /^docs\/encargos\/Tarea-\d+\.tests\.md$/, // trace map
   ];
 
   if (!rel.startsWith('..') && allowed.some((re) => re.test(rel))) process.exit(0);
 
   process.stderr.write(
-    `test-files-only: disenador-tests may only write test files (apps/*/**/*.test.*, apps/*/tests/**) ` +
+    `test-files-only: disenador-tests may only write test files and helpers under apps/*/tests/** ` +
       `or docs/encargos/Tarea-N.tests.md. Blocked: ${rel}\n`,
   );
   process.exit(2);
