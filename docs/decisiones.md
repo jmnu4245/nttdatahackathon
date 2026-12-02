@@ -60,3 +60,27 @@ Cuerpo de error siempre `{ code, message }`, con `message` en castellano.
 
 ## 5. E5 (stretch)
 - No se toca hasta tener E0–E4 en `main`.
+
+## 6. Decisiones de cierre (E2, E3, E4)
+
+### E2 (Préstamo y devolución)
+- **Horario `07:00–22:00` (HU-200)**: inclusivo (`07:00:00` a `22:00:00` permitido; `> 22:00:00` → 409 `FUERA_DE_SERVICIO`). El bloqueo de usuario en tests de E2 se prepara ad-hoc (compatible con E3).
+- **Desbloqueo y reserva (HU-201)**: al pasar a `EN_USO` con `estacionId = null` el dock queda libre (ya fijado en HU-002 CA6). La reserva es válida en el instante exacto `expiraEn` (`now <= expiraEn`).
+- **Precedencia R6 (HU-202)**: al caducar la reserva el vehículo vuelve a `DISPONIBLE` para otros usuarios; si el titular original intenta desbloquearla tras caducar devuelve `RESERVA_CADUCADA` (respetando precedencia R1–R6 de E2).
+- **Mantenimiento único (HU-203, HU-206)**: un único endpoint `POST /api/mantenimiento/ejecutar` con reloj inyectable (`createApp({ clock })`) ejecuta caducidad de reservas (R6) y marcado de préstamos excedidos (R12).
+- **Devolución (HU-204)**: devolver un préstamo ya `FINALIZADO` devuelve `409` `PRESTAMO_YA_FINALIZADO`. El `:id` de `POST /api/prestamos/:id/devolver` es el `id` interno del préstamo.
+- **Batería y UI (HU-205, HU-208)**: R11 usa los `minutos` redondeados hacia arriba (confirmado CA6). La UI muestra el indicador de préstamo excedido (confirmado CA7).
+
+### E3 (Tarifas, bonos y penalizaciones)
+- **Dependencias (HU-300, HU-301)**: añadir `HU-201` (modelo `Prestamo`) a las dependencias de `HU-300` en `E3-plan.md`; confirmar `GET /api/prestamos/:id` como consulta de préstamo (E2).
+- **Bono vigente (HU-302)**: confirmado CA10 (se aplica el bono vigente al inicio del préstamo, R2).
+- **Umbral y fecha de exceso (HU-304, HU-305)**: `excedido` es estrictamente `minutos > 240` (4 h exactas no es exceso). La fecha del exceso es la hora de devolución (`fin`), o el instante en que mantenimiento lo detecta si sigue en curso.
+- **Precedencia y cuenta (HU-306, HU-307)**: `NO_ES_TITULAR` (403) se valida siempre primero. El historial en "Mi cuenta" viene ordenado por `inicio` descendente (más reciente primero), sin paginación.
+- **UI de E3 (HU-308, HU-309)**: con 0 excesos se oculta el aviso; con 1 exceso se usa el texto del wireframe; con bloqueo activo se sustituye por el aviso de bloqueo y su fecha fin; con 2+ excesos sin bloqueo activo se muestra "Llevas N excesos de uso en los últimos 30 días.". En contratación, la UI mantiene la acción disponible y muestra el `message` de error de la API si falla.
+
+### E4 (Incidencias, mantenimiento y panel)
+- **Semilla (HU-400)**: `npm run seed` repetido es idempotente sin sobreescribir el estado de la incidencia semilla si ya existe (coherente con HU-001).
+- **Reportar y límites (HU-401, HU-402)**: precedencia de validación `R1 → R2 → R3 → R4` (`INCIDENCIA_DUPLICADA` antes que `LIMITE_INCIDENCIAS`). Sí se permite reportar sobre vehículos ya `AVERIADO` o en estación inactiva. Un reporte rechazado no cuenta para el límite de 5 diarios.
+- **Efecto sobre reservas y viajes (HU-403, HU-404)**: al anular una reserva por avería grave pasa a `CADUCADA` (enum de E2) y libera el cupo activo del usuario sin notificación externa. Reportar una grave sobre un viaje ya finalizado pone `AVERIADO` el vehículo sin modificar el cobro.
+- **Cola y ciclo de vida (HU-405, HU-406, HU-407)**: `GET /api/incidencias` sin `estado` devuelve todas ordenadas. Transición al mismo estado (`ABIERTA → ABIERTA`) devuelve `409 TRANSICION_INVALIDA`. Al devolver un vehículo `EN_USO`, se evalúan las incidencias `GRAVE` sin resolver en ese momento. `BATERIA` sobre patinete al 100 % o en cualquier estado es válida. "No quedan graves" evalúa todas las incidencias del vehículo de cualquier usuario.
+- **Panel y UI (HU-408, HU-409, HU-410)**: ventana de "últimos 7 días" es `7 × 24 h` desde `now`; la API devuelve ingresos en céntimos (`ingresosHoyCent`) y disponibilidad numérica con 1 decimal (la UI formatea "0,00 €" y "98,7 %"). El formulario de incidencia se abre desde un botón "Reportar incidencia" en la ficha de estación/vehículo (HU-004) y en el préstamo en curso (HU-208). Panel del gestor y cola del operario comparten pantalla mostrando cada bloque según el rol activo.

@@ -4,8 +4,8 @@ Estado de las historias: todas en `borrador` (pendientes de aprobación humana).
 
 | Orden | Historia | Título | Prioridad | Estimación | Dependencias |
 |---|---|---|---|---|---|
-| 1 | [HU-300](../historias/HU-300.md) | Datos semilla de E3 (bonos y excesos de u2/u3) | Must | S | HU-001 |
-| 2 | [HU-301](../historias/HU-301.md) | Cálculo de la tarifa estándar al devolver | Must | M | HU-204 |
+| 1 | [HU-300](../historias/HU-300.md) | Datos semilla de E3 (bonos y excesos de u2/u3) | Must | S | HU-001, HU-201 |
+| 2 | [HU-301](../historias/HU-301.md) | Cálculo de la tarifa estándar al devolver | Must | M | HU-204, HU-201 |
 | 3 | [HU-302](../historias/HU-302.md) | Ventajas de tarifa por bono | Must | M | HU-300, HU-301 |
 | 4 | [HU-303](../historias/HU-303.md) | Tope diario de tarifas | Must | S | HU-301, HU-302 |
 | 5 | [HU-304](../historias/HU-304.md) | Recargo por exceso de uso | Must | S | HU-303 |
