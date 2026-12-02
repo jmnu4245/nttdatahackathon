@@ -16,3 +16,9 @@
 - Si la spec es contradictoria o ambigua: responde `SPEC-DESVIADA: <motivo>` y para. Ante cualquier otra duda: `BLOQUEADO: <motivo>`. No supongas.
 - Criterio de aceptación: las tareas cumplen la spec y, si el `Fichero de tests` ya existe, sus tests pasan a verde. Comprobación rápida: `npx vitest run --root apps/api tests/reloj.test.ts` · `npx tsc --noEmit` (las dependencias pueden no estar instaladas: si falla por eso, indícalo y no instales nada).
 - Al terminar responde solo con: rutas modificadas y resultado de la comprobación (≤5 líneas).
+
+## Corrección de tests (vuelta 1)
+- Origen: `docs/evidencias/qa/e0-base.md`, sección "Vuelta 1", hallazgos 2 y 3. Reescribe/amplía `tests/reloj.test.ts` (conserva lo que ya hay).
+- CA5 (tarea 3.3): añade un test que recorra `apps/api/src/domain/` (lectura del sistema de ficheros en tiempo de ejecución del test, no la leas tú) y falle si algún `.ts` contiene `new Date(` o `Date.now(`. Debe pasar con el código actual.
+- CA6 (tarea 3.4): añade un test que monte una ruta de prueba en una app propia con `clock` inyectado (p. ej. `express()` con `app.locals.clock` del `createFakeClock` y una ruta que devuelve `req.app.locals.clock.now()`) o equivalente sobre `createApp`, y compruebe vía HTTP que la hora devuelta es la del reloj simulado y cambia tras `advance`.
+- Los tests deben pasar en verde con el código actual. El implementador NO se relanza para esta corrección.

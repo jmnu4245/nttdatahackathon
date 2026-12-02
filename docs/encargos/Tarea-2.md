@@ -3,8 +3,8 @@
 - Change: openspec/changes/e0-base/ (contrato en design.md y specs/monorepo/spec.md)
 - Tarea: 1.2 de tasks.md
 - Alcance: api · workspace `apps/api`
-- Fichero de tests: n/a
-- Nombres: n/a (tarea de infraestructura sin criterios propios de test)
+- Fichero de tests: tests/monorepo.test.ts
+- Nombres: it("[HU-100] CAn <título del criterio>") para n = 1..4; bordes: it("[HU-100] CAn [borde] …")
 
 ## Para el implementador (el diseñador de tests no usa esta sección)
 - Unidad: e0-base · Vuelta: 0/2 (implementación) · Intento: 1 (haiku)
@@ -16,3 +16,10 @@
 - Si la spec es contradictoria o ambigua: responde `SPEC-DESVIADA: <motivo>` y para. Ante cualquier otra duda: `BLOQUEADO: <motivo>`. No supongas.
 - Criterio de aceptación: la tarea cumple la línea 1.2 de `tasks.md`. Comprobación rápida: JSON válido de los `package.json`/`tsconfig.json` creados (`node -e "JSON.parse(require('fs').readFileSync('<ruta>','utf8'))"`); no hace falta que compile aún (dependen de tareas posteriores).
 - Al terminar responde solo con: rutas modificadas y resultado de la comprobación (≤5 líneas).
+
+## Corrección de tests (vuelta 1)
+- Origen: `docs/evidencias/qa/e0-base.md`, sección "Vuelta 1", hallazgo 1. HU-100 no tiene ningún test `[HU-100] CAn`.
+- Alcance: solo tests (y `Tarea-2.tests.md`). Historia `docs/historias/HU-100.md` CA1..CA4, change `openspec/changes/e0-base/specs/monorepo/spec.md`. Lee solo ficheros que no sean `apps/*/src/**`: `package.json` raíz, `apps/*/package.json` y `apps/web/vite.config.ts`.
+- CA4 (scripts raíz `dev`, `test`, `build`, `seed`) y CA3 (script `seed` en la raíz): comprueba el `package.json` raíz. CA2 (sin servicios externos): comprueba que ninguna dependencia declarada en los `package.json` sea un cliente de BD o servicio externo (p. ej. pg, mysql, redis, mongodb). CA1 (arranque con un solo comando): comprueba que `dev` está en la raíz y que `apps/web/vite.config.ts` declara el puerto 5173 y el proxy `/api` a `http://localhost:3001`.
+- Los tests deben pasar en verde con el código actual. Lo que no sea comprobable estáticamente (arrancar los servidores), documéntalo como verificación manual en `Tarea-2.tests.md`, sin inventar tests.
+- El implementador NO se relanza para esta corrección.
