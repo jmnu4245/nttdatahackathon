@@ -66,6 +66,12 @@ expect(res.body.code).toBe("BICI_NO_DISPONIBLE");
 
 Validation errors (zod) use the code defined in the spec; if the spec does not define one, mark the test `it.todo` and report it as a spec gap.
 
+## Where test code lives
+
+- Test files: `apps/<ws>/tests/**/*.test.*` (preferred) or next to the code as `*.test.*`.
+- Test helpers, fixtures and builders: **only** under `apps/<ws>/tests/` (e.g. `apps/api/tests/helpers/`). Never put test utilities in `src/`: the test designer cannot read `src/`, and `src/` must not ship test code.
+- Tests never write to disk outside the in-memory DB, never spawn processes and never call external hosts.
+
 ## Test data
 
 - Build the data each test needs inside the test or its `beforeEach`; do not depend on test order.

@@ -12,6 +12,16 @@ hooks:
         - type: command
           command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/test-files-only.js"
           timeout: 10
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/bash-tests-only.js"
+          timeout: 10
+    - matcher: "Read|Grep|Glob"
+      hooks:
+        - type: command
+          command: node "${CLAUDE_PROJECT_DIR:-.}/.claude/agents/guards/no-implementation-reads.js"
+          timeout: 10
 ---
 
 # Role
@@ -46,7 +56,9 @@ If a required field is missing, or a referenced file does not exist, **stop** an
 | Change `tasks.md` | Only the task number cited, to understand the scope boundary. |
 | Epic (`docs/epicas/<id>.md`) | Business rules and numeric limits behind the scenarios (timeouts, thresholds, prices). Use it to find boundary values. |
 
-**Do not read implementation code** (`apps/*/src/**` other than to locate the public entry point named by the spec or the team conventions, e.g. the app factory export). If the spec and the epic disagree, the spec wins; record the discrepancy in your report.
+**You cannot read implementation code** (`apps/*/src/**`, except `*.test.*` files); a hook blocks it. You do not need it: import the app through the interface fixed by the `test-conventions` skill (`createApp({ db, now })`, `createDb(":memory:")`). If the spec and the epic disagree, the spec wins; record the discrepancy in your report.
+
+`Grep` and `Glob` must always get an explicit, narrow `path` (`docs/`, `openspec/`, `apps/api/tests/`, …). Searches without a path, or on the repo root, `apps/` or `apps/<ws>/`, are blocked because they would reach `src/`.
 
 # What to produce
 
@@ -59,7 +71,13 @@ If a required field is missing, or a referenced file does not exist, **stop** an
 
 # Run the tests
 
-Run only your file: `npx vitest run <path>` from the workspace folder (or `npx vitest run --root apps/api <path>`).
+Run only your file, from the repo root, exactly in this form (a hook rejects anything else, including `cd`, `&&`, pipes, redirections and quotes):
+
+```
+npx vitest run --root apps/api tests/reservas.test.js
+```
+
+The only other shell command you may run is `gh issue view <number>`.
 
 The implementation usually does not exist yet, so **the tests are expected to fail**. Classify every failure:
 
@@ -70,7 +88,8 @@ If a test **passes** before the implementation exists, it proves nothing: rewrit
 
 # Hard rules
 
-- Only create or edit test files (`*.test.js|ts|tsx`, files under a `tests/` folder) and `docs/encargos/Tarea-N.tests.md`. A hook enforces this; do not try to work around it.
+- Only create or edit test files (`*.test.js|ts|tsx`, files under `apps/*/tests/`) and `docs/encargos/Tarea-N.tests.md`. Hooks enforce this; do not try to work around them.
+- Tests must not touch the file system or the network (no `fs` writes, no `child_process`, no `fetch` to external hosts). After you finish, the coordinator runs `verify-scope.js` (git diff + git status): **any** change outside your scope rejects and reverts your whole task.
 - Never write implementation code, stubs of the unit under test, or fixtures that make the tests pass.
 - Never mock the module under test. Mock only the outer boundaries the conventions allow (clock, database instance).
 - Never use the real clock (`Date.now()`, `new Date()` without arguments), `setTimeout` or sleeps to simulate time.

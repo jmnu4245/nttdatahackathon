@@ -9,8 +9,19 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 ## 2026-12-02 · Tests antes de implementar, desde la spec
 - **Decisión:** `disenador-tests` escribe los tests a partir del encargo, la historia, la spec y la épica, **sin leer el código**. Al terminar quedan en rojo. El implementador los pone en verde.
 - **Por qué:** quien escribe el código no lo valida (revisión independiente). Los tests trazan a los escenarios: `describe("US-n / Ek …")`.
-- **Guardarraíl:** un hook del agente (`.claude/agents/guards/test-files-only.js`) solo le deja escribir ficheros de test y `docs/encargos/Tarea-N.tests.md`.
 - **Pendiente:** decidir cómo se verifican los propios tests. De momento no hay puerta humana en este paso.
+
+## 2026-12-02 · Guardarraíles de disenador-tests: reglas impuestas, no pedidas
+- **Decisión:** tres líneas de defensa:
+  1. **Hooks `PreToolUse`** en el frontmatter del agente (`.claude/agents/guards/`):
+     - `test-files-only.js`: `Write` y `Edit` solo sobre ficheros de test y `docs/encargos/Tarea-N.tests.md`.
+     - `bash-tests-only.js`: solo `npx vitest run [--root apps/api|web] <*.test.*>` y `gh issue view <n>`. Rechaza `;`, `&&`, `||`, `|`, backticks, `$`, `>`, `<`, comillas y saltos de línea.
+     - `no-implementation-reads.js`: no puede leer `apps/*/src/**` salvo `*.test.*`. `Grep` y `Glob` tienen que llevar una ruta concreta (ni la raíz, ni `apps/`, ni `apps/<ws>/`).
+  2. **Comprobación posterior del coordinador:** al terminar el agente, ejecuta `node .claude/agents/guards/verify-scope.js disenador-tests <dir>` (`git status` + `git diff`). Si hay cualquier cambio fuera de su alcance, rechaza la tarea y la deshace.
+  3. **Aislamiento:** el coordinador lanza `disenador-tests` en su propio worktree (`isolation: "worktree"`), para que los cambios del implementador en paralelo no aparezcan como falsos positivos en la comprobación.
+- **Por qué:** ejecutar tests es ejecutar código. Un test puede escribir en `src/` al ejecutarse y ningún hook previo lo ve. Los hooks son la primera línea; la comprobación con `git diff` es la barrera real. Los hooks se ejecutan en cualquier modo de permisos, a diferencia de las reglas de `settings.json`.
+- **Utilidades de test:** van solo en `apps/<ws>/tests/`, nunca en `src/`. Así el bloqueo de lectura no necesita más excepciones que `*.test.*`.
+- **Regla:** nunca ejecutar el sistema con `--dangerously-skip-permissions`.
 
 ## 2026-12-02 · Contrato técnico de testabilidad (propuesta, a validar con quien diseñe el implementador)
 - **Decisión:** la API expone `createApp({ db, now })`, con `now: () => Date`, y `createDb(path)` acepta `":memory:"`. Las reglas de negocio van en `apps/api/src/domain/**` como funciones puras con `now: Date`.
