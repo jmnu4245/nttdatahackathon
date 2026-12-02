@@ -1,0 +1,27 @@
+{
+  "name": "@bicicampus/api",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "seed": "tsx src/db/seed.ts"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "better-sqlite3": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "tsx": "latest",
+    "vitest": "latest",
+    "supertest": "latest",
+    "@types/node": "latest",
+    "@types/express": "latest",
+    "@types/supertest": "latest",
+    "@types/better-sqlite3": "latest"
+  }
+}
