@@ -1,0 +1,327 @@
+<mxfile host="app.diagrams.net" pages="3">
+  <diagram name="Flujo principal" id="flujo-principal">
+    <mxGraphModel dx="1442" dy="607" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v1" value="Sistema de agentes · flujo principal (v3)" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="800" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="Wiki del evento&lt;br&gt;E0–E5 · CR1 · CR2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="46" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="&lt;b&gt;Coordinador · /ciclo &amp;lt;E&amp;lt;N&amp;gt;&amp;gt;&lt;/b&gt; · sesión principal (sonnet) · comando, no subagente: es el único que puede lanzar subagentes&lt;br&gt;Pasa RUTAS (nunca contenido) · crea la rama e&amp;lt;N&amp;gt;-&amp;lt;slug&amp;gt; · escribe los encargos · cuenta las vueltas · se detiene en las puertas humanas" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;fillColor=#dae8fc;opacity=30;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="110" width="760" height="1610" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="docs/epicas/E&amp;lt;N&amp;gt;.md (íntegra)&lt;br&gt;+ docs/epicas/E0.md (contexto)" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="185" width="290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" value="&lt;b&gt;Analista&lt;/b&gt; · sonnet&lt;br&gt;historias con Gherkin + plan&lt;br&gt;(orden, dependencias, S/M/L)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="265" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="docs/historias/HU-XXX.md&lt;br&gt;+ docs/plan/E&amp;lt;N&amp;gt;-plan.md" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="365" y="360" width="250" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="&lt;b&gt;Puerta 1&lt;/b&gt; · persona&lt;br&gt;historias + plan" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="430" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" value="&lt;b&gt;Documentador&lt;/b&gt; · haiku&lt;br&gt;modo A: publica los issues" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="540" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" value="GitHub Issues [HU-XXX]&lt;br&gt;label historia · «Parte de la épica E&amp;lt;N&amp;gt;»" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="545" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v10" value="&lt;b&gt;Autor de specs&lt;/b&gt; · sonnet&lt;br&gt;un change OpenSpec por épica" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="640" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" value="openspec/changes/e&amp;lt;N&amp;gt;-&amp;lt;slug&amp;gt;/&lt;br&gt;proposal · specs (delta) · design.md · tasks.md" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="730" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" value="&lt;b&gt;Puerta 2&lt;/b&gt; · persona&lt;br&gt;spec + contrato técnico" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="800" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" value="Por cada tarea de tasks.md, en el orden del plan · rama e&amp;lt;N&amp;gt;-&amp;lt;slug&amp;gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;dashed=1;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="210" y="910" width="710" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" value="&lt;b&gt;Coordinador&lt;/b&gt; · /ciclo&lt;br&gt;escribe el encargo y lanza&lt;br&gt;a los dos agentes en paralelo" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="950" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v15" value="docs/encargos/Tarea-N.md" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="948" width="230" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" value="&lt;b&gt;Diseñador de tests&lt;/b&gt; · sonnet&lt;br&gt;tests desde la spec, sin ver el código&lt;br&gt;(worktree propio · deben fallar)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="1070" width="260" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="v17" value="&lt;b&gt;Implementador&lt;/b&gt; · haiku (sonnet si falla)&lt;br&gt;una tarea · código hasta poner&lt;br&gt;los tests en verde, sin leerlos" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1100" width="260" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="v18" value="apps/&amp;lt;ws&amp;gt;/tests/*.test.ts&lt;br&gt;«[HU-XXX] CAn …» + Tarea-N.tests.md" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="1170" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v19" value="apps/&amp;lt;ws&amp;gt;/src · tasks.md [x] · commit" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="1195" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="v20" value="&lt;b&gt;Revisor&lt;/b&gt; · sonnet&lt;br&gt;ejecuta los tests del encargo y revisa el diff&lt;br&gt;APTO / NO APTO + de quién es el fallo" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1260" width="260" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="v21" value="docs/evidencias/qa/HU-XXX.md&lt;br&gt;(lo escribe el coordinador)" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="1350" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v22" value="&lt;b&gt;Documentador&lt;/b&gt; · haiku&lt;br&gt;modo C: openspec archive · CHANGELOG&lt;br&gt;trazabilidad · PR «Closes #n»" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="1365" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="v23" value="&lt;b&gt;Puerta 3&lt;/b&gt; · persona&lt;br&gt;push + revisar PR&lt;br&gt;CI en verde → merge" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1455" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="v24" value="main" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1640" width="140" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="skill descargar-epicas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v2" target="v4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v4" target="v5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v5" target="v6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v6" target="v7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v7" target="v8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="no aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v7" target="v5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;dashed=1;" edge="1" parent="1" source="v8" target="v9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v8" target="v10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v10" target="v11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v11" target="v12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v12" target="v14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" value="no aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v12" target="v10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" value="escribe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;dashed=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="v14" target="v15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" value="① lanza" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v14" target="v16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" value="① lanza" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="v14" target="v17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v16" target="v18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v17" target="v19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e42" value="tests aceptados" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="v18" target="v20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e43" value="código" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="v19" target="v20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;dashed=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="v20" target="v21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" value="APTO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v20" target="v22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" value="NO APTO · código&lt;br&gt;→ nuevo encargo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=1;exitY=0.3;entryX=1;entryY=0.5;" edge="1" parent="1" source="v20" target="v17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="1282" />
+              <mxPoint x="910" y="1137" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e47" value="NO APTO · test" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=0;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="v20" target="v16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="1282" />
+              <mxPoint x="225" y="1107" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e48" value="NO APTO · spec&lt;br&gt;(SPEC-DESVIADA → decide una persona)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=0;exitY=0.8;entryX=0;entryY=0.75;" edge="1" parent="1" source="v20" target="v10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="1320" />
+              <mxPoint x="195" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e49" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v22" target="v23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e50" value="merge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v23" target="v24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e51" value="siguiente tarea" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.75;" edge="1" parent="1" source="v24" target="v14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="1665" />
+              <mxPoint x="930" y="1002" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v52" value="&lt;b&gt;Leyenda&lt;/b&gt;&lt;br&gt;&lt;span style='background:#e1d5e7'&gt;&amp;nbsp;Morado&amp;nbsp;&lt;/span&gt; subagente en sonnet&lt;br&gt;&lt;span style='background:#d5e8d4'&gt;&amp;nbsp;Verde&amp;nbsp;&lt;/span&gt; subagente en haiku (mecánico)&lt;br&gt;&lt;span style='background:#dae8fc'&gt;&amp;nbsp;Azul&amp;nbsp;&lt;/span&gt; coordinador (sesión principal)&lt;br&gt;&lt;span style='background:#ffe6cc'&gt;&amp;nbsp;Naranja&amp;nbsp;&lt;/span&gt; decisión humana&lt;br&gt;&lt;span style='background:#f5f5f5'&gt;&amp;nbsp;Gris&amp;nbsp;&lt;/span&gt; fichero / artefacto&lt;br&gt;&lt;span style='color:#b85450'&gt;- - ▶ rojo&lt;/span&gt; vuelta de corrección (máx. 2, después decide una persona)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="60" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="v53" value="&lt;b&gt;Contrato compartido diseñador ↔ implementador&lt;/b&gt;&lt;br&gt;Los dos leen el mismo encargo y, a partir de él, historia + spec + design.md (endpoint, respuesta, códigos de error TAL CUAL, reloj inyectable, app exportada en apps/api/src/app.ts).&lt;br&gt;Independencia de información: el diseñador no ve el código y el implementador no ve los tests; solo puede ejecutarlos." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="230" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="v54" value="&lt;b&gt;Memoria compartida&lt;/b&gt; (versionada en git)&lt;br&gt;• CLAUDE.md · convenciones e IDs&lt;br&gt;• docs/decisiones.md · decisiones cerradas (prevalecen)&lt;br&gt;• .claude/memory/ · decisiones del sistema y lecciones&lt;br&gt;• openspec/specs/ · la spec viva (fuente de verdad)&lt;br&gt;Todos la leen; se actualiza tras confirmación humana." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="400" width="420" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="v55" value="&lt;b&gt;Evidencias&lt;/b&gt; · docs/evidencias/&lt;br&gt;• puertas.md · aprobaciones (solo personas)&lt;br&gt;• sistema-agentes.md · este diagrama + contratos&lt;br&gt;• trazabilidad.md · épica → HU → CA → spec → test → commit&lt;br&gt;• cambios-requisitos.md · CR1/CR2, qué se rehízo y coste&lt;br&gt;• coste.md · budget.js report por persona&lt;br&gt;• lecciones.md" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="560" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="v56" value="&lt;b&gt;Qué NO se automatiza&lt;/b&gt; (decide una persona)&lt;br&gt;• Aprobar historias, specs y PR (P1, P2, P3)&lt;br&gt;• Push, PR y merge a main&lt;br&gt;• Qué hacer ante SPEC-DESVIADA o tras agotar las vueltas&lt;br&gt;• Qué épica atacar y qué recortar&lt;br&gt;• Aceptar, reordenar o aplazar un cambio de requisitos" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="730" width="420" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="v57" value="&lt;b&gt;Reglas comunes a todos los agentes&lt;/b&gt;&lt;br&gt;• Reciben RUTAS, no contenido&lt;br&gt;• Ante ambigüedad: «BLOQUEADO: motivo» y paran&lt;br&gt;• Máximo 2 reintentos dentro del agente y 2 vueltas del bucle&lt;br&gt;• Códigos de error y contratos de la épica TAL CUAL" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="880" width="420" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="v58" value="&lt;b&gt;Skills&lt;/b&gt; (recetas compartidas)&lt;br&gt;descargar-epicas · test-conventions · openspec-* (propose, apply, archive, sync, update)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1010" width="420" height="75" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Cambios de requisitos" id="cambios-de-requisitos">
+    <mxGraphModel dx="1442" dy="607" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v1" value="Sistema de agentes · cambios de requisitos (v3)" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="800" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="Persona&lt;br&gt;lanza &lt;b&gt;/cambio CR&amp;lt;n&amp;gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="50" width="220" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="&lt;b&gt;Coordinador&lt;/b&gt; · /cambio (sesión principal)&lt;br&gt;skill descargar-epicas&lt;br&gt;→ docs/epicas/CR&amp;lt;n&amp;gt;.md" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="&lt;b&gt;Analista&lt;/b&gt; · sonnet&lt;br&gt;análisis de impacto:&lt;br&gt;CR vs historias + openspec/specs/" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="250" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" value="docs/evidencias/cambios/CAMBIO-NN.md&lt;br&gt;qué cambia · historias afectadas · propuesta · coste estimado" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="350" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="&lt;b&gt;Puerta de cambio&lt;/b&gt; · persona&lt;br&gt;aceptar · reordenar · aplazar" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="430" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="&lt;b&gt;Analista&lt;/b&gt; · sonnet&lt;br&gt;actualiza historias y plan&lt;br&gt;(replanificación visible)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="550" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" value="&lt;b&gt;Puerta 1&lt;/b&gt; · persona" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="645" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" value="&lt;b&gt;Documentador&lt;/b&gt; · haiku&lt;br&gt;modo B: actualiza / crea / cierra issues&lt;br&gt;enlazando CAMBIO-NN" style="whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="755" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="v10" value="&lt;b&gt;Autor de specs&lt;/b&gt; · sonnet&lt;br&gt;change NUEVO con MODIFIED sobre la spec viva&lt;br&gt;(o actualiza el change aún abierto)" style="whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="845" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" value="&lt;b&gt;Puerta 2&lt;/b&gt; · persona" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="945" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" value="&lt;b&gt;Flujo normal&lt;/b&gt; (página 1) · /ciclo&lt;br&gt;los tests se actualizan primero → implementador&lt;br&gt;→ revisor → documentador → Puerta 3 → main" style="whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;dashed=1;fontSize=12;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1065" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" value="docs/evidencias/cambios-requisitos.md&lt;br&gt;qué se rompió · qué se rehízo · coste real" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontFamily=Courier New;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1170" width="300" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v2" target="v3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="ruta del CR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v3" target="v4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v4" target="v5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v5" target="v6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="acepta / reordena" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v6" target="v7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="aplaza&lt;br&gt;(queda anotado)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="v6" target="v5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="470" />
+              <mxPoint x="700" y="377" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v7" target="v8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v8" target="v9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="no aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v8" target="v7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v9" target="v10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v10" target="v11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;" edge="1" parent="1" source="v11" target="v12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="no aprueba" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;strokeColor=#b85450;fontColor=#b85450;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="v11" target="v10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;fontSize=10;sketch=1;curveFitting=1;jiggle=2;dashed=1;" edge="1" parent="1" source="v12" target="v13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v28" value="&lt;b&gt;Leyenda&lt;/b&gt;&lt;br&gt;&lt;span style='background:#e1d5e7'&gt;&amp;nbsp;Morado&amp;nbsp;&lt;/span&gt; subagente en sonnet&lt;br&gt;&lt;span style='background:#d5e8d4'&gt;&amp;nbsp;Verde&amp;nbsp;&lt;/span&gt; subagente en haiku (mecánico)&lt;br&gt;&lt;span style='background:#dae8fc'&gt;&amp;nbsp;Azul&amp;nbsp;&lt;/span&gt; coordinador (sesión principal)&lt;br&gt;&lt;span style='background:#ffe6cc'&gt;&amp;nbsp;Naranja&amp;nbsp;&lt;/span&gt; decisión humana&lt;br&gt;&lt;span style='background:#f5f5f5'&gt;&amp;nbsp;Gris&amp;nbsp;&lt;/span&gt; fichero / artefacto&lt;br&gt;&lt;span style='color:#b85450'&gt;- - ▶ rojo&lt;/span&gt; vuelta de corrección (máx. 2, después decide una persona)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="60" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="v29" value="&lt;b&gt;Según el estado de cada historia afectada&lt;/b&gt;&lt;br&gt;• Sin empezar: el analista actualiza la historia&lt;br&gt;• Change abierto: se actualiza ese change; las tareas a rehacer vuelven a [ ]&lt;br&gt;• Terminada (archivada): change NUEVO (MODIFIED); nunca parchear el código&lt;br&gt;• Nueva: historia nueva en el plan&lt;br&gt;• Eliminada: cerrar el issue enlazando CAMBIO-NN" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="230" width="420" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="v30" value="&lt;b&gt;Criterio D (10 %)&lt;/b&gt;&lt;br&gt;Los dos CR entran por el sistema · ningún agente se rediseña · tests actualizados · replanificación visible · sabemos qué se rompió y cuánto costó.&lt;br&gt;Medir el coste antes y después de cada CR (budget.js report)." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="400" width="420" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Agentes y contratos" id="agentes-y-contratos">
+    <mxGraphModel dx="1442" dy="607" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v1" value="Agentes, contratos y modelos (v3)" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="800" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="&lt;table border='1' cellpadding='6' style='border-collapse:collapse;font-size:11px;width:100%'&gt;&lt;tr style='background:#f5f5f5'&gt;&lt;th align='left'&gt;Agente&lt;/th&gt;&lt;th align='left'&gt;Modelo&lt;/th&gt;&lt;th align='left'&gt;Entradas (rutas)&lt;/th&gt;&lt;th align='left'&gt;Salidas&lt;/th&gt;&lt;th align='left'&gt;Puerta&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Coordinador (/ciclo, /cambio)&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;sesión (sonnet)&lt;/td&gt;&lt;td align='left'&gt;id de épica o CR&lt;/td&gt;&lt;td align='left'&gt;rama, encargos, qa/HU-XXX.md, llamadas a subagentes&lt;/td&gt;&lt;td align='left'&gt;se detiene en todas&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Analista&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;sonnet&lt;/td&gt;&lt;td align='left'&gt;docs/epicas/E&amp;lt;N&amp;gt;.md, E0.md, openspec/specs/&lt;/td&gt;&lt;td align='left'&gt;docs/historias/HU-XXX.md, docs/plan/E&amp;lt;N&amp;gt;-plan.md; en CR: CAMBIO-NN.md&lt;/td&gt;&lt;td align='left'&gt;P1 · PC&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Autor de specs&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;sonnet&lt;/td&gt;&lt;td align='left'&gt;historias aprobadas de la épica&lt;/td&gt;&lt;td align='left'&gt;openspec/changes/e&amp;lt;N&amp;gt;-&amp;lt;slug&amp;gt;/ (proposal, specs, design.md, tasks.md)&lt;/td&gt;&lt;td align='left'&gt;P2&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Diseñador de tests&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;sonnet&lt;/td&gt;&lt;td align='left'&gt;docs/encargos/Tarea-N.md&lt;/td&gt;&lt;td align='left'&gt;apps/&amp;lt;ws&amp;gt;/tests/*.test.ts, Tarea-N.tests.md, informe DONE/BLOCKED&lt;/td&gt;&lt;td align='left'&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Implementador&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;haiku → sonnet si falla&lt;/td&gt;&lt;td align='left'&gt;docs/encargos/Tarea-N.md&lt;/td&gt;&lt;td align='left'&gt;código en apps/&amp;lt;ws&amp;gt;/src, tasks.md [x], commit; o SPEC-DESVIADA&lt;/td&gt;&lt;td align='left'&gt;P2 previa&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Revisor&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;sonnet&lt;/td&gt;&lt;td align='left'&gt;encargo + spec + tests + diff de la rama&lt;/td&gt;&lt;td align='left'&gt;veredicto APTO / NO APTO, de quién es el fallo, hallazgos de seguridad&lt;/td&gt;&lt;td align='left'&gt;—&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align='left'&gt;&lt;b&gt;Documentador&lt;/b&gt;&lt;/td&gt;&lt;td align='left'&gt;haiku&lt;/td&gt;&lt;td align='left'&gt;modo A/B/C + rutas aprobadas&lt;/td&gt;&lt;td align='left'&gt;issues [HU-XXX], archive, CHANGELOG, trazabilidad, PR «Closes #n»&lt;/td&gt;&lt;td align='left'&gt;P1 · PC · P3&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1060" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="&lt;b&gt;Por qué cada modelo&lt;/b&gt;&lt;br&gt;• sonnet: requisitos, specs, tests, revisión (necesitan razonar)&lt;br&gt;• haiku: publicar issues, abrir PR, archivar, CHANGELOG (mecánico)&lt;br&gt;• implementador en haiku porque las tareas llegan muy especificadas; si falla, el coordinador lo relanza en sonnet y lo anota (escalado medido)&lt;br&gt;• opus: solo si se justifica y se documenta" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="520" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="&lt;b&gt;Bucles de corrección&lt;/b&gt;&lt;br&gt;• NO APTO · código → nuevo encargo al implementador&lt;br&gt;• NO APTO · test → vuelve al diseñador de tests&lt;br&gt;• NO APTO · spec → SPEC-DESVIADA, decide una persona&lt;br&gt;• Máximo 2 vueltas; después decide una persona" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fillColor=#ffffff;strokeColor=#999999;spacing=8;sketch=1;curveFitting=1;jiggle=2;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="480" width="520" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
