@@ -33,23 +33,15 @@ coordinador ──escribe──▶ docs/encargos/Tarea-N.md ──lee──▶ i
 
 - `Tarea-N.tests.md`: mapa de trazabilidad criterio → test → requisito, escrito por `disenador-tests`.
 
-## De dónde salen los requisitos
-
-Las épicas, las historias y los changes de OpenSpec están en **`origin/main`**, no en `main` local. Antes de escribir un encargo, el coordinador:
-
-1. Ejecuta `git fetch origin`.
-2. Lee cada fichero con `git show origin/main:<ruta>`, por ejemplo `git show origin/main:docs/historias/HU-104.md`.
-3. Si el agente necesita el fichero y no está en su árbol de trabajo, lo copia a la misma `<ruta>` antes de lanzarlo. Usa `Write`, no la redirección `>`.
-
 ## Qué hace el coordinador cuando termina `disenador-tests`
 
-1. Lanzarlo con `isolation: "worktree"`, para que trabaje aislado del implementador. No hace falta que el árbol esté limpio: en su primera herramienta, el agente guarda un *baseline* con los cambios que ya existían (el encargo, los requisitos copiados de `origin/main`…). Lo guarda en `.claude/scratchpad/verify-scope/baseline-<agent_id>.json`. Solo cuentan como suyos los ficheros nuevos o con contenido distinto al del baseline. Si falta el baseline, la comprobación es estricta: cuenta todo lo que salga en `git status`.
+1. Lanzarlo con `isolation: "worktree"`, para que trabaje aislado del implementador. No hace falta que el árbol esté limpio: en su primera herramienta, el agente guarda un *baseline* con los cambios que ya existían (por ejemplo, el encargo). Lo guarda en `.claude/scratchpad/verify-scope/baseline-<agent_id>.json`. Solo cuentan como suyos los ficheros nuevos o con contenido distinto al del baseline. Si falta el baseline, la comprobación es estricta: cuenta todo lo que salga en `git status`.
 2. Al terminar, el hook del agente deja el veredicto de alcance en **`.claude/scratchpad/verify-scope/Tarea-<N>.txt`**. Si el agente no escribió `Tarea-<N>.tests.md`, solo queda `latest-disenador-tests.txt`. El coordinador lo lee con `Read`, sin confirmación. La línea `baseline:` indica si se usó el baseline.
 3. Según la primera línea del fichero:
-   - `verdict: OK` → acepta los tests. El hook Stop ya ha hecho commit en la rama del worktree solo de los ficheros del veredicto (`git add -- <ficheros>`, nunca `-A`), con el mensaje `[<HU-XXX o Tarea-N>] tests: <Tarea-N>`. El coordinador integra con `git merge --ff-only <rama del worktree>`. Según la línea `commit:` del veredicto:
-     - `commit: <sha>` → integrar con `git merge --ff-only`.
+   - `verdict: OK` → acepta los tests. El hook Stop ya ha hecho commit en la rama del worktree solo de los ficheros del veredicto (`git add -- <ficheros>`, nunca `-A`), con el mensaje `[<HU-XXX o Tarea-N>] tests: <Tarea-N>`. Según la línea `commit:` del veredicto:
+     - `commit: <sha>` → integrar con `git cherry-pick <sha>`. No vale un *fast-forward*: como el implementador trabaja en paralelo, la rama ya ha avanzado con su commit.
      - `commit: ERROR <motivo>` → el veredicto sigue siendo OK, pero no hay commit: revisar el motivo y hacer el commit a mano, solo de los ficheros del veredicto.
-     - `commit: skipped (main working tree, …)` → el agente no corrió en un worktree; no hay nada que integrar con merge.
+     - `commit: skipped (main working tree, …)` → el agente no corrió en un worktree; no hay commit que integrar.
    - `verdict: REJECT` o `verdict: ERROR` → rechaza la tarea, descarta los cambios (pide confirmación humana) y la relanza o avisa.
    - **No existe el fichero** → respaldo: `git status --porcelain --untracked-files=all` en el worktree y aplicar las reglas de alcance a mano. Si hay duda, rechazar.
 4. Comprobar que `checked_at` es posterior al lanzamiento del agente, para no leer un veredicto antiguo.
