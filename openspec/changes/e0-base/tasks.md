@@ -10,7 +10,7 @@
 - [x] 2.1 Crear `/apps/api/src/errors.ts`: `type ErrorCode` (catálogo de design.md, incluido `RUTA_NO_ENCONTRADA` 404 y `ERROR_INTERNO` 500), `class AppError(code: ErrorCode, message: string)` con `status` derivado: 404 `*_NO_ENCONTRADA` (excepto `USUARIO_NO_ENCONTRADO`), 422 (`PARAMETRO_INVALIDO`, `USUARIO_NO_ENCONTRADO`, `FECHA_NO_PERMITIDA`, `DESCRIPCION_INVALIDA`, `TIPO_NO_APLICABLE`), 409 (resto de la tabla), 403 (`NO_ES_TITULAR`, `ROL_NO_AUTORIZADO`), 500 (`ERROR_INTERNO`). Códigos sin renombrar. Cubre HU-102 CA1, CA2.
 - [x] 2.2 Crear `/apps/api/src/middleware/errorHandler.ts`: `errorHandler(err, req, res, next)` responde `{ code, message }` con el `status` del `AppError`; `ZodError` a 422 `PARAMETRO_INVALIDO`; otro a 500 `ERROR_INTERNO`. `message` siempre en castellano. Cubre HU-102 CA1, CA3, CA4.
 - [x] 2.3 Crear `/apps/api/src/validate.ts`: `parse<T>(schema: ZodType<T>, data: unknown): T` que lanza `AppError('PARAMETRO_INVALIDO', ...)` sin tocar datos. Cubre HU-102 CA3.
-- [ ] 2.4 Tests `/apps/api/tests/errores.test.ts` (Supertest, rutas de prueba): `it('[HU-102] CA1 ...')` a CA6, incluidos 404 `ESTACION_NO_ENCONTRADA` y 403 `NO_ES_TITULAR`/`ROL_NO_AUTORIZADO`.
+- [x] 2.4 Tests `/apps/api/tests/errores.test.ts` (Supertest, rutas de prueba): `it('[HU-102] CA1 ...')` a CA6, incluidos 404 `ESTACION_NO_ENCONTRADA` y 403 `NO_ES_TITULAR`/`ROL_NO_AUTORIZADO`.
 
 ## 3. Reloj inyectable (HU-103)
 
