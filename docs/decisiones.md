@@ -64,7 +64,7 @@ Cuerpo de error siempre `{ code, message }`, con `message` en castellano.
 ## 6. Decisiones de cierre (E2, E3, E4)
 
 ### E2 (Préstamo y devolución)
-- **Horario `07:00–22:00` (HU-200)**: inclusivo (`07:00:00` a `22:00:00` permitido; `> 22:00:00` → 409 `FUERA_DE_SERVICIO`). El bloqueo de usuario en tests de E2 se prepara ad-hoc (compatible con E3).
+- **Horario `07:00–22:00` (HU-200)**: inclusivo (`07:00:00` a `22:00:00` permitido; `> 22:00:00` → 409 `FUERA_DE_SERVICIO`). Contrato compartido E2↔E3 para bloqueo de usuario: columna `usuarios.bloqueado_hasta TEXT NULL` (ISO 8601 UTC; bloqueado si `bloqueado_hasta > now`). Los tests de E2 lo preparan escribiendo esa columna.
 - **Desbloqueo y reserva (HU-201)**: al pasar a `EN_USO` con `estacionId = null` el dock queda libre (ya fijado en HU-002 CA6). La reserva es válida en el instante exacto `expiraEn` (`now <= expiraEn`).
 - **Precedencia R6 (HU-202)**: al caducar la reserva el vehículo vuelve a `DISPONIBLE` para otros usuarios; si el titular original intenta desbloquearla tras caducar devuelve `RESERVA_CADUCADA` (respetando precedencia R1–R6 de E2).
 - **Mantenimiento único (HU-203, HU-206)**: un único endpoint `POST /api/mantenimiento/ejecutar` con reloj inyectable (`createApp({ clock })`) ejecuta caducidad de reservas (R6) y marcado de préstamos excedidos (R12).
