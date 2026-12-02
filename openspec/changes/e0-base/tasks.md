@@ -21,9 +21,9 @@
 
 ## 4. Usuarios y X-User-Id (HU-101)
 
-- [ ] 4.1 Esquema en `/apps/api/src/db/schema.sql`: `usuarios(id TEXT PRIMARY KEY, nombre TEXT NOT NULL, rol TEXT NOT NULL CHECK (rol IN ('USUARIO','OPERARIO','GESTOR')))`. Cubre HU-101 CA2.
-- [ ] 4.2 Crear `/apps/api/src/middleware/usuario.ts`: `identificarUsuario(db): RequestHandler` (con `X-User-Id` inexistente lanza `AppError('USUARIO_NO_ENCONTRADO', 'El usuario indicado no existe')` 422; si existe fija `req.usuario = { id, nombre, rol }`; si falta fija `req.usuario = null`), más `requireUser` (422 `PARAMETRO_INVALIDO` si falta `req.usuario`) y `requireRole(...roles)` (403 `ROL_NO_AUTORIZADO`). Sin contraseña ni token. Cubre HU-101 CA3, CA4.
-- [ ] 4.3 Crear `/apps/api/src/routes/usuarios.ts`: `GET /api/usuarios` responde 200 `Usuario[] = { id, nombre, rol }[]` ordenado por id. Cubre HU-101 CA1.
+- [x] 4.1 Esquema en `/apps/api/src/db/schema.sql`: `usuarios(id TEXT PRIMARY KEY, nombre TEXT NOT NULL, rol TEXT NOT NULL CHECK (rol IN ('USUARIO','OPERARIO','GESTOR')))`. Cubre HU-101 CA2.
+- [x] 4.2 Crear `/apps/api/src/middleware/usuario.ts`: `identificarUsuario(db): RequestHandler` (con `X-User-Id` inexistente lanza `AppError('USUARIO_NO_ENCONTRADO', 'El usuario indicado no existe')` 422; si existe fija `req.usuario = { id, nombre, rol }`; si falta fija `req.usuario = null`), más `requireUser` (422 `PARAMETRO_INVALIDO` si falta `req.usuario`) y `requireRole(...roles)` (403 `ROL_NO_AUTORIZADO`). Sin contraseña ni token. Cubre HU-101 CA3, CA4.
+- [x] 4.3 Crear `/apps/api/src/routes/usuarios.ts`: `GET /api/usuarios` responde 200 `Usuario[] = { id, nombre, rol }[]` ordenado por id. Cubre HU-101 CA1.
 - [x] 4.4 No crear rutas de login/registro/token; test que recorre `app._router`/rutas y comprueba su ausencia. Cubre HU-101 CA5.
 - [x] 4.5 Tests `/apps/api/tests/usuarios.test.ts` con BD en memoria y los 5 usuarios semilla insertados en el test: `[HU-101] CA1`..`CA5`.
 
