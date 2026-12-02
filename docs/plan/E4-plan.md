@@ -1,6 +1,6 @@
 # Plan E4 · Incidencias, mantenimiento y panel de flota
 
-Estado de las historias: todas en `borrador` (pendientes de aprobación humana).
+Estado de las historias: todas en `aprobada` (Puerta 1).
 
 | Orden | Historia | Título | Prioridad | Estimación | Dependencias |
 |---|---|---|---|---|---|

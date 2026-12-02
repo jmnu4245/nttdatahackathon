@@ -1,6 +1,6 @@
 # Plan E3 · Tarifas, bonos y penalizaciones
 
-Estado de las historias: todas en `borrador` (pendientes de aprobación humana). E3 depende de E1 (HU-001 usuarios semilla) y de E2 (préstamos, devolución, `USUARIO_BLOQUEADO`).
+Estado de las historias: todas en `aprobada` (Puerta 1). E3 depende de E1 (HU-001 usuarios semilla) y de E2 (préstamos, devolución, `USUARIO_BLOQUEADO`).
 
 | Orden | Historia | Título | Prioridad | Estimación | Dependencias |
 |---|---|---|---|---|---|
