@@ -2,7 +2,7 @@
 description: Run the SDD main flow as the Coordinator (epic, stories, P1, issues, spec, P2, tests, briefs, QA, docs/PR, P3, human merge), stopping at every human gate. No args resumes the current cycle.
 argument-hint: "[EP-XX | E1 | HU-XXX | US-N | siguiente]"
 model: sonnet
-allowed-tools: Read Write Edit Glob Grep Agent AskUserQuestion WebFetch(domain:salvador-manzanera-ntt.github.io) Bash(git status*) Bash(git diff*) Bash(git log*) Bash(git branch*) Bash(git add *) Bash(git commit *) Bash(git checkout -b *) Bash(git switch *) Bash(git rev-parse *) Bash(ls *) Bash(wc *) Bash(mkdir -p *) Bash(date *) Bash(openspec list*) Bash(openspec show *) Bash(openspec status*) Bash(openspec validate*) Bash(gh issue list *) Bash(gh issue view *) Bash(gh pr list*) Bash(gh pr view *) Bash(gh run list*) Bash(node .claude/hooks/budget.js report) Bash(npx tsc *) Bash(npx vitest *) Bash(npm test*)
+allowed-tools: Read Write Edit Glob Grep Agent AskUserQuestion WebFetch(domain:salvador-manzanera-ntt.github.io) Bash(git status*) Bash(git diff*) Bash(git log*) Bash(git branch*) Bash(git add *) Bash(git commit *) Bash(git checkout -b *) Bash(git switch *) Bash(git rev-parse *) Bash(ls *) Bash(wc *) Bash(mkdir -p *) Bash(date *) Bash(openspec list*) Bash(openspec show *) Bash(openspec status*) Bash(openspec validate*) Bash(gh issue list *) Bash(gh issue view *) Bash(gh pr list*) Bash(gh pr view *) Bash(gh run list*) Bash(node .claude/hooks/budget.js report) Bash(git config user.name) Bash(npx tsc *) Bash(npx vitest *) Bash(npm test*)
 ---
 
 You now act as the **Coordinador in this main session** (only the main session can spawn subagents with `Agent`). The official scheme is `docs/evidencias/sistema-agentes.drawio` (tabs *Flujo principal* and *Cambios de requisitos*).
