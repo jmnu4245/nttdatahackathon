@@ -1,0 +1,42 @@
+export const ERROR_STATUS = {
+  ESTACION_NO_ENCONTRADA: 404,
+  VEHICULO_NO_ENCONTRADO: 404,
+  PRESTAMO_NO_ENCONTRADO: 404,
+  INCIDENCIA_NO_ENCONTRADA: 404,
+  RUTA_NO_ENCONTRADA: 404,
+  PARAMETRO_INVALIDO: 422,
+  USUARIO_NO_ENCONTRADO: 422,
+  FECHA_NO_PERMITIDA: 422,
+  DESCRIPCION_INVALIDA: 422,
+  TIPO_NO_APLICABLE: 422,
+  VEHICULO_NO_DISPONIBLE: 409,
+  PRESTAMO_ACTIVO: 409,
+  PRESTAMO_YA_FINALIZADO: 409,
+  BATERIA_INSUFICIENTE: 409,
+  RESERVA_CADUCADA: 409,
+  FUERA_DE_SERVICIO: 409,
+  USUARIO_BLOQUEADO: 409,
+  ESTACION_LLENA: 409,
+  ESTACION_NO_OPERATIVA: 409,
+  BONO_YA_ACTIVO: 409,
+  INCIDENCIA_DUPLICADA: 409,
+  LIMITE_INCIDENCIAS: 409,
+  TRANSICION_INVALIDA: 409,
+  NO_ES_TITULAR: 403,
+  ROL_NO_AUTORIZADO: 403,
+  ERROR_INTERNO: 500,
+} as const satisfies Record<string, number>;
+
+export type ErrorCode = keyof typeof ERROR_STATUS;
+
+export class AppError extends Error {
+  readonly code: ErrorCode;
+  readonly status: number;
+
+  constructor(code: ErrorCode, message: string) {
+    super(message);
+    this.name = "AppError";
+    this.code = code;
+    this.status = ERROR_STATUS[code];
+  }
+}
