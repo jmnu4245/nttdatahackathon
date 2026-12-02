@@ -1,13 +1,15 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Escribe todos los artefactos y mensajes de UI/API en castellano.
+  Decisiones cerradas en docs/decisiones.md: prevalecen sobre historias y planes.
+  API: prefijo /api; usuario por cabecera X-User-Id (sin login/JWT);
+  errores siempre { code, message } con 404 (inexistente), 422 (validación),
+  409 (conflicto de negocio/estado) y 403 (permisos/titularidad).
+  Importes en céntimos (enteros); formato español "1.234,50 €" con espacio normal.
+  Dominio con reloj inyectable (now: Date / createApp({ clock })).
+  Seed idempotente (npm run seed); autoseed en dev solo si la BD está vacía.
+  UI en castellano, responsive, con labels y contraste mínimo 4,5:1.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
