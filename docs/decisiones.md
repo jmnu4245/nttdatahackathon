@@ -70,6 +70,8 @@ Cuerpo de error siempre `{ code, message }`, con `message` en castellano.
 - **Mantenimiento único (HU-203, HU-206)**: un único endpoint `POST /api/mantenimiento/ejecutar` con reloj inyectable (`createApp({ clock })`) ejecuta caducidad de reservas (R6) y marcado de préstamos excedidos (R12).
 - **Devolución (HU-204)**: devolver un préstamo ya `FINALIZADO` devuelve `409` `PRESTAMO_YA_FINALIZADO`. El `:id` de `POST /api/prestamos/:id/devolver` es el `id` interno del préstamo.
 - **Batería y UI (HU-205, HU-208)**: R11 usa los `minutos` redondeados hacia arriba (confirmado CA6). La UI muestra el indicador de préstamo excedido (confirmado CA7).
+- **Reserva propia caducada (2026-12-03, confirmado por la persona)**: `reservaDeVehiculo` devuelve la reserva más reciente del usuario sobre el vehículo sin ventana temporal; un desbloqueo directo de un vehículo `DISPONIBLE` cuya última reserva propia está `CADUCADA` da `RESERVA_CADUCADA`. Se acepta así.
+- **Fechas en E2 (2026-12-03)**: `string` ISO 8601 UTC (`toISOString()`) en BD, repo, tipos `Reserva`/`Prestamo` y JSON; solo los argumentos de reloj son `Date`.
 
 ### E3 (Tarifas, bonos y penalizaciones)
 - **Dependencias (HU-300, HU-301)**: añadir `HU-201` (modelo `Prestamo`) a las dependencias de `HU-300` en `E3-plan.md`; confirmar `GET /api/prestamos/:id` como consulta de préstamo (E2).
