@@ -11,7 +11,7 @@
 - [x] 2.1 Crear `apps/api/src/domain/vehiculos.ts`: `esBateriaBaja(v: {tipo; bateria: number|null}): boolean` (`PATINETE && bateria !== null && bateria < 20`) y `esReservable(v): boolean` (`estado === 'DISPONIBLE' && !esBateriaBaja(v)`); tipo `VehiculoDto`. Cubre HU-006 CA1-CA5, CA10-CA12.
 - [x] 2.2 Crear `apps/api/src/domain/estaciones.ts`: `calcularResumen(estacion, vehiculosPresentes): EstacionResumen` (R2, R3) y `calcularSemaforo(docksLibres: number, disponibles: number): 'VACIA'|'NORMAL'|'LLENA'` (`docksLibres === 0` -> LLENA; `disponibles === 0` -> VACIA; si no NORMAL). Cubre HU-003 CA1-CA8, HU-002 CA3, CA5-CA7.
 - [x] 2.3 Crear `apps/api/src/domain/filtros.ts`: `filtrarVehiculos(vehiculos, filtros: {tipo?; estacionId?; soloDisponibles: boolean; bateriaMin?: number}): VehiculoDto[]` (Y; `bateriaMin` excluye bicis; `estacionId` excluye EN_USO; orden por id). Cubre HU-005 CA1-CA8, CA11, CA20-CA22.
-- [ ] 2.4 Tests de dominio `apps/api/tests/domain/*.test.ts` con nombres `[HU-003] CA1 ...`, etc.
+- [x] 2.4 Tests de dominio `apps/api/tests/domain/*.test.ts` con nombres `[HU-003] CA1 ...`, etc.
 
 ## 3. API REST (HU-002, HU-004, HU-005, HU-006)
 
