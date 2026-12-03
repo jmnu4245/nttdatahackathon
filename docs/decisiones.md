@@ -80,6 +80,9 @@ Cuerpo de error siempre `{ code, message }`, con `message` en castellano.
 - **Precedencia y cuenta (HU-306, HU-307)**: `NO_ES_TITULAR` (403) se valida siempre primero. El historial en "Mi cuenta" viene ordenado por `inicio` descendente (más reciente primero), sin paginación. Un bono con `desde` futuro devuelve `bono: null` hasta que entre en vigor (`desde <= hoy <= hasta`). `bloqueo.hasta` en API se devuelve en ISO 8601 UTC (la UI lo formatea a `Europe/Madrid`). Contrato E3↔E4: `prestamos.sin_cobro INTEGER NOT NULL DEFAULT 0` (E4 lo escribe a `1` en incidencia `GRAVE` sobre viaje en curso; E3 solo lo lee).
 - **UI de E3 (HU-308, HU-309)**: con 0 excesos se oculta el aviso; con 1 exceso se usa el texto del wireframe; con bloqueo activo se sustituye por el aviso de bloqueo y su fecha fin; con 2+ excesos sin bloqueo activo se muestra "Llevas N excesos de uso en los últimos 30 días.". En contratación, la UI mantiene la acción disponible y muestra el `message` de error de la API si falla.
 
+- **Titularidad en consulta de préstamo (2026-12-03, confirmado por la persona)**: `GET /api/prestamos/:id` exige ser el titular; si no, 403 `NO_ES_TITULAR` (coherente con `/cuenta` y con `devolver`). Orden: 422 `USUARIO_NO_ENCONTRADO` → 404 `PRESTAMO_NO_ENCONTRADO` → 403 `NO_ES_TITULAR`.
+- **HU-309 CA2 (2026-12-03, confirmado por la persona)**: tras contratar se cierra el formulario (desaparece el botón de confirmar) y «Contratar bono» sigue siempre visible.
+
 ### E4 (Incidencias, mantenimiento y panel)
 - **Semilla (HU-400)**: `npm run seed` repetido es idempotente sin sobreescribir el estado de la incidencia semilla si ya existe (coherente con HU-001).
 - **Reportar y límites (HU-401, HU-402)**: precedencia de validación `R1 → R2 → R3 → R4` (`INCIDENCIA_DUPLICADA` antes que `LIMITE_INCIDENCIAS`). Sí se permite reportar sobre vehículos ya `AVERIADO` o en estación inactiva. Un reporte rechazado no cuenta para el límite de 5 diarios.

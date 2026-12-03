@@ -48,6 +48,19 @@ Al devolver un vehículo (`POST /api/prestamos/:id/devolver`) el sistema SHALL c
 - **WHEN** se consulta GET /api/prestamos/:id
 - **THEN** totalCent = 50 y no hay llamada a pasarela de pago
 
+### Requirement: Consulta de préstamo solo para el titular
+`GET /api/prestamos/:id` MUST exigir ser el titular del préstamo; en caso contrario SHALL responder 403 `NO_ES_TITULAR`, con orden 422 `USUARIO_NO_ENCONTRADO` -> 404 `PRESTAMO_NO_ENCONTRADO` -> 403 `NO_ES_TITULAR`.
+
+#### Scenario: HU-301 CA9 Solo el titular consulta el préstamo
+- **GIVEN** un préstamo de u1 y u2 como usuario de la cabecera X-User-Id
+- **WHEN** u2 hace GET /api/prestamos/:id
+- **THEN** responde 403 con code NO_ES_TITULAR
+
+#### Scenario: HU-301 CA9 Orden de errores en la consulta
+- **GIVEN** una cabecera X-User-Id inexistente, o un id de préstamo inexistente con usuario válido
+- **WHEN** se hace GET /api/prestamos/:id
+- **THEN** responde 422 USUARIO_NO_ENCONTRADO en el primer caso y 404 PRESTAMO_NO_ENCONTRADO en el segundo, antes de comprobar la titularidad
+
 ### Requirement: Ventajas por bono vigente al inicio
 El sistema SHALL aplicar el bono vigente en el instante de inicio del préstamo, no el de la devolución. La vigencia MUST ser inclusiva en `desde` y `hasta` (día en Europe/Madrid). BASICO y PLUS MUST dar 60 min gratis en bici. PLUS MUST aplicar 50 % al importe del patinete con redondeo al céntimo (.5 hacia arriba). BASICO MUST NOT cambiar el patinete.
 

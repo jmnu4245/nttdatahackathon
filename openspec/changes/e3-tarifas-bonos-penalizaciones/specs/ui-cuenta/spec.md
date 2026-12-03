@@ -74,7 +74,7 @@ La interfaz SHALL permitir contratar un bono desde Mi cuenta con selector de tip
 #### Scenario: HU-309 CA2 Contratación correcta
 - **GIVEN** el reloj en 2026-12-01 y el formulario abierto
 - **WHEN** elige PLUS, desde 2026-12-01 y confirma
-- **THEN** se llama a POST /api/usuarios/u1/bonos, Mi cuenta muestra el bono PLUS hasta el 2026-12-30 y el botón desaparece
+- **THEN** se llama a POST /api/usuarios/u1/bonos, Mi cuenta muestra el bono PLUS hasta el 2026-12-30, el formulario se cierra (desaparece el botón de confirmar) y el botón "Contratar bono" sigue visible
 
 #### Scenario: HU-309 CA3 Fecha pasada
 - **GIVEN** el formulario abierto
