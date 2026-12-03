@@ -3,7 +3,7 @@
 - [x] 1.1 Modificar `apps/api/src/db/schema.sql`: tablas `reservas` y `prestamos` (ver design.md), `UNIQUE(codigo)`, y columna `usuarios.bloqueado_hasta TEXT NULL` si no existe. Cubre HU-201 CA3.
 - [x] 1.2 Crear `apps/api/src/domain/prestamos.ts` (funciones puras, `now: Date`): `dentroDeHorario(now): boolean` (07:00:00-22:00:00 inclusivo, Madrid); `validarAcceso(ctx: { now; vehiculo; usuarioId; bloqueado: boolean; tieneActivo: boolean; reservaPropia: Reserva|null; accion: 'reservar'|'desbloquear' }): void` que lanza `AppError` en orden R1 `FUERA_DE_SERVICIO`, R2 `VEHICULO_NO_DISPONIBLE`, R3 `USUARIO_BLOQUEADO`, R4 `PRESTAMO_ACTIVO`, R5 `BATERIA_INSUFICIENTE`, R6 `RESERVA_CADUCADA` (todos 409 `{ code, message }` en castellano); `generarCodigo(rnd): string` (`/^BC-[A-Z0-9]{4}$/`). Cubre HU-200 CA3-CA8, CA13-CA18, CA20, CA21, HU-201 CA7-CA19, HU-202 CA1-CA6.
 - [x] 1.3 En el mismo fichero: `calcularMinutos(inicio: Date, fin: Date): number` (`ceil(ms/60000)`), `esExcedido(inicio, fin, yaExcedido: boolean): boolean` (`> 4 h` en ms, 4 h exactas no), `bateriaTrasViaje(tipo, bateria: number|null, minutos: number): number|null` (`max(0, b - floor(minutos/3))`, null si bici). Cubre HU-204 CA2-CA4, HU-205 CA1-CA7, HU-206 CA1-CA5.
-- [ ] 1.4 Tests `apps/api/tests/domain/prestamos.test.ts` con nombres `[HU-202] CA1 ...`, etc.
+- [x] 1.4 Tests `apps/api/tests/domain/prestamos.test.ts` con nombres `[HU-202] CA1 ...`, etc.
 
 ## 2. Repositorio (HU-200, HU-201, HU-203, HU-204)
 
