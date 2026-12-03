@@ -16,13 +16,13 @@
 - [x] 1.2 Crear `apps/api/src/domain/prestamos.ts` (funciones puras, `now: Date`): `dentroDeHorario(now): boolean` (07:00:00-22:00:00 inclusivo, Madrid); `validarAcceso(ctx: { now; vehiculo; usuarioId; bloqueado: boolean; tieneActivo: boolean; reservaPropia: Reserva|null; accion: 'reservar'|'desbloquear' }): void` que lanza `AppError` en orden R1 `FUERA_DE_SERVICIO`, R2 `VEHICULO_NO_DISPONIBLE`, R3 `USUARIO_BLOQUEADO`, R4 `PRESTAMO_ACTIVO`, R5 `BATERIA_INSUFICIENTE`, R6 `RESERVA_CADUCADA` (todos 409 `{ code, message }` en castellano); `generarCodigo(rnd): string` (`/^BC-[A-Z0-9]{4}$/`). Cubre HU-200 CA3-CA8, CA13-CA18, CA20, CA21, HU-201 CA7-CA19, HU-202 CA1-CA6.
 - [x] 1.3 En el mismo fichero: `calcularMinutos(inicio: Date, fin: Date): number` (`ceil(ms/60000)`), `esExcedido(inicio, fin, yaExcedido: boolean): boolean` (`> 4 h` en ms, 4 h exactas no), `bateriaTrasViaje(tipo, bateria: number|null, minutos: number): number|null` (`max(0, b - floor(minutos/3))`, null si bici). Cubre HU-204 CA2-CA4, HU-205 CA1-CA7, HU-206 CA1-CA5.
 - [x] 1.4 Tests `apps/api/tests/domain/prestamos.test.ts` con nombres `[HU-202] CA1 ...`, etc.
-- [ ] 1.5 Alinear tipos con la convención de fechas (cambio mínimo, no reabre 1.2-1.4): en `apps/api/src/domain/prestamos.ts` cambiar `Reserva.creadaEn` y `Reserva.expiraEn` de `Date` a `string` (ISO UTC); `reservaVencida` pasa a `now.getTime() > Date.parse(reserva.expiraEn)`. Sin otros cambios de comportamiento: los tests de 1.4 (que ya usan strings) deben seguir verdes y `tsc` sin errores. Cubre la coherencia de HU-200 CA1/CA2.
+- [x] 1.5 Alinear tipos con la convención de fechas (cambio mínimo, no reabre 1.2-1.4): en `apps/api/src/domain/prestamos.ts` cambiar `Reserva.creadaEn` y `Reserva.expiraEn` de `Date` a `string` (ISO UTC); `reservaVencida` pasa a `now.getTime() > Date.parse(reserva.expiraEn)`. Sin otros cambios de comportamiento: los tests de 1.4 (que ya usan strings) deben seguir verdes y `tsc` sin errores. Cubre la coherencia de HU-200 CA1/CA2.
 
 ## 2. Repositorio (HU-200, HU-201, HU-203, HU-204)
 
 Todas las funciones reciben `db: Database` primero, son síncronas (better-sqlite3) y las escrituras van en `db.transaction(...)`: si lanzan, no queda ningún efecto.
 
-- [ ] 2.1 Crear `apps/api/src/repo/prestamos.ts` con exactamente estas firmas (exporta también los tipos de la sección 0):
+- [x] 2.1 Crear `apps/api/src/repo/prestamos.ts` con exactamente estas firmas (exporta también los tipos de la sección 0):
   - `cargarVehiculo(db, vehiculoId: string): VehiculoCargado | null` (lectura de `vehiculos`).
   - `reservaActivaDeUsuario(db, usuarioId: string): Reserva | null`: reserva con `estado = 'ACTIVA'` del usuario, **sin filtrar por vigencia** (la ruta calcula `tieneActivo = r !== null && now.getTime() <= Date.parse(r.expiraEn)`).
   - `reservaDeVehiculo(db, vehiculoId: string, usuarioId: string): Reserva | null`: la reserva **más reciente** (`creada_en DESC`, desempate `rowid DESC`) de ese usuario sobre ese vehículo, de cualquier estado; es el `reservaPropia` de `validarAcceso`. Si no hay, `null`.
@@ -35,7 +35,7 @@ Todas las funciones reciben `db: Database` primero, son síncronas (better-sqlit
   - `caducarReservas(db, now: Date): number`: para cada reserva `ACTIVA` con `Date.parse(expiraEn) < now.getTime()` pasa la reserva a `CADUCADA` y su vehículo de `RESERVADO` a `DISPONIBLE`; devuelve el nº de reservas cambiadas (0 en la segunda ejecución).
   - `marcarExcedidos(db, now: Date): number`: para cada préstamo `EN_CURSO` con `excedido = 0` y `esExcedido(new Date(inicio), now, false)` pone `excedido = 1`; devuelve el nº de filas cambiadas.
   Cubre HU-203 CA8, CA9, HU-206 CA8.
-- [ ] 2.2 Crear `apps/api/src/repo/bloqueos.ts`: `estaBloqueado(db: Database, usuarioId: string, now: Date): boolean` (`true` si `bloqueado_hasta` no es NULL y `Date.parse(bloqueado_hasta) > now.getTime()`; usuario inexistente o NULL -> `false`). Cubre HU-201 CA14.
+- [x] 2.2 Crear `apps/api/src/repo/bloqueos.ts`: `estaBloqueado(db: Database, usuarioId: string, now: Date): boolean` (`true` si `bloqueado_hasta` no es NULL y `Date.parse(bloqueado_hasta) > now.getTime()`; usuario inexistente o NULL -> `false`). Cubre HU-201 CA14.
 - [ ] 2.3 Tests `apps/api/tests/repo/prestamos.test.ts` (BD en memoria con `openDb(":memory:")`, nombres `[HU-203] CA8 ...`, `[HU-206] CA8 ...`, `[HU-201] CA14 ...`) que verifican: `crearReserva` fija `expiraEn = creadaEn + 10 min` y vehículo `RESERVADO`; `crearPrestamo` deja `EN_USO` con `estacion_id` NULL y reserva `CONSUMIDA`; `finalizarPrestamo` aplica minutos, `excedido` y batería; `caducarReservas`/`marcarExcedidos` devuelven conteos y son idempotentes; error en la transacción no deja efectos.
 
 ## 3. API REST (HU-200 a HU-206)

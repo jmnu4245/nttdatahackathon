@@ -26,13 +26,16 @@ const formatoMadrid = new Intl.DateTimeFormat("en-GB", {
   second: "2-digit",
 });
 
-/** Reserva tal como la usan las reglas (`expiraEn = creadaEn + 10 min`). */
+/**
+ * Reserva tal como la usan las reglas (`expiraEn = creadaEn + 10 min`).
+ * Fechas en ISO 8601 UTC (`Date.prototype.toISOString()`).
+ */
 export interface Reserva {
   id: string;
   vehiculoId: string;
   usuarioId: string;
-  creadaEn: Date;
-  expiraEn: Date;
+  creadaEn: string;
+  expiraEn: string;
   estado: "ACTIVA" | "CONSUMIDA" | "CADUCADA";
 }
 
@@ -78,7 +81,7 @@ export function dentroDeHorario(now: Date): boolean {
 
 /** Reserva con `now > expiraEn`. Válida mientras `now <= expiraEn`. */
 function reservaVencida(reserva: Reserva, now: Date): boolean {
-  return now.getTime() > new Date(reserva.expiraEn).getTime();
+  return now.getTime() > Date.parse(reserva.expiraEn);
 }
 
 /**
