@@ -243,7 +243,8 @@ describe("HU-302 Ventajas de tarifa por bono", () => {
     const res = await devolver(env.app, p.id, "ST-05", "u1");
     expect(res.status).toBe(200);
     expect(res.body.bonoAplicado).toBeNull();
-    expect(res.body.importeCent).toBe(150);
+    // 90 min en bici sin bono: 30 gratis + 4 tramos de 15 min a 50 c
+    expect(res.body.importeCent).toBe(200);
   });
 
   const inicios: Array<[string, Date, string | null]> = [
