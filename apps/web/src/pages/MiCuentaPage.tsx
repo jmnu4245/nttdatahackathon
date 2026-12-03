@@ -5,6 +5,7 @@ import type { Estacion, Usuario } from "../api/client";
 import { formatEuros } from "../lib/formatEuros";
 import type { Cuenta, HistorialCuenta } from "../lib/tiposCuenta";
 import { EVENTO_PRESTAMOS_CAMBIO } from "../components/AccionesVehiculo";
+import { ContratarBono } from "../components/ContratarBono";
 
 const ZONA = "Europe/Madrid";
 
@@ -114,11 +115,9 @@ export function MiCuentaPage(): JSX.Element {
         {cuenta.bono ? (
           <p>{`Bono: ${cuenta.bono.tipo} (del ${cuenta.bono.desde} al ${cuenta.bono.hasta})`}</p>
         ) : (
-          <>
-            <p>Bono: ninguno</p>
-            <button type="button">Contratar bono</button>
-          </>
+          <p>Bono: ninguno</p>
         )}
+        <ContratarBono onContratado={() => void cargar()} />
       </section>
 
       <section aria-label="Tope diario">
