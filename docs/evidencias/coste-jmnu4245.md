@@ -56,3 +56,21 @@ Total: **21.32 $** de 50 $ (43%) · 14 sesiones
 | 2026-12-03 13:29 | Sonnet 5.5 | e6b1c899 | 4.79 $ |
 (resumen: se omiten las 10 sesiones anteriores al 2026-12-03, que ya constan en las secciones previas)
 ```
+
+## 2026-12-03 · e4-incidencias-mantenimiento-panel · cierre
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **29.42 $** de 50 $ (59%) · 16 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 10:11 | Sonnet 5.5 | 421ccc3a | 5.25 $ |
+| 2026-12-03 10:12 | Sonnet 5.5 | 9cf2fdb7 | 0.00 $ |
+| 2026-12-03 11:24 | Sonnet 5.5 | a49ffe79 | 4.03 $ |
+| 2026-12-03 13:37 | Sonnet 5.5 | e6b1c899 | 5.07 $ |
+| 2026-12-03 13:39 | Sonnet 5.5 | 8ce5522d | 0.00 $ |
+| 2026-12-03 15:31 | Sonnet 5.5 | b1891cc4 | 7.82 $ |
+(resumen: se omiten las 10 sesiones anteriores al 2026-12-02/03, que ya constan en las secciones previas)
+```
