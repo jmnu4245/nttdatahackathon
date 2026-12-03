@@ -66,3 +66,4 @@ Formato obligatorio de fila aprobada:
 | P2 | e2-reservas-prestamos | APROBADA | 2026-12-02 | fe64f02 · solo rutas test/→tests/ en tasks.md, sin cambio de contrato |
 | P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-02 | fe64f02 · solo rutas test/→tests/ en tasks.md, sin cambio de contrato |
 | P2 | e4-incidencias-mantenimiento-panel | APROBADA | 2026-12-02 | fe64f02 · solo rutas test/→tests/ en tasks.md, sin cambio de contrato |
+| P2 | e1-estaciones-flota | RECHAZADA | 2026-12-03 | 85069ac · tarea 4.0 crea apps/web/tests/setup.ts y el guard no-tests del implementador lo bloquea: mover a apps/web/vitest.setup.ts |
