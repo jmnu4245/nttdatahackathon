@@ -22,7 +22,7 @@ Stack de `.claude/hints/stack-y-estandares.md`. Decisiones de `docs/decisiones.m
 
 - `reservas(id TEXT PK, vehiculo_id TEXT FK, usuario_id TEXT FK, creada_en TEXT, expira_en TEXT, estado TEXT CHECK IN ('ACTIVA','CONSUMIDA','CADUCADA'))`
 - `prestamos(id TEXT PK, codigo TEXT UNIQUE, vehiculo_id, usuario_id, estacion_origen_id TEXT, estacion_destino_id TEXT NULL, inicio TEXT, fin TEXT NULL, minutos INTEGER NULL, estado TEXT CHECK IN ('EN_CURSO','FINALIZADO'), excedido INTEGER DEFAULT 0)`
-- Fechas ISO 8601 UTC. Invariantes: vehículo `EN_USO` <=> `estacion_id` NULL y un préstamo `EN_CURSO`; a lo sumo una reserva `ACTIVA` o préstamo `EN_CURSO` por usuario.
+- Fechas ISO 8601 UTC. En BD, repo, tipos `Reserva`/`Prestamo` y JSON son `string` (`toISOString()`); solo los argumentos de reloj (`now`, `inicio`, `fin` en `calcularMinutos`/`esExcedido`) son `Date`. Ver `tasks.md` sección 0. Invariantes: vehículo `EN_USO` <=> `estacion_id` NULL y un préstamo `EN_CURSO`; a lo sumo una reserva `ACTIVA` o préstamo `EN_CURSO` por usuario.
 
 ## Riesgos
 
@@ -30,6 +30,8 @@ Stack de `.claude/hints/stack-y-estandares.md`. Decisiones de `docs/decisiones.m
 - E3 usa `minutos` y `excedido`; no cambiar su semántica.
 
 ## Preguntas abiertas
+
+- [PREGUNTA] (no bloqueante) `reservaDeVehiculo` devuelve la reserva más reciente del usuario sobre el vehículo sin límite temporal: un desbloqueo directo de un vehículo `DISPONIBLE` cuya última reserva propia está `CADUCADA` daría `RESERVA_CADUCADA` indefinidamente. Se implementa así (coherente con HU-202/decisiones §6) hasta que producto indique una ventana.
 
 Ninguna `[PREGUNTA]` abierta. Decisiones resueltas:
 - Campo de bloqueo de usuario compartido con E3: `usuarios.bloqueado_hasta TEXT NULL` (ISO 8601 UTC; bloqueado si `bloqueado_hasta > now`).
