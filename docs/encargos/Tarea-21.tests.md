@@ -22,4 +22,5 @@ Encargo: docs/encargos/Tarea-21.md · Ficheros: apps/api/tests/{reservas,desbloq
 ## Huecos de la spec
 - Sin criterio para `GET /api/prestamos/en-curso` (soporte de HU-208): no se testea aquí.
 - HU-200 tiene dos escenarios llamados CA20 (usuario inexistente y cierre inclusivo); ambos se nombran CA20.
+- Corrección (reintento 1): en HU-205 CA5 y CA8 se sube P-020 a 80 % para desbloquear (R5 exige >= 20 %) y, con el préstamo ya EN_CURSO, un UPDATE la baja a 5 % antes de devolver a los 60 min.
 - HU-206 CA9 "dentro de la duración marcada": se interpreta como devolver tras el marcado.

@@ -8,8 +8,12 @@ describe("HU-205 Consumo de batería del patinete al devolver", () => {
   });
 
   /** Desbloquea `vid` a las 09:10 y lo devuelve `ms` después; devuelve la batería final. */
-  const viaje = async (vid: string, ms: number) => {
+  const viaje = async (vid: string, ms: number, bateriaEnCurso?: number) => {
     const p = await iniciarPrestamo(env, vid);
+    // R5 exige >= 20 % para desbloquear: se baja la batería con el préstamo ya en curso.
+    if (bateriaEnCurso !== undefined) {
+      env.db.prepare("UPDATE vehiculos SET bateria = ? WHERE id = ?").run(bateriaEnCurso, vid);
+    }
     env.clock.set(new Date(at(9, 10).getTime() + ms));
     const res = await devolver(env.app, p.id, "ST-05");
     expect(res.status).toBe(200);
@@ -34,7 +38,8 @@ describe("HU-205 Consumo de batería del patinete al devolver", () => {
   });
 
   it("[HU-205] CA5 Mínimo 0", async () => {
-    expect(await viaje("P-020", 60 * 60_000)).toBe(0);
+    env.db.prepare("UPDATE vehiculos SET bateria = 80 WHERE id = 'P-020'").run();
+    expect(await viaje("P-020", 60 * 60_000, 5)).toBe(0);
   });
 
   it("[HU-205] CA6 Usa los minutos redondeados hacia arriba", async () => {
@@ -46,7 +51,8 @@ describe("HU-205 Consumo de batería del patinete al devolver", () => {
   });
 
   it("[HU-205] CA8 Patinete con batería 0 tras devolver no es reservable", async () => {
-    expect(await viaje("P-020", 60 * 60_000)).toBe(0);
+    env.db.prepare("UPDATE vehiculos SET bateria = 80 WHERE id = 'P-020'").run();
+    expect(await viaje("P-020", 60 * 60_000, 5)).toBe(0);
     const res = await reservar(env.app, "P-020", "u1");
     expect(res.status).toBe(409);
     expect(res.body.code).toBe("BATERIA_INSUFICIENTE");
