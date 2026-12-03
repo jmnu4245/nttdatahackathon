@@ -9,6 +9,8 @@ const MENSAJES: Readonly<Record<string, string>> = {
   NO_ES_TITULAR: "Solo el titular del préstamo puede devolverlo.",
   ESTACION_NO_OPERATIVA: "La estación seleccionada no está operativa.",
   ESTACION_LLENA: "La estación seleccionada no tiene docks libres.",
+  FECHA_NO_PERMITIDA: "La fecha de inicio no está permitida (no puede ser anterior a hoy).",
+  BONO_YA_ACTIVO: "Ya tienes un bono vigente o programado en esas fechas.",
 };
 
 const FALLBACK_POR_DEFECTO = "No se pudo completar la acción.";
