@@ -28,7 +28,11 @@ process.stdin.on('end', () => {
   const tool = input?.tool_name;
   const ti = input?.tool_input ?? {};
   const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-  const rel = (p) => path.relative(root, path.resolve(root, p)).split(path.sep).join('/');
+  // Agents run in Claude Code worktrees (.claude/worktrees/<nombre>/): evaluate the rules on the
+  // path relative to the worktree root. The regex also matches the bare worktree root (-> '').
+  const WORKTREE_PREFIX = /^\.claude\/worktrees\/[^/]+(\/|$)/;
+  const rel = (p) =>
+    path.relative(root, path.resolve(root, p)).split(path.sep).join('/').replace(WORKTREE_PREFIX, '');
   const outside = (r) => r === '..' || r.startsWith('../') || path.isAbsolute(r);
 
   const SRC = /^apps\/[^/]+\/src(\/|$)/;
