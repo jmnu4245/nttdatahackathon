@@ -15,6 +15,7 @@ const MENSAJES: Readonly<Record<string, string>> = {
   TIPO_NO_APLICABLE: "La batería solo se puede reportar en patinetes.",
   INCIDENCIA_DUPLICADA: "Ya tienes una incidencia sin resolver de ese tipo en este vehículo.",
   LIMITE_INCIDENCIAS: "Has alcanzado el límite de incidencias reportadas por hoy.",
+  TRANSICION_INVALIDA: "La incidencia no puede pasar a ese estado en este momento.",
 };
 
 const FALLBACK_POR_DEFECTO = "No se pudo completar la acción.";
