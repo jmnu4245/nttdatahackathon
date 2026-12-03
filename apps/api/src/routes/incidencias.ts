@@ -4,23 +4,34 @@ import type { Database } from "better-sqlite3";
 import { z } from "zod";
 import { AppError } from "../errors";
 import { parse } from "../validate";
-import { requireUser } from "../middleware/usuario";
+import { requireRole, requireUser } from "../middleware/usuario";
 import {
   esDuplicada,
   gravedadDeTipo,
+  ordenarCola,
   superaLimiteDiario,
   validarDescripcion,
   validarTipoAplicable,
+  type EstadoIncidencia,
   type TipoIncidencia,
 } from "../domain/incidencias";
 import { cargarVehiculo } from "../repo/prestamos";
-import { contarCreadasHoy, incidenciasDe, reportarIncidencia } from "../repo/incidencias";
+import {
+  contarCreadasHoy,
+  incidenciasDe,
+  listarIncidencias,
+  reportarIncidencia,
+} from "../repo/incidencias";
 
 const TIPOS = ["FRENOS", "PINCHAZO", "BATERIA", "LUCES", "CADENA", "OTRO"] as const;
 
 const esquemaReporte = z.object({
   tipo: z.enum(TIPOS),
   descripcion: z.unknown().optional(),
+});
+
+const esquemaCola = z.object({
+  estado: z.enum(["ABIERTA", "EN_REPARACION", "RESUELTA"]).optional(),
 });
 
 export function incidenciasRouter(db: Database): Router {
@@ -73,6 +84,26 @@ export function incidenciasRouter(db: Database): Router {
       creadaEn: incidencia.creadaEn,
       resueltaEn: incidencia.resueltaEn,
     });
+  });
+
+  // Cola del operario (HU-405): solo OPERARIO; filtro opcional por estado; orden de dominio.
+  router.get("/incidencias", requireRole("OPERARIO"), (req, res) => {
+    const consulta = parse(esquemaCola, req.query);
+    const estado = consulta.estado as EstadoIncidencia | undefined;
+    const cola = ordenarCola(listarIncidencias(db, estado));
+    res.status(200).json(
+      cola.map((i) => ({
+        id: i.id,
+        vehiculoId: i.vehiculoId,
+        usuarioId: i.usuarioId,
+        tipo: i.tipo,
+        gravedad: i.gravedad,
+        descripcion: i.descripcion,
+        estado: i.estado,
+        creadaEn: i.creadaEn,
+        resueltaEn: i.resueltaEn,
+      })),
+    );
   });
 
   return router;
