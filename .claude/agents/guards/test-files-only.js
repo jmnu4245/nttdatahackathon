@@ -19,7 +19,14 @@ process.stdin.on('end', () => {
   if (!filePath) process.exit(0);
 
   const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-  const rel = path.relative(root, path.resolve(root, filePath)).split(path.sep).join('/');
+  // Agents run in Claude Code worktrees (.claude/worktrees/<nombre>/); evaluate the rules on the
+  // path relative to the worktree root. The regex also matches the bare worktree root (-> '').
+  const WORKTREE_PREFIX = /^\.claude\/worktrees\/[^/]+(\/|$)/;
+  const rel = path
+    .relative(root, path.resolve(root, filePath))
+    .split(path.sep)
+    .join('/')
+    .replace(WORKTREE_PREFIX, '');
 
   const allowed = [
     /^apps\/(api|web)\/tests\/.+\.(js|ts|tsx|mjs)$/, // test files and helpers under apps/<ws>/tests/
