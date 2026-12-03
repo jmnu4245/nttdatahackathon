@@ -11,6 +11,10 @@ const MENSAJES: Readonly<Record<string, string>> = {
   ESTACION_LLENA: "La estación seleccionada no tiene docks libres.",
   FECHA_NO_PERMITIDA: "La fecha de inicio no está permitida (no puede ser anterior a hoy).",
   BONO_YA_ACTIVO: "Ya tienes un bono vigente o programado en esas fechas.",
+  DESCRIPCION_INVALIDA: "La descripción debe tener entre 5 y 200 caracteres.",
+  TIPO_NO_APLICABLE: "La batería solo se puede reportar en patinetes.",
+  INCIDENCIA_DUPLICADA: "Ya tienes una incidencia sin resolver de ese tipo en este vehículo.",
+  LIMITE_INCIDENCIAS: "Has alcanzado el límite de incidencias reportadas por hoy.",
 };
 
 const FALLBACK_POR_DEFECTO = "No se pudo completar la acción.";
