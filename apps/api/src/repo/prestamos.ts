@@ -16,6 +16,11 @@ import {
   type Reserva,
 } from "../domain/prestamos";
 import type { EstadoVehiculo, TipoVehiculo } from "../domain/vehiculos";
+import { bonoVigente, calcularCobro, type TipoBono } from "../domain/tarifas";
+import { calcularBloqueo } from "../domain/penalizaciones";
+import { bonosDeUsuario } from "./bonos";
+import { pagadoHoyCent, excesosDeUsuario } from "./cobros";
+import { guardarBloqueo } from "./bloqueos";
 
 export type { Reserva };
 
@@ -31,6 +36,10 @@ export interface Prestamo {
   minutos: number | null;
   estado: "EN_CURSO" | "FINALIZADO";
   excedido: boolean;
+  importeCent: number | null;
+  recargoCent: number | null;
+  bonoAplicado: TipoBono | null;
+  sinCobro: boolean;
 }
 
 export interface VehiculoCargado {
@@ -71,6 +80,10 @@ interface FilaPrestamo {
   minutos: number | null;
   estado: Prestamo["estado"];
   excedido: number;
+  importe_cent: number | null;
+  recargo_cent: number | null;
+  bono_aplicado: TipoBono | null;
+  sin_cobro: number;
 }
 
 interface FilaVehiculo {
@@ -105,6 +118,10 @@ function aPrestamo(f: FilaPrestamo): Prestamo {
     minutos: f.minutos,
     estado: f.estado,
     excedido: f.excedido === 1,
+    importeCent: f.importe_cent,
+    recargoCent: f.recargo_cent,
+    bonoAplicado: f.bono_aplicado,
+    sinCobro: f.sin_cobro === 1,
   };
 }
 
@@ -286,13 +303,41 @@ export function finalizarPrestamo(
 
     const inicio = new Date(prestamo.inicio);
     const minutos = calcularMinutos(inicio, p.now);
-    const excedido = esExcedido(inicio, p.now, prestamo.excedido === 1);
+    const sinCobro = prestamo.sin_cobro === 1;
+    const excedido = sinCobro ? false : esExcedido(inicio, p.now, prestamo.excedido === 1);
+    const bono = bonoVigente(bonosDeUsuario(db, prestamo.usuario_id), inicio)?.tipo ?? null;
+    const pagado = pagadoHoyCent(db, prestamo.usuario_id, p.now);
+    const { importeCent, recargoCent } = calcularCobro({
+      tipo: vehiculo.tipo,
+      minutos,
+      bono,
+      pagadoHoyCent: pagado,
+      excedido,
+      sinCobro,
+    });
 
     db.prepare(
       `UPDATE prestamos
-          SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ?
+          SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ?,
+              importe_cent = ?, recargo_cent = ?, bono_aplicado = ?
         WHERE id = ?`,
-    ).run(p.now.toISOString(), minutos, p.estacionDestinoId, excedido ? 1 : 0, p.prestamoId);
+    ).run(
+      p.now.toISOString(),
+      minutos,
+      p.estacionDestinoId,
+      excedido ? 1 : 0,
+      importeCent,
+      recargoCent,
+      bono,
+      p.prestamoId,
+    );
+
+    if (excedido) {
+      const hasta = calcularBloqueo(
+        excesosDeUsuario(db, prestamo.usuario_id).map((s) => new Date(s)),
+      );
+      if (hasta !== null) guardarBloqueo(db, prestamo.usuario_id, hasta);
+    }
 
     db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ? WHERE id = ?").run(
       p.estacionDestinoId,
