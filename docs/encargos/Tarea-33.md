@@ -1,0 +1,18 @@
+- Épica: docs/epicas/E3.md
+- Historia: docs/historias/HU-301.md → CA1-CA9 · docs/historias/HU-302.md → CA1-CA11 · docs/historias/HU-303.md → CA1-CA8 · docs/historias/HU-304.md → CA1-CA8 (los criterios que se observan por la API: devolución con cobro y consulta de préstamo; el bloqueo de HU-305 va en la Tarea-34)
+- Change: openspec/changes/e3-tarifas-bonos-penalizaciones/ (contrato en las líneas 3.1 y 3.2 de tasks.md, sección 0, design.md y specs/)
+- Tarea: 3.1 y 3.2 de tasks.md (parte API de 3.7: `tarifas.test.ts`)
+- Alcance: api · `POST /api/prestamos/:id/devolver` (cobro) y `GET /api/prestamos/:id`
+- Fichero de tests: tests/tarifas.test.ts
+- Nombres: it("[HU-301] CAn <título del criterio>") para HU-301 n = 1..9; análogo HU-302 (1..11), HU-303 (1..8), HU-304 (1..8); bordes: it("[HU-XXX] CAn [borde] …"). `GET /api/prestamos/:id`: `[HU-301] CA9` con 200 del titular, 403 `NO_ES_TITULAR`, 404 `PRESTAMO_NO_ENCONTRADO` (antes que el 403) y 422 `USUARIO_NO_ENCONTRADO`.
+
+## Para el implementador (el diseñador de tests no usa esta sección)
+- Unidad: e3-tarifas-bonos-penalizaciones · Vuelta: 0/2 (implementación) · Intento: 1 (haiku)
+- Objetivo único: (3.1) ampliar `finalizarPrestamo` en `apps/api/src/repo/prestamos.ts` para calcular y persistir `importe_cent`, `recargo_cent`, `bono_aplicado` y el bloqueo, con el tipo `Prestamo` ampliado (`importeCent`, `recargoCent`, `bonoAplicado`, `sinCobro`; `FilaPrestamo` y `aPrestamo` incluidos), y que `POST /api/prestamos/:id/devolver` responda el `Prestamo` + `totalCent`; (3.2) añadir `GET /api/prestamos/:id` en `routes/prestamos.ts` después de `/prestamos/en-curso`. Todo según las líneas 3.1 y 3.2 de `tasks.md` y la sección 0. Fuera de alcance: `marcarExcedidos` (Tarea-34), `bonosRouter`/`cuentaRouter`, semilla, dominio.
+- Lee: `CLAUDE.md`, `docs/decisiones.md` (prevalece sobre historias y plan), `.claude/skills/test-conventions/SKILL.md`, las líneas 3.1 y 3.2 y la sección 0 de `openspec/changes/e3-tarifas-bonos-penalizaciones/tasks.md`, `openspec/changes/e3-tarifas-bonos-penalizaciones/specs/` y `design.md`; `apps/api/src/repo/prestamos.ts`, `apps/api/src/routes/prestamos.ts`, `apps/api/src/domain/tarifas.ts`, `apps/api/src/domain/penalizaciones.ts`, `apps/api/src/repo/bonos.ts`, `apps/api/src/repo/cobros.ts`, `apps/api/src/repo/bloqueos.ts`.
+- Tests: el diseñador los escribe en paralelo. Puedes EJECUTAR `apps/api/tests/tarifas.test.ts` si ya existe; nunca lo leas (ni ese ni otros tests ni `Tarea-33.tests.md`). Si aún no existe, sigue. La suite existente (devolución, excedidos, mantenimiento de E2) debe seguir en verde: ejecútala sin leerla.
+- Ficheros permitidos (crear/editar), solo estos: `apps/api/src/repo/prestamos.ts` · `apps/api/src/routes/prestamos.ts` · en `tasks.md`, solo marcar `[x]` las casillas 3.1 y 3.2.
+- Restricciones: NO tocar tests (`test/`, `tests/`, `*.test.*`, `*.spec.*`), `docs/`, `.claude/`, `package.json` ni config. NO añadir dependencias. NO introducir IA ni secretos. NO crear ficheros no listados. Reloj inyectable (`now: Date`, nunca `new Date()` sin argumento ni `Date.now()`). Errores `{ code, message }` con los códigos tal cual, sin códigos nuevos; orden de errores de E2 intacto.
+- Si la spec es contradictoria o ambigua: responde `SPEC-DESVIADA: <motivo>` y para. Ante cualquier otra duda: `BLOQUEADO: <motivo>`. No supongas.
+- Criterio de aceptación: la devolución y la consulta cumplen la spec y, si el `Fichero de tests` ya existe, sus tests pasan a verde sin romper la suite de E2. Comprobación rápida: `npx vitest run --root apps/api tests/tarifas.test.ts` · `npx vitest run --root apps/api` · `npx tsc --noEmit -p apps/api/tsconfig.json`.
+- Al terminar responde solo con: rutas modificadas y resultado de la comprobación (≤5 líneas).
