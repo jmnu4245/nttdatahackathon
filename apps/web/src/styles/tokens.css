@@ -1,0 +1,39 @@
+:root {
+  /* Marca NTT DATA */
+  --color-marino: #070f26;
+  --color-accion: #0072bc;
+  --color-accion-hover: #005a94;
+  --color-superficie: #f6f8fa;
+  --color-fondo: #ffffff;
+  --color-texto: #070f26;
+  --color-texto-inverso: #ffffff;
+  --color-borde: #d0d7de;
+
+  /* Semánticos de movilidad (texto blanco encima, >= 4,5:1) */
+  --color-estado-disponible: #15803d;
+  --color-estado-reserva: #b45309;
+  --color-estado-error: #b91c1c;
+
+  /* Espaciado (múltiplos de 4 px) */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 12px;
+  --espacio-4: 16px;
+  --espacio-5: 24px;
+  --espacio-6: 32px;
+  --espacio-7: 48px;
+
+  /* Forma y elevación */
+  --radio-control: 8px;
+  --radio-tarjeta: 8px;
+  --radio-insignia: 999px;
+  --sombra-tarjeta: 0 1px 3px rgba(7, 15, 38, 0.12);
+  --alto-minimo-accion: 44px;
+
+  /* Tipografía */
+  --fuente-base: Inter, "Segoe UI", Roboto, sans-serif;
+  --texto-s: 14px;
+  --texto-m: 16px;
+  --texto-l: 20px;
+  --texto-xl: 28px;
+}

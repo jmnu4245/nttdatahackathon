@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { JSX } from "react";
 import { USER_KEY, apiJson, getUserId } from "../api/client";
 import type { Usuario } from "../api/client";
+import { Campo } from "../ui/Campo";
 
 const USUARIO_POR_DEFECTO = "u1";
 
@@ -37,23 +38,20 @@ export function UserSelector(): JSX.Element {
   }
 
   return (
-    <div>
-      <label htmlFor="usuario-selector">Usuario</label>
-      {error ? (
-        <span>Usuarios no disponibles</span>
-      ) : (
-        <select
-          id="usuario-selector"
-          value={valor}
-          onChange={(e) => cambiar(e.target.value)}
-        >
-          {(usuarios ?? []).map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.nombre}
-            </option>
-          ))}
-        </select>
-      )}
-    </div>
+    <Campo etiqueta="Usuario" id="usuario-selector">
+      {(p) =>
+        error ? (
+          <span>Usuarios no disponibles</span>
+        ) : (
+          <select {...p} value={valor} onChange={(e) => cambiar(e.target.value)}>
+            {(usuarios ?? []).map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.nombre}
+              </option>
+            ))}
+          </select>
+        )
+      }
+    </Campo>
   );
 }

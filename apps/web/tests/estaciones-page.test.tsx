@@ -93,7 +93,7 @@ describe("HU-002 / HU-003 / HU-004 Listado de estaciones en la web", () => {
   it("[HU-003] CA9 [borde] colores del semáforo con contraste >= 4,5:1", () => {
     expect(SEMAFORO_COLORES.VACIA).toEqual({ fondo: "#b91c1c", texto: "#ffffff" });
     expect(SEMAFORO_COLORES.NORMAL).toEqual({ fondo: "#15803d", texto: "#ffffff" });
-    expect(SEMAFORO_COLORES.LLENA).toEqual({ fondo: "#92400e", texto: "#ffffff" });
+    expect(SEMAFORO_COLORES.LLENA).toEqual({ fondo: "#b45309", texto: "#ffffff" });
     for (const s of ["VACIA", "NORMAL", "LLENA"] as const) {
       const { fondo, texto } = SEMAFORO_COLORES[s];
       expect(contraste(fondo, texto)).toBeGreaterThanOrEqual(4.5);

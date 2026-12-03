@@ -3,6 +3,8 @@ import type { JSX } from "react";
 import { apiFetch } from "../api/client";
 import { mensajeError } from "../lib/mensajesError";
 import type { PrestamoDesbloqueo, Reserva } from "../lib/tiposPrestamos";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
 import { FormularioIncidencia } from "./FormularioIncidencia";
 
 /** Evento que avisa al panel de préstamo en curso de que hay un préstamo nuevo o cambiado. */
@@ -90,28 +92,26 @@ export function AccionesVehiculo({ vehiculo, onCambio }: Props): JSX.Element {
     <div>
       <p>Estado: {reservaPropia ? "RESERVADO" : vehiculo.estado}</p>
 
-      {vehiculo.bateriaBaja && <p role="alert">Batería insuficiente (menos del 20 %).</p>}
+      {vehiculo.bateriaBaja && <Alerta tipo="error">Batería insuficiente (menos del 20 %).</Alerta>}
 
-      <div>
-        <button
-          type="button"
+      <div className="ui-acciones">
+        <Boton
           aria-label="Reservar 10 min"
           disabled={ocupado || !vehiculo.reservable}
           onClick={reservar}
         >
           Reservar 10 min
-        </button>
-        <button
-          type="button"
+        </Boton>
+        <Boton
           aria-label="Desbloquear"
           disabled={ocupado || (!vehiculo.reservable && !reservaPropia)}
           onClick={desbloquear}
         >
           Desbloquear
-        </button>
-        <button type="button" onClick={() => setReportando((abierto) => !abierto)}>
+        </Boton>
+        <Boton variante="secundario" onClick={() => setReportando((abierto) => !abierto)}>
           Reportar incidencia
-        </button>
+        </Boton>
       </div>
 
       {reportando && (
@@ -122,16 +122,16 @@ export function AccionesVehiculo({ vehiculo, onCambio }: Props): JSX.Element {
       )}
 
       {reserva && (
-        <p role="status">
+        <Alerta tipo="exito">
           Reservado hasta las {formatoHora.format(new Date(reserva.expiraEn))}
-        </p>
+        </Alerta>
       )}
 
       {desbloqueo && (
-        <p role="status">Préstamo iniciado. Código: {desbloqueo.codigo}</p>
+        <Alerta tipo="exito">Préstamo iniciado. Código: {desbloqueo.codigo}</Alerta>
       )}
 
-      {error && <p role="alert">{error}</p>}
+      {error && <Alerta tipo="error">{error}</Alerta>}
     </div>
   );
 }

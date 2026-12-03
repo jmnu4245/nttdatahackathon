@@ -5,6 +5,10 @@ import type { Estacion, Vehiculo } from "../api/client";
 import { mensajeError } from "../lib/mensajesError";
 import type { Prestamo } from "../lib/tiposPrestamos";
 import { EVENTO_PRESTAMOS_CAMBIO } from "./AccionesVehiculo";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
+import { Campo } from "../ui/Campo";
+import { Tarjeta } from "../ui/Tarjeta";
 import { FormularioIncidencia } from "./FormularioIncidencia";
 
 const MENSAJE_FALLBACK = "No se pudo completar la acción.";
@@ -130,17 +134,17 @@ export function PrestamoEnCurso(): JSX.Element | null {
 
   if (finalizado !== null) {
     return (
-      <section aria-label="Devolución">
-        <p role="status">Préstamo finalizado. Minutos usados: {finalizado}</p>
-      </section>
+      <Tarjeta aria-label="Devolución">
+        <Alerta tipo="exito">Préstamo finalizado. Minutos usados: {finalizado}</Alerta>
+      </Tarjeta>
     );
   }
 
   if (!prestamo) {
     return error ? (
-      <section aria-label="Préstamo en curso">
-        <p role="alert">{error}</p>
-      </section>
+      <Tarjeta aria-label="Préstamo en curso">
+        <Alerta tipo="error">{error}</Alerta>
+      </Tarjeta>
     ) : (
       <></>
     );
@@ -151,37 +155,36 @@ export function PrestamoEnCurso(): JSX.Element | null {
   const nombreOrigen = estaciones.find((e) => e.id === prestamo.estacionOrigenId)?.nombre ?? prestamo.estacionOrigenId;
 
   return (
-    <section aria-label="Préstamo en curso">
+    <Tarjeta aria-label="Préstamo en curso">
       <h2>Préstamo en curso</h2>
       <p>Código: {prestamo.codigo}</p>
       <p>Vehículo: {prestamo.vehiculoId}</p>
       <p>Estación de origen: {nombreOrigen}</p>
       <p>Tiempo transcurrido: {formatoDuracion(duracionMs)}</p>
-      {excedido && <p role="alert">Préstamo excedido: más de 4 horas de uso.</p>}
+      {excedido && <Alerta tipo="error">Préstamo excedido: más de 4 horas de uso.</Alerta>}
 
       <div>
-        <label htmlFor="estacion-devolucion">Estación de devolución</label>
-        <select
-          id="estacion-devolucion"
-          value={estacionId}
-          onChange={(e) => setEstacionId(e.target.value)}
-        >
-          {estaciones.map((e) => (
-            <option key={e.id} value={e.id}>
-              {etiquetaEstacion(e)}
-            </option>
-          ))}
-        </select>
-        <button type="button" disabled={ocupado} onClick={() => void devolver()}>
+        <Campo etiqueta="Estación de devolución" id="estacion-devolucion">
+          {(p) => (
+            <select {...p} value={estacionId} onChange={(e) => setEstacionId(e.target.value)}>
+              {estaciones.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {etiquetaEstacion(e)}
+                </option>
+              ))}
+            </select>
+          )}
+        </Campo>
+        <Boton disabled={ocupado} onClick={() => void devolver()}>
           Devolver
-        </button>
-        <button
-          type="button"
+        </Boton>
+        <Boton
+          variante="secundario"
           disabled={abriendoIncidencia}
           onClick={() => void abrirIncidencia(prestamo.vehiculoId)}
         >
           Reportar incidencia
-        </button>
+        </Boton>
       </div>
 
       {incidencia && (
@@ -191,7 +194,7 @@ export function PrestamoEnCurso(): JSX.Element | null {
         />
       )}
 
-      {error && <p role="alert">{error}</p>}
-    </section>
+      {error && <Alerta tipo="error">{error}</Alerta>}
+    </Tarjeta>
   );
 }

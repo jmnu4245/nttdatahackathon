@@ -2,6 +2,9 @@ import { useId, useState } from "react";
 import type { FormEvent, JSX } from "react";
 import { apiFetch } from "../api/client";
 import { mensajeError } from "../lib/mensajesError";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
+import { Campo } from "../ui/Campo";
 
 const MAX_DESCRIPCION = 200;
 const MENSAJE_FALLBACK = "No se pudo registrar la incidencia.";
@@ -89,55 +92,52 @@ export function FormularioIncidencia({ vehiculo, onCerrar }: Props): JSX.Element
 
   return (
     <form
+      className="ui-formulario"
       onSubmit={(e) => void enviar(e)}
       noValidate
       aria-label="Reportar incidencia"
-      style={{ maxWidth: "100%", boxSizing: "border-box" }}
     >
-      <div>
-        <label htmlFor={idTipo}>Tipo de incidencia</label>
-        <select
-          id={idTipo}
-          value={tipo}
-          onChange={(e) => setTipo(e.target.value as Tipo)}
-        >
-          {tiposDisponibles.map((t) => (
-            <option key={t} value={t}>
-              {ETIQUETAS[t]}
-            </option>
-          ))}
-        </select>
-      </div>
+      <Campo etiqueta="Tipo de incidencia" id={idTipo}>
+        {(p) => (
+          <select {...p} value={tipo} onChange={(e) => setTipo(e.target.value as Tipo)}>
+            {tiposDisponibles.map((t) => (
+              <option key={t} value={t}>
+                {ETIQUETAS[t]}
+              </option>
+            ))}
+          </select>
+        )}
+      </Campo>
 
-      <div>
-        <label htmlFor={idDescripcion}>Descripción</label>
-        <textarea
-          id={idDescripcion}
-          value={descripcion}
-          rows={4}
-          aria-describedby={idContador}
-          onChange={(e) => setDescripcion(e.target.value)}
-          style={{ width: "100%", boxSizing: "border-box" }}
-        />
-        <p id={idContador} aria-live="polite">
-          {longitud}/{MAX_DESCRIPCION}
-        </p>
-        {excede && <p role="alert">{AVISO_EXCESO}</p>}
-      </div>
+      <Campo etiqueta="Descripción" id={idDescripcion}>
+        {(p) => (
+          <textarea
+            {...p}
+            value={descripcion}
+            rows={4}
+            aria-describedby={idContador}
+            onChange={(e) => setDescripcion(e.target.value)}
+          />
+        )}
+      </Campo>
+      <p id={idContador} aria-live="polite">
+        {longitud}/{MAX_DESCRIPCION}
+      </p>
+      {excede && <Alerta tipo="error">{AVISO_EXCESO}</Alerta>}
 
-      <div>
-        <button type="submit" disabled={ocupado}>
+      <div className="ui-acciones">
+        <Boton type="submit" disabled={ocupado}>
           Enviar
-        </button>
+        </Boton>
         {onCerrar && (
-          <button type="button" onClick={onCerrar}>
+          <Boton variante="secundario" onClick={onCerrar}>
             Cerrar
-          </button>
+          </Boton>
         )}
       </div>
 
-      {confirmacion && <p role="status">{confirmacion}</p>}
-      {error && <p role="alert">{error}</p>}
+      {confirmacion && <Alerta tipo="exito">{confirmacion}</Alerta>}
+      {error && <Alerta tipo="error">{error}</Alerta>}
     </form>
   );
 }

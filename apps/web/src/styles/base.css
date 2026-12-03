@@ -1,0 +1,33 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  font-size: var(--texto-m);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-accion);
+}
+
+a:hover {
+  color: var(--color-accion-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accion);
+  outline-offset: 2px;
+}
+
+main {
+  padding: var(--espacio-4);
+  max-width: 1280px;
+  margin: 0 auto;
+}
