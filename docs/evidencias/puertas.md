@@ -72,3 +72,4 @@ Formato obligatorio de fila aprobada:
 | P2 | e1-estaciones-flota | APROBADA | 2026-12-03 | baf822c · opción sin filtro de Tipo y Estación fijada en tasks.md 4.4 (value vacío, Todos/Todas) · HU-005 CA15 |
 | P3 | e1-estaciones-flota | APROBADA | 2026-12-03 | c73c70f · APTO · CI verde · PR #49 |
 | P2 | e2-reservas-prestamos | APROBADA | 2026-12-03 | 4d6ba36 · firmas del repo, fechas string ISO, tareas 1.5 y 2.3, secciones 3-4 completadas y reserva CADUCADA sin ventana aceptada · HU-200..HU-208 |
+| P3 | e2-reservas-prestamos | APROBADA | 2026-12-03 | d3bd03a · APTO · CI verde · PR #51 |
