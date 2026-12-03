@@ -43,7 +43,7 @@
 
 ## 6. API del panel (HU-408)
 
-- [ ] 6.1 `apps/api/src/routes/panel.ts` exportando `panelRouter(db: Database): Router` con `GET /panel` y `requireRole('GESTOR')` (403 `ROL_NO_AUTORIZADO`). Responde 200 `{ disponibilidadPct: number, viajesHoy: number, ingresosHoyCent: number, incidenciasAbiertas: { total, grave, leve }, topEstaciones: { id, nombre, salidas }[] }`. Día natural y reglas según design.md decisión 13; reloj inyectable. Cubre HU-408 CA1-CA17.
+- [x] 6.1 `apps/api/src/routes/panel.ts` exportando `panelRouter(db: Database): Router` con `GET /panel` y `requireRole('GESTOR')` (403 `ROL_NO_AUTORIZADO`). Responde 200 `{ disponibilidadPct: number, viajesHoy: number, ingresosHoyCent: number, incidenciasAbiertas: { total, grave, leve }, topEstaciones: { id, nombre, salidas }[] }`. Día natural y reglas según design.md decisión 13; reloj inyectable. Cubre HU-408 CA1-CA17.
 - [ ] 6.2 Tests `apps/api/tests/panel.test.ts` con nombres `[HU-408] CA1 ...` a `CA17` (fronteras 23:59/00:00 y 09:09/09:10; préstamos insertados directamente en BD con fechas ISO).
 
 ## 7. Frontend (HU-409, HU-410)
