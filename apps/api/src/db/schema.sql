@@ -3,3 +3,18 @@ CREATE TABLE IF NOT EXISTS usuarios (
   nombre TEXT NOT NULL,
   rol TEXT NOT NULL CHECK (rol IN ('USUARIO','OPERARIO','GESTOR'))
 );
+
+CREATE TABLE IF NOT EXISTS estaciones (
+  id TEXT PRIMARY KEY,
+  nombre TEXT NOT NULL,
+  capacidad INTEGER NOT NULL CHECK (capacidad > 0),
+  activa INTEGER NOT NULL CHECK (activa IN (0,1))
+);
+
+CREATE TABLE IF NOT EXISTS vehiculos (
+  id TEXT PRIMARY KEY,
+  tipo TEXT NOT NULL CHECK (tipo IN ('BICI','PATINETE')),
+  estacion_id TEXT NULL REFERENCES estaciones(id),
+  estado TEXT NOT NULL CHECK (estado IN ('DISPONIBLE','RESERVADO','EN_USO','AVERIADO')),
+  bateria INTEGER NULL CHECK (bateria IS NULL OR (bateria BETWEEN 0 AND 100))
+);

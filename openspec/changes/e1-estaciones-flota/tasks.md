@@ -1,9 +1,9 @@
 ## 1. Seed (HU-001)
 
-- [ ] 1.1 Crear `apps/api/src/db/seed-data.ts`: exporta `ESTACIONES`, `VEHICULOS` (generados según reparto de E1; batería `100 - 4*(n-1)` de P-001..P-016, P-017=20, P-018=19, P-019=10, P-020=5; B-060 `AVERIADO`; bicis `bateria: null`) y `USUARIOS` (u1..u5 con rol). Cubre HU-001 CA1-CA7.
-- [ ] 1.2 Actualizar `apps/api/src/db/schema.sql` (añadiendo tablas `estaciones` y `vehiculos` junto a `usuarios` de E0) y crear `apps/api/src/db/seed.ts` con `seedDatabase(db: Database): void` (transacción, `INSERT OR IGNORE`, nunca sobrescribe estados) e `isDatabaseEmpty(db: Database): boolean` (0 estaciones, 0 vehículos y 0 usuarios). Regla: idempotente, sin duplicados ni errores. Cubre HU-001 CA8.
-- [ ] 1.3 Modificar `apps/api/package.json`: script `seed` (`tsx src/db/seed-cli.ts`) y crear `apps/api/src/db/seed-cli.ts` que abre la BD con `openDb()` (`src/db/index.ts`) y llama a `seedDatabase`. Cubre HU-001 CA1, CA8.
-- [ ] 1.4 Modificar `apps/api/src/server.ts` (arranque dev de E0): si `isDatabaseEmpty(db)` llamar `seedDatabase(db)` antes de `listen`; si no, no tocar datos. Cubre HU-001 CA9, CA10.
+- [x] 1.1 Crear `apps/api/src/db/seed-data.ts`: exporta `ESTACIONES`, `VEHICULOS` (generados según reparto de E1; batería `100 - 4*(n-1)` de P-001..P-016, P-017=20, P-018=19, P-019=10, P-020=5; B-060 `AVERIADO`; bicis `bateria: null`) y `USUARIOS` (u1..u5 con rol). Cubre HU-001 CA1-CA7.
+- [x] 1.2 Actualizar `apps/api/src/db/schema.sql` (añadiendo tablas `estaciones` y `vehiculos` junto a `usuarios` de E0) y crear `apps/api/src/db/seed.ts` con `seedDatabase(db: Database): void` (transacción, `INSERT OR IGNORE`, nunca sobrescribe estados) e `isDatabaseEmpty(db: Database): boolean` (0 estaciones, 0 vehículos y 0 usuarios). Regla: idempotente, sin duplicados ni errores. Cubre HU-001 CA8.
+- [x] 1.3 Modificar `apps/api/package.json`: script `seed` (`tsx src/db/seed-cli.ts`) y crear `apps/api/src/db/seed-cli.ts` que abre la BD con `openDb()` (`src/db/index.ts`) y llama a `seedDatabase`. Cubre HU-001 CA1, CA8.
+- [x] 1.4 Modificar `apps/api/src/server.ts` (arranque dev de E0): si `isDatabaseEmpty(db)` llamar `seedDatabase(db)` antes de `listen`; si no, no tocar datos. Cubre HU-001 CA9, CA10.
 - [ ] 1.5 Tests `apps/api/tests/seed.test.ts`: `it('[HU-001] CA1 ...')` a `CA10` con BD SQLite en memoria.
 
 ## 2. Dominio (HU-002, HU-003, HU-006)
