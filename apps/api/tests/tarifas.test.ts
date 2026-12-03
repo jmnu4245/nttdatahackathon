@@ -41,6 +41,26 @@ async function viaje(env: Entorno, vid: string, uid: string, ms: number) {
 }
 const min = (n: number) => n * 60_000;
 
+/**
+ * Como `viaje`, pero el préstamo EN_CURSO se inserta directamente en la BD con `inicio` = reloj actual
+ * (para instantes fuera de 07:00-22:00, donde desbloquear daría 409). Importes y bono en NULL.
+ */
+async function viajeDirecto(env: Entorno, vid: string, uid: string, ms: number) {
+  const n = ++seq;
+  const id = `t-curso-${n}`;
+  env.db
+    .prepare(
+      `INSERT INTO prestamos (id, codigo, usuario_id, vehiculo_id, estado, inicio, excedido, estacion_origen_id,
+         importe_cent, recargo_cent, bono_aplicado, sin_cobro)
+       VALUES (?, ?, ?, ?, 'EN_CURSO', ?, 0, 'ST-01', NULL, NULL, NULL, 0)`,
+  ).run(id, `BC-D${String(n).padStart(3, "0")}`, uid, vid, env.clock.now().toISOString());
+  env.db.prepare("UPDATE vehiculos SET estado = 'EN_USO', estacion_id = NULL WHERE id = ?").run(vid);
+  env.clock.set(new Date(env.clock.now().getTime() + ms));
+  const res = await devolver(env.app, id, "ST-05", uid);
+  expect(res.status).toBe(200);
+  return { id, body: res.body };
+}
+
 function cobro(b: { importeCent: number; recargoCent: number; bonoAplicado: string | null }) {
   return { importeCent: b.importeCent, recargoCent: b.recargoCent, bonoAplicado: b.bonoAplicado };
 }
@@ -202,7 +222,7 @@ describe("HU-302 Ventajas de tarifa por bono", () => {
   it("[HU-302] CA9 Cuenta el bono del inicio, no el de la devolución (caduca durante el viaje)", async () => {
     const env = crearEntorno(at(23, 50, 0, "2026-11-30"));
     bono(env.db, "u3", "BASICO", "2026-11-01", "2026-11-30");
-    const { body } = await viaje(env, "B-001", "u3", min(30));
+    const { body } = await viajeDirecto(env, "B-001", "u3", min(30));
     expect(body.fin).toBe(at(0, 20, 0, "2026-12-01").toISOString());
     expect(body.bonoAplicado).toBe("BASICO");
   });
@@ -228,7 +248,7 @@ describe("HU-302 Ventajas de tarifa por bono", () => {
     it(`[HU-302] CA11 Límites de vigencia inclusivos (${titulo})`, async () => {
       const env = crearEntorno(inicio);
       bono(env.db, "u2", "PLUS", "2026-11-15", "2026-12-14");
-      const { body } = await viaje(env, "B-001", "u2", min(10));
+      const { body } = await viajeDirecto(env, "B-001", "u2", min(10));
       expect(body.bonoAplicado).toBe(esperado);
     });
   }
@@ -266,7 +286,7 @@ describe("HU-303 Tope diario de tarifas", () => {
   it("[HU-303] CA5 El día es el de la devolución", async () => {
     const env = crearEntorno(at(23, 50, 0, "2026-11-30"));
     previo(env.db, "u1", at(20, 0, 0, "2026-11-30"), 500);
-    const { body } = await viaje(env, "P-002", "u1", min(30));
+    const { body } = await viajeDirecto(env, "P-002", "u1", min(30));
     expect(body.fin).toBe(at(0, 20, 0, "2026-12-01").toISOString());
     expect(body.importeCent).toBe(500);
   });
