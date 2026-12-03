@@ -1,33 +1,54 @@
-# BiciCampus · repo del equipo
+# BiciCampus
 
 **NTT DATA x UPV Agentic Engineering Hackathon** · 1–3 diciembre 2026
 
-Este es el repo de vuestro equipo, generado desde el template del hackathon. Aquí vive todo lo que construyáis: el código de BiciCampus, los agentes, las skills, los comandos, las specs y las evidencias.
+Sistema de préstamo de bicis y patinetes del campus, construido con un sistema de agentes de Claude Code siguiendo un flujo SDD (Spec-Driven Development) con OpenSpec y puertas de aprobación humanas.
 
-## Antes del día 1 (obligatorio)
+## Arrancar
 
-1. Instalad **Node.js 22 LTS**, **Git**, **GitHub CLI** (`gh`) y **Claude Code**. Seguid la guía de prerrequisitos que os enviamos por correo.
-2. Instalad OpenSpec en vuestra terminal: `npm install -g @fission-ai/openspec@latest`.
-3. `gh auth login` y `git clone <este repo>`.
-4. Desde la raíz del repo: `claude`. Iniciad sesión con la **cuenta o clave del hackathon** y ejecutad **`/setup`** hasta ver **LISTO**.
-5. **Una sola persona** del equipo ejecuta `openspec init` (eligiendo Claude Code), hace commit y push. El resto hace `git pull`.
+Requisitos: Node.js 22.
 
-## Qué incluye y qué no
+```bash
+npm install
+npm run seed      # carga los datos semilla en SQLite (apps/api/data/)
+npm run dev -w apps/api   # API en http://localhost:3001/api (terminal 1)
+npm run dev -w apps/web   # web en http://localhost:5173      (terminal 2)
+npm test          # Vitest + Supertest (api y web)
+npm run build
+```
 
-| Incluido | Lo creáis vosotros |
-|---|---|
-| `.claude/settings.json`: seguridad, modelos y statusline de coste | Agentes, skills y comandos (salvo `/setup`) |
-| `.claude/hooks/budget.js`: control de presupuesto | `CLAUDE.md` (con `/init` cuando haya código) |
-| `.claude/commands/setup.md`: comprobación del entorno | `apps/api`, `apps/web` (ver `stack-y-estandares.md`) |
-| `.claude/hints/`: reglas del hackathon | Specs OpenSpec, historias de usuario |
-| `.github/`: CI y plantilla de historia de usuario | `docs/evidencias/*` |
+El usuario activo se elige en la web (selector de usuario demo) y viaja en la cabecera `X-User-Id`.
 
-## Reglas básicas
+## Stack
 
-- **El producto no lleva IA.** La IA es vuestra herramienta de construcción.
-- Solo cuenta lo que esté en `main` el **día 3 a las 17:30**.
-- No debilitéis `.claude/settings.json` ni los hooks. Vuestros ajustes van en `.claude/settings.local.json`.
-- Nunca commiteéis claves ni `.env`.
-- Modelos permitidos: Haiku, Sonnet y Opus (ver `modelos-y-presupuesto.md`).
+Node 22 · TypeScript estricto · Express 5 · SQLite (`better-sqlite3`) · React + Vite · Vitest + Supertest · zod.
 
-Empezad por `.claude/hints/00-empieza-aqui.md`.
+- `apps/api`: API REST (`createApp({ clock?, db? })` en `src/app.ts`, reloj inyectable).
+- `apps/web`: interfaz React.
+
+## Alcance entregado
+
+| Épica | Contenido | Estado |
+|---|---|---|
+| E0 | Base del proyecto | Archivado |
+| E1 | Estaciones y flota | Archivado |
+| E2 | Reservas y préstamos | Archivado |
+| E3 | Tarifas, bonos y penalizaciones | Archivado |
+| E4 | Incidencias, mantenimiento y panel | Archivado |
+| — | Design system de la UI (`ui-stylebook`) | Archivado |
+
+Detalle por épica en [`CHANGELOG.md`](CHANGELOG.md). Changes archivados en `openspec/changes/archive/` y especificación viva en `openspec/specs/`.
+
+## Sistema de agentes
+
+Coordinador (sesión principal, `/ciclo` y `/cambio`) que orquesta seis subagentes: `analista`, `autor-specs`, `disenador-tests`, `implementador`, `revisor` y `documentador`. Las puertas humanas (P1 historias, P2 specs, P3 merge, PC cambios de requisitos) quedan registradas en `docs/evidencias/puertas.md`.
+
+## Dónde mirar (evidencias)
+
+- [`docs/evidencias/sistema-agentes.md`](docs/evidencias/sistema-agentes.md) y `sistema-agentes.drawio` (diagramas `sistema-agentes-flujo.png` y `sistema-agentes-cambios.png`): agentes, modelos, contratos y puertas.
+- [`docs/evidencias/trazabilidad.md`](docs/evidencias/trazabilidad.md): épica → historia → criterio → spec → test → commit.
+- [`docs/evidencias/puertas.md`](docs/evidencias/puertas.md): aprobaciones humanas.
+- `docs/evidencias/qa/`: informes del revisor por change · `docs/evidencias/pr/`: cuerpos de PR.
+- `docs/evidencias/coste-*.md`: coste por miembro · [`lecciones.md`](docs/evidencias/lecciones.md).
+- Fuentes: `docs/epicas/` (wiki), `docs/historias/` (HU con Gherkin), `docs/plan/`, `docs/decisiones.md`, `docs/encargos/` (encargos por tarea).
+- Configuración de agentes: `.claude/agents/`, `.claude/commands/`, `.claude/skills/`, `.claude/hints/`, `CLAUDE.md`.
