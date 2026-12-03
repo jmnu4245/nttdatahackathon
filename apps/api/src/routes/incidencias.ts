@@ -20,7 +20,7 @@ const TIPOS = ["FRENOS", "PINCHAZO", "BATERIA", "LUCES", "CADENA", "OTRO"] as co
 
 const esquemaReporte = z.object({
   tipo: z.enum(TIPOS),
-  descripcion: z.unknown(),
+  descripcion: z.unknown().optional(),
 });
 
 export function incidenciasRouter(db: Database): Router {
