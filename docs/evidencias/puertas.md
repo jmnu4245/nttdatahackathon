@@ -75,3 +75,4 @@ Formato obligatorio de fila aprobada:
 | P3 | e2-reservas-prestamos | APROBADA | 2026-12-03 | d3bd03a · APTO · CI verde · PR #51 |
 | P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-03 | 5a5970a · spec alineada con el código real de E2 (cobro en finalizarPrestamo, fechas string ISO, GET prestamos/:id con titularidad, botón Contratar bono siempre visible) · HU-300..HU-309 |
 | P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-03 | 06c2a66 · bono fijado al desbloquear (tarea 3.0 nueva, 3.1 reabierta, HU-302 CA10) · HU-300..HU-309 |
+| P3 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-03 | 7fe42d0 · APTO · CI verde · PR #52 mergeada |
