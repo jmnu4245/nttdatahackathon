@@ -65,3 +65,43 @@ export function esTransicionValida(origen: EstadoIncidencia, destino: EstadoInci
     (origen === "EN_REPARACION" && destino === "RESUELTA")
   );
 }
+
+const MS_DIA = 24 * 60 * 60 * 1000;
+const VENTANA_DIAS = 7;
+
+/**
+ * Cola del operario: GRAVE primero, luego antigüedad (`creadaEn` ASC por Date.parse)
+ * y después `id` ASC para desempate determinista. No muta la entrada.
+ */
+export function ordenarCola<T extends { gravedad: Gravedad; creadaEn: string; id: string }>(
+  items: ReadonlyArray<T>,
+): T[] {
+  const rangoGravedad = (g: Gravedad): number => (g === "GRAVE" ? 0 : 1);
+  return [...items].sort((a, b) => {
+    const porGravedad = rangoGravedad(a.gravedad) - rangoGravedad(b.gravedad);
+    if (porGravedad !== 0) return porGravedad;
+    const porAntiguedad = Date.parse(a.creadaEn) - Date.parse(b.creadaEn);
+    if (porAntiguedad !== 0) return porAntiguedad;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+}
+
+/**
+ * Disponibilidad de flota: DISPONIBLE / (total - AVERIADO) * 100, con 1 decimal.
+ * Devuelve 0 si el denominador es 0.
+ */
+export function calcularDisponibilidad(disponibles: number, total: number, averiados: number): number {
+  const denominador = total - averiados;
+  if (denominador === 0) return 0;
+  return Math.round((disponibles / denominador) * 100 * 10) / 10;
+}
+
+/**
+ * Ventana de "últimos 7 días": desde `now - 7 × 24 h` hasta `now`, extremos inclusivos.
+ */
+export function ventana7d(now: Date): { desde: Date; hasta: Date } {
+  return {
+    desde: new Date(now.getTime() - VENTANA_DIAS * MS_DIA),
+    hasta: new Date(now.getTime()),
+  };
+}
