@@ -16,3 +16,4 @@ apps/api/data/*.db
 # Claude Code: local por persona
 .claude/settings.local.json
 .claude/scratchpad/
+.claude/worktrees/
