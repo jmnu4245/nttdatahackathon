@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { apiFetch } from "../api/client";
 import { mensajeError } from "../lib/mensajesError";
 import type { PrestamoDesbloqueo, Reserva } from "../lib/tiposPrestamos";
+import { FormularioIncidencia } from "./FormularioIncidencia";
 
 /** Evento que avisa al panel de préstamo en curso de que hay un préstamo nuevo o cambiado. */
 export const EVENTO_PRESTAMOS_CAMBIO = "bicicampus:prestamos-cambio";
@@ -12,6 +13,7 @@ const MENSAJE_FALLBACK = "No se pudo completar la acción.";
 interface Props {
   vehiculo: {
     id: string;
+    tipo?: "BICI" | "PATINETE";
     estado: "DISPONIBLE" | "RESERVADO" | "EN_USO" | "AVERIADO";
     reservable: boolean;
     bateriaBaja: boolean;
@@ -41,6 +43,7 @@ export function AccionesVehiculo({ vehiculo, onCambio }: Props): JSX.Element {
   const [desbloqueo, setDesbloqueo] = useState<PrestamoDesbloqueo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const [reportando, setReportando] = useState(false);
 
   async function accion(
     ruta: "reservar" | "desbloquear",
@@ -106,7 +109,17 @@ export function AccionesVehiculo({ vehiculo, onCambio }: Props): JSX.Element {
         >
           Desbloquear
         </button>
+        <button type="button" onClick={() => setReportando((abierto) => !abierto)}>
+          Reportar incidencia
+        </button>
       </div>
+
+      {reportando && (
+        <FormularioIncidencia
+          vehiculo={{ id: vehiculo.id, tipo: vehiculo.tipo }}
+          onCerrar={() => setReportando(false)}
+        />
+      )}
 
       {reserva && (
         <p role="status">

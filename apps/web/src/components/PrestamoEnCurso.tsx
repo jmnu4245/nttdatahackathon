@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import type { JSX } from "react";
 import { apiFetch, apiJson } from "../api/client";
-import type { Estacion } from "../api/client";
+import type { Estacion, Vehiculo } from "../api/client";
 import { mensajeError } from "../lib/mensajesError";
 import type { Prestamo } from "../lib/tiposPrestamos";
 import { EVENTO_PRESTAMOS_CAMBIO } from "./AccionesVehiculo";
+import { FormularioIncidencia } from "./FormularioIncidencia";
 
 const MENSAJE_FALLBACK = "No se pudo completar la acción.";
 const CUATRO_HORAS_MS = 4 * 60 * 60 * 1000;
@@ -48,8 +49,10 @@ export function PrestamoEnCurso(): JSX.Element | null {
   const [finalizado, setFinalizado] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
+  const [incidencia, setIncidencia] = useState<{ id: string; tipo?: "BICI" | "PATINETE" } | null>(null);
+  const [abriendoIncidencia, setAbriendoIncidencia] = useState(false);
 
-  const cargar = useCallback(async (): Promise<void> => {
+  const cargar =useCallback(async (): Promise<void> => {
     try {
       const actual = await apiJson<Prestamo | null>("/api/prestamos/en-curso");
       setPrestamo(actual);
@@ -110,6 +113,21 @@ export function PrestamoEnCurso(): JSX.Element | null {
     }
   }
 
+  /** Abre el formulario de incidencia; el tipo del vehículo solo se consulta aquí (no en la carga). */
+  async function abrirIncidencia(vehiculoId: string): Promise<void> {
+    setAbriendoIncidencia(true);
+    let tipo: "BICI" | "PATINETE" | undefined;
+    try {
+      const lista = await apiJson<Vehiculo[]>("/api/vehiculos");
+      tipo = lista.find((v) => v.id === vehiculoId)?.tipo;
+    } catch {
+      tipo = undefined;
+    } finally {
+      setAbriendoIncidencia(false);
+    }
+    setIncidencia({ id: vehiculoId, tipo });
+  }
+
   if (finalizado !== null) {
     return (
       <section aria-label="Devolución">
@@ -157,7 +175,21 @@ export function PrestamoEnCurso(): JSX.Element | null {
         <button type="button" disabled={ocupado} onClick={() => void devolver()}>
           Devolver
         </button>
+        <button
+          type="button"
+          disabled={abriendoIncidencia}
+          onClick={() => void abrirIncidencia(prestamo.vehiculoId)}
+        >
+          Reportar incidencia
+        </button>
       </div>
+
+      {incidencia && (
+        <FormularioIncidencia
+          vehiculo={incidencia}
+          onCerrar={() => setIncidencia(null)}
+        />
+      )}
 
       {error && <p role="alert">{error}</p>}
     </section>
