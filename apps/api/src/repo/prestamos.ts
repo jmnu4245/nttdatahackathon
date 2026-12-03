@@ -406,8 +406,8 @@ export function caducarReservas(db: Database, now: Date): number {
 export function marcarExcedidos(db: Database, now: Date): number {
   return db.transaction((): number => {
     const enCurso = db
-      .prepare<[], { id: string; inicio: string }>(
-        "SELECT id, inicio FROM prestamos WHERE estado = 'EN_CURSO' AND excedido = 0",
+      .prepare<[], { id: string; inicio: string; usuario_id: string }>(
+        "SELECT id, inicio, usuario_id FROM prestamos WHERE estado = 'EN_CURSO' AND excedido = 0 AND sin_cobro = 0",
       )
       .all();
     let cambiados = 0;
@@ -417,6 +417,11 @@ export function marcarExcedidos(db: Database, now: Date): number {
         .prepare("UPDATE prestamos SET excedido = 1 WHERE id = ?")
         .run(prestamo.id);
       cambiados += cambio.changes;
+      const hasta = calcularBloqueo([
+        ...excesosDeUsuario(db, prestamo.usuario_id).map((s) => new Date(s)),
+        now,
+      ]);
+      if (hasta !== null) guardarBloqueo(db, prestamo.usuario_id, hasta);
     }
     return cambiados;
   })();
