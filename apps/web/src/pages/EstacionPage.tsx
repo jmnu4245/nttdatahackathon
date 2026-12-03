@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError, apiJson } from "../api/client";
 import type { EstacionDetalle } from "../api/client";
 import { SemaforoBadge } from "../components/SemaforoBadge";
+import { AccionesVehiculo } from "../components/AccionesVehiculo";
 
 type Estado =
   | { fase: "cargando" }
@@ -76,6 +77,7 @@ export function EstacionPage() {
                 <th scope="col">Estado</th>
                 <th scope="col">Batería</th>
                 <th scope="col">Reservable</th>
+                <th scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -89,6 +91,12 @@ export function EstacionPage() {
                     {v.bateriaBaja && <span> Batería baja</span>}
                   </td>
                   <td>{v.reservable ? "Reservable" : "No reservable"}</td>
+                  <td>
+                    <AccionesVehiculo
+                      vehiculo={v}
+                      onCambio={() => pedir(setEstado)}
+                    />
+                  </td>
                 </tr>
               ))}
             </tbody>
