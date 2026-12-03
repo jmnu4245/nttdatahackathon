@@ -34,12 +34,14 @@ describe("HU-005 / HU-006 Filtros y tabla de vehículos", () => {
     expect(screen.getByLabelText("Batería ≥")).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Solo disponibles" })).toBeInTheDocument();
     const estacion = screen.getByLabelText("Estación");
-    const nombres = within(estacion)
-      .getAllByRole("option")
-      .map((o) => o.textContent)
-      .filter((t) => t && t.trim() !== "");
-    expect(nombres).toEqual(ESTACIONES.map((e) => e.nombre));
-    expect(nombres).toHaveLength(8);
+    const opciones = within(estacion).getAllByRole("option") as HTMLOptionElement[];
+    expect(opciones).toHaveLength(9);
+    expect(opciones[0].textContent).toBe("Todas");
+    expect(opciones[0].value).toBe("");
+    expect(opciones.slice(1).map((o) => o.textContent)).toEqual(ESTACIONES.map((e) => e.nombre));
+    const tipos = within(screen.getByLabelText("Tipo")).getAllByRole("option") as HTMLOptionElement[];
+    expect(tipos.map((o) => o.textContent)).toEqual(["Todos", "Bici", "Patinete"]);
+    expect(tipos[0].value).toBe("");
   });
 
   it("[HU-005] CA16 Tabla de resultados", async () => {

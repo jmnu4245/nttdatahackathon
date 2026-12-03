@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useNavigate } from "react-router-dom";
 import { App } from "../src/App";
 import { USER_KEY, getUserId, apiFetch } from "../src/api/client";
+import { ESTACIONES, BICIS_ST01 } from "./helpers/api";
 
 const USUARIOS = [
   { id: "u1", nombre: "Laia Ferrer", rol: "USUARIO" },
@@ -23,7 +24,15 @@ function json(body: unknown, status = 200): Response {
 function stubFetch(usuarios: () => Response | Promise<Response>) {
   const fn = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.pathname : input.url;
-    if (url.startsWith("/api/usuarios")) return usuarios();
+    const ruta = url.split("?")[0];
+    if (ruta.startsWith("/api/usuarios")) return usuarios();
+    if (ruta === "/api/estaciones") return json(ESTACIONES);
+    const ficha = /^\/api\/estaciones\/([^/]+)$/.exec(ruta);
+    if (ficha) {
+      const e = ESTACIONES.find((x) => x.id === ficha[1]);
+      return e ? json({ ...e, vehiculos: ficha[1] === "ST-01" ? BICIS_ST01 : [] }) : json({ code: "ESTACION_NO_ENCONTRADA", message: "Estación no encontrada" }, 404);
+    }
+    if (ruta === "/api/vehiculos") return json([]);
     return json([]);
   });
   vi.stubGlobal("fetch", fn);
