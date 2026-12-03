@@ -9,6 +9,7 @@ export function Header(): JSX.Element {
       <h1>BiciCampus</h1>
       <nav>
         <Link to="/cuenta">Mi cuenta</Link>
+        <Link to="/panel">Panel</Link>
       </nav>
       <UserSelector />
       <PrestamoEnCurso />

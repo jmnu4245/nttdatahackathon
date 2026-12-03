@@ -3,6 +3,7 @@ import {
   BLOQUEOS_SEMILLA,
   BONOS_SEMILLA,
   ESTACIONES,
+  INCIDENCIAS_SEMILLA,
   PRESTAMOS_SEMILLA,
   USUARIOS,
   VEHICULOS,
@@ -33,6 +34,11 @@ export function seedDatabase(db: Database.Database): void {
        inicio, fin, minutos, estado, excedido, importe_cent, recargo_cent, bono_aplicado, sin_cobro
      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
+  const insIncidencia = db.prepare(
+    `INSERT OR IGNORE INTO incidencias (
+       id, vehiculo_id, usuario_id, tipo, gravedad, descripcion, estado, creada_en, resuelta_en
+     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  );
   const updBloqueo = db.prepare(
     "UPDATE usuarios SET bloqueado_hasta = ? WHERE id = ? AND bloqueado_hasta IS NULL",
   );
@@ -59,6 +65,19 @@ export function seedDatabase(db: Database.Database): void {
         p.recargoCent,
         p.bonoAplicado,
         p.sinCobro,
+      );
+    }
+    for (const i of INCIDENCIAS_SEMILLA) {
+      insIncidencia.run(
+        i.id,
+        i.vehiculoId,
+        i.usuarioId,
+        i.tipo,
+        i.gravedad,
+        i.descripcion,
+        i.estado,
+        i.creadaEn,
+        i.resueltaEn,
       );
     }
     for (const b of BLOQUEOS_SEMILLA) updBloqueo.run(b.hasta, b.usuarioId);

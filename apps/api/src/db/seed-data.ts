@@ -172,3 +172,30 @@ export const PRESTAMOS_SEMILLA: readonly SeedPrestamo[] = [
 export const BLOQUEOS_SEMILLA: readonly SeedBloqueo[] = [
   { usuarioId: "u3", hasta: "2026-11-27T13:30:00.000Z" },
 ];
+
+export type SeedIncidencia = {
+  id: string;
+  vehiculoId: string;
+  usuarioId: string;
+  tipo: "FRENOS" | "PINCHAZO" | "BATERIA" | "LUCES" | "CADENA" | "OTRO";
+  gravedad: "GRAVE" | "LEVE";
+  descripcion: string;
+  estado: "ABIERTA" | "EN_REPARACION" | "RESUELTA";
+  creadaEn: string;
+  resueltaEn: string | null;
+};
+
+// INC-001 sobre B-060 (ya AVERIADO en la semilla de vehículos; su estado no se modifica aquí).
+export const INCIDENCIAS_SEMILLA: readonly SeedIncidencia[] = [
+  {
+    id: "INC-001",
+    vehiculoId: "B-060",
+    usuarioId: "u2",
+    tipo: "FRENOS",
+    gravedad: "GRAVE",
+    descripcion: "Freno trasero sin respuesta",
+    estado: "ABIERTA",
+    creadaEn: "2026-11-29T09:00:00.000Z",
+    resueltaEn: null,
+  },
+];

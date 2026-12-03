@@ -21,6 +21,7 @@ import { calcularBloqueo } from "../domain/penalizaciones";
 import { bonosDeUsuario } from "./bonos";
 import { pagadoHoyCent, excesosDeUsuario } from "./cobros";
 import { guardarBloqueo } from "./bloqueos";
+import { hayGravesSinResolver } from "./incidencias";
 
 export type { Reserva };
 
@@ -301,7 +302,8 @@ export function crearPrestamo(
 
 /**
  * Finaliza un préstamo EN_CURSO: calcula minutos y excedido, deja el vehículo
- * DISPONIBLE en la estación de destino y ajusta su batería (patinetes).
+ * en la estación de destino (AVERIADO si hay alguna incidencia GRAVE sin
+ * resolver sobre él, DISPONIBLE si no; HU-404) y ajusta su batería (patinetes).
  */
 export function finalizarPrestamo(
   db: Database,
@@ -361,7 +363,13 @@ export function finalizarPrestamo(
       if (hasta !== null) guardarBloqueo(db, prestamo.usuario_id, hasta);
     }
 
-    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ? WHERE id = ?").run(
+    // HU-404: si queda alguna incidencia GRAVE sin resolver sobre el vehículo
+    // (de cualquier usuario), la devolución lo deja AVERIADO; si no, DISPONIBLE.
+    const estadoTrasDevolver: EstadoVehiculo = hayGravesSinResolver(db, vehiculo.id)
+      ? "AVERIADO"
+      : "DISPONIBLE";
+    db.prepare("UPDATE vehiculos SET estado = ?, estacion_id = ? WHERE id = ?").run(
+      estadoTrasDevolver,
       p.estacionDestinoId,
       vehiculo.id,
     );

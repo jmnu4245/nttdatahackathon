@@ -22,7 +22,7 @@ Historias: HU-400 a HU-410 (`docs/historias/`).
 - `ui-incidencias`: formulario, panel y cola.
 
 ### Modified Capabilities
-Ninguna spec viva se edita. Se extienden en código la devolución de E2 (estado final del vehículo) y se escribe la columna `prestamos.sin_cobro` que E3 lee.
+Ninguna spec viva se edita. Se extiende en código `finalizarPrestamo` de E2 (estado final del vehículo) y se escribe la columna `prestamos.sin_cobro` que E3 lee.
 
 ## Alcance
 

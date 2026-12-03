@@ -56,3 +56,17 @@ CREATE TABLE IF NOT EXISTS bonos (
 );
 
 CREATE INDEX IF NOT EXISTS idx_bonos_usuario ON bonos(usuario_id);
+
+CREATE TABLE IF NOT EXISTS incidencias (
+  id TEXT PRIMARY KEY,
+  vehiculo_id TEXT NOT NULL REFERENCES vehiculos(id),
+  usuario_id TEXT NOT NULL REFERENCES usuarios(id),
+  tipo TEXT NOT NULL CHECK (tipo IN ('FRENOS','PINCHAZO','BATERIA','LUCES','CADENA','OTRO')),
+  gravedad TEXT NOT NULL CHECK (gravedad IN ('GRAVE','LEVE')),
+  descripcion TEXT NOT NULL,
+  estado TEXT NOT NULL CHECK (estado IN ('ABIERTA','EN_REPARACION','RESUELTA')),
+  creada_en TEXT NOT NULL,
+  resuelta_en TEXT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_incidencias_vehiculo ON incidencias(vehiculo_id);
