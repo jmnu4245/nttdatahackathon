@@ -24,7 +24,7 @@ Una incidencia GRAVE SHALL poner el vehículo en AVERIADO conservando su estaci�
 - **THEN** ambas responden 201 y B-060 sigue AVERIADO
 
 ### Requirement: Vehículo averiado no operable
-Un vehículo AVERIADO SHALL NOT poder reservarse ni desbloquearse (E2 R2) y MUST responder 409 `VEHICULO_NO_DISPONIBLE`; tampoco SHALL aparecer en `GET /api/vehiculos?estado=DISPONIBLE`.
+Un vehículo AVERIADO SHALL NOT poder reservarse ni desbloquearse (E2 R2) y MUST responder 409 `VEHICULO_NO_DISPONIBLE`; tampoco SHALL aparecer en `GET /api/vehiculos?soloDisponibles=true` (filtro real de E1; la API no tiene parámetro `estado`). La precedencia real de E2 aplica: con el reloj fuera de 07:00-22:00 Madrid responde antes 409 `FUERA_DE_SERVICIO`.
 
 #### Scenario: Reservar o desbloquear averiado
 - **GIVEN** B-003 AVERIADO tras una incidencia GRAVE
@@ -33,7 +33,7 @@ Un vehículo AVERIADO SHALL NOT poder reservarse ni desbloquearse (E2 R2) y MUST
 
 #### Scenario: Averiado fuera de disponibles
 - **GIVEN** B-003 AVERIADO
-- **WHEN** se consulta GET /api/vehiculos?estado=DISPONIBLE
+- **WHEN** se consulta GET /api/vehiculos?soloDisponibles=true
 - **THEN** B-003 no aparece
 
 ### Requirement: Viaje sin cobro por grave del titular
@@ -80,7 +80,7 @@ Al pasar una incidencia a RESUELTA, si el vehículo está AVERIADO y no quedan i
 #### Scenario: Resolver la última grave
 - **GIVEN** B-060 AVERIADO en ST-08 con solo la incidencia semilla
 - **WHEN** u4 la pasa a EN_REPARACION y luego a RESUELTA
-- **THEN** B-060 está DISPONIBLE en ST-08 y aparece en GET /api/vehiculos?estado=DISPONIBLE
+- **THEN** B-060 está DISPONIBLE en ST-08 y aparece en GET /api/vehiculos?soloDisponibles=true
 
 #### Scenario: Otra grave sin resolver
 - **GIVEN** B-060 AVERIADO con GRAVE FRENOS y GRAVE PINCHAZO sin resolver
