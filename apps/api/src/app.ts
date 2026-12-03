@@ -12,6 +12,7 @@ import { vehiculosAccionesRouter } from "./routes/vehiculos-acciones";
 import { prestamosRouter } from "./routes/prestamos";
 import { mantenimientoRouter } from "./routes/mantenimiento";
 import { bonosRouter } from "./routes/bonos";
+import { cuentaRouter } from "./routes/cuenta";
 
 export function createApp(opts: { clock?: Clock; db?: Database } = {}): Express {
   const app = express();
@@ -28,6 +29,7 @@ export function createApp(opts: { clock?: Clock; db?: Database } = {}): Express 
   app.use("/api", vehiculosAccionesRouter(db));
   app.use("/api", prestamosRouter(db));
   app.use("/api", bonosRouter(db));
+  app.use("/api", cuentaRouter(db));
   app.use("/api", mantenimientoRouter(db));
 
   app.use("/api", (_req, _res, next) => {

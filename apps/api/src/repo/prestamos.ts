@@ -222,6 +222,18 @@ export function prestamoPorId(db: Database, id: string): Prestamo | null {
   return f ? aPrestamo(f) : null;
 }
 
+/** Préstamos FINALIZADO del usuario, más reciente primero (por `inicio`, luego rowid). */
+export function prestamosFinalizadosDeUsuario(db: Database, usuarioId: string): Prestamo[] {
+  return db
+    .prepare<[string], FilaPrestamo>(
+      `SELECT * FROM prestamos
+        WHERE usuario_id = ? AND estado = 'FINALIZADO'
+        ORDER BY inicio DESC, rowid DESC`,
+    )
+    .all(usuarioId)
+    .map(aPrestamo);
+}
+
 /**
  * Crea un préstamo EN_CURSO: vehículo a EN_USO sin estación, reserva ACTIVA del
  * usuario sobre ese vehículo a CONSUMIDA (si existe). Reintenta el código ante
