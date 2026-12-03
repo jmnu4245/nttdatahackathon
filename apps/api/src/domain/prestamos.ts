@@ -1,6 +1,6 @@
 /**
  * Reglas de reservas y préstamos (HU-200 a HU-206). Funciones puras:
- * el reloj entra como `now: Date`; sin BD ni `new Date()`.
+ * el reloj entra como `now: Date`; sin BD ni lecturas del reloj del sistema.
  */
 
 import { AppError } from "../errors";

@@ -36,10 +36,17 @@ function validarPeticion(
   }
 
   const now: Date = req.app.locals.clock.now();
+  // La reserva ACTIVA del propio usuario sobre este mismo vehículo no cuenta como
+  // "otra" reserva activa al desbloquearlo: la gestiona R2 y R6 (HU-201, HU-202).
   const reservaActiva = reservaActivaDeUsuario(db, usuarioId);
+  const reservaActivaOtra =
+    reservaActiva !== null &&
+    !(accion === "desbloquear" && reservaActiva.vehiculoId === vehiculoId)
+      ? reservaActiva
+      : null;
   const tieneActivo =
     prestamoEnCursoDeUsuario(db, usuarioId) !== null ||
-    (reservaActiva !== null && now.getTime() <= Date.parse(reservaActiva.expiraEn));
+    (reservaActivaOtra !== null && now.getTime() <= Date.parse(reservaActivaOtra.expiraEn));
 
   validarAcceso({
     now,
