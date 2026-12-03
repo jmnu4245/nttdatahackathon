@@ -112,7 +112,39 @@ export interface ReportarIncidenciaParams {
   now: Date;
 }
 
-/** Inserta una incidencia ABIERTA. Los efectos sobre vehículo/reserva/préstamo se añaden en otra tarea. */
+/**
+ * Efecto de una incidencia GRAVE sobre el vehículo (R5, R7):
+ * - DISPONIBLE -> AVERIADO (conserva estación).
+ * - RESERVADO -> reserva ACTIVA pasa a CADUCADA y vehículo AVERIADO.
+ * - EN_USO -> sin cambio de estado; si el reportante es el titular del préstamo EN_CURSO, sin_cobro = 1.
+ * - AVERIADO -> sin cambios. Préstamos FINALIZADO nunca se modifican.
+ */
+function aplicarEfectoGrave(db: Database, vehiculoId: string, usuarioId: string): void {
+  const vehiculo = db
+    .prepare("SELECT estado FROM vehiculos WHERE id = ?")
+    .get(vehiculoId) as { estado: string } | undefined;
+  if (!vehiculo) return;
+  switch (vehiculo.estado) {
+    case "DISPONIBLE":
+      db.prepare("UPDATE vehiculos SET estado = 'AVERIADO' WHERE id = ?").run(vehiculoId);
+      break;
+    case "RESERVADO":
+      db.prepare(
+        "UPDATE reservas SET estado = 'CADUCADA' WHERE vehiculo_id = ? AND estado = 'ACTIVA'",
+      ).run(vehiculoId);
+      db.prepare("UPDATE vehiculos SET estado = 'AVERIADO' WHERE id = ?").run(vehiculoId);
+      break;
+    case "EN_USO":
+      db.prepare(
+        "UPDATE prestamos SET sin_cobro = 1 WHERE vehiculo_id = ? AND usuario_id = ? AND estado = 'EN_CURSO'",
+      ).run(vehiculoId, usuarioId);
+      break;
+    default:
+      break;
+  }
+}
+
+/** Inserta una incidencia ABIERTA y, si es GRAVE, aplica su efecto sobre vehículo/reserva/préstamo (misma transacción). */
 export function reportarIncidencia(db: Database, p: ReportarIncidenciaParams): Incidencia {
   return db.transaction((): Incidencia => {
     const creadaEn = p.now.toISOString();
@@ -120,6 +152,9 @@ export function reportarIncidencia(db: Database, p: ReportarIncidenciaParams): I
       `INSERT INTO incidencias (id, vehiculo_id, usuario_id, tipo, gravedad, descripcion, estado, creada_en, resuelta_en)
        VALUES (?, ?, ?, ?, ?, ?, 'ABIERTA', ?, NULL)`,
     ).run(p.id, p.vehiculoId, p.usuarioId, p.tipo, p.gravedad, p.descripcion, creadaEn);
+    if (p.gravedad === "GRAVE") {
+      aplicarEfectoGrave(db, p.vehiculoId, p.usuarioId);
+    }
     return {
       id: p.id,
       vehiculoId: p.vehiculoId,
