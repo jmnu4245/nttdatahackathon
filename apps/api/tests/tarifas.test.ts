@@ -3,6 +3,7 @@ import request from "supertest";
 import type { Database } from "better-sqlite3";
 import { at, crearEntorno, devolver, iniciarPrestamo, type Entorno } from "./helpers/e2";
 import { tarifaBase } from "../src/domain/tarifas";
+import { diaMadrid } from "../src/clock";
 
 let seq = 0;
 
@@ -48,12 +49,17 @@ const min = (n: number) => n * 60_000;
 async function viajeDirecto(env: Entorno, vid: string, uid: string, ms: number) {
   const n = ++seq;
   const id = `t-curso-${n}`;
+  // El bono se fija al desbloquear: el vigente (inclusivo, día Madrid) en el inicio.
+  const diaInicio = diaMadrid(env.clock.now());
+  const b = env.db
+    .prepare("SELECT tipo FROM bonos WHERE usuario_id = ? AND desde <= ? AND hasta >= ? LIMIT 1")
+    .get(uid, diaInicio, diaInicio) as { tipo: string } | undefined;
   env.db
     .prepare(
       `INSERT INTO prestamos (id, codigo, usuario_id, vehiculo_id, estado, inicio, excedido, estacion_origen_id,
          importe_cent, recargo_cent, bono_aplicado, sin_cobro)
-       VALUES (?, ?, ?, ?, 'EN_CURSO', ?, 0, 'ST-01', NULL, NULL, NULL, 0)`,
-  ).run(id, `BC-D${String(n).padStart(3, "0")}`, uid, vid, env.clock.now().toISOString());
+       VALUES (?, ?, ?, ?, 'EN_CURSO', ?, 0, 'ST-01', NULL, NULL, ?, 0)`,
+  ).run(id, `BC-D${String(n).padStart(3, "0")}`, uid, vid, env.clock.now().toISOString(), b ? b.tipo : null);
   env.db.prepare("UPDATE vehiculos SET estado = 'EN_USO', estacion_id = NULL WHERE id = ?").run(vid);
   env.clock.set(new Date(env.clock.now().getTime() + ms));
   const res = await devolver(env.app, id, "ST-05", uid);
@@ -230,6 +236,8 @@ describe("HU-302 Ventajas de tarifa por bono", () => {
   it("[HU-302] CA10 Cuenta el bono del inicio (se contrata durante el viaje)", async () => {
     const env = crearEntorno(at(9, 0));
     const p = await iniciarPrestamo(env, "B-001", "u1");
+    const fijado = env.db.prepare("SELECT bono_aplicado b FROM prestamos WHERE id = ?").get(p.id);
+    expect(fijado).toEqual({ b: null });
     bono(env.db, "u1", "PLUS", "2026-12-01", "2026-12-30");
     env.clock.set(at(10, 30));
     const res = await devolver(env.app, p.id, "ST-05", "u1");
