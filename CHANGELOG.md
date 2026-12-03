@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 · E4 · HU-400, HU-401, HU-402, HU-403, HU-404, HU-405, HU-406, HU-407, HU-408, HU-409, HU-410
+
+- Change `e4-incidencias-mantenimiento-panel` archivado en `openspec/changes/archive/2026-12-03-e4-incidencias-mantenimiento-panel/` tras QA APTO (vuelta 1).
+- Incidencias y mantenimiento: `POST /api/vehiculos/:id/incidencias` con gravedad derivada del tipo, duplicados y límite diario de 5 por usuario (Europe/Madrid), efecto GRAVE sobre el vehículo (AVERIADO, reserva caducada, sin cobro del viaje del titular), cola del operario `GET /api/incidencias`, ciclo de vida `PATCH /api/incidencias/:id` y rehabilitación al resolver; panel del gestor `GET /api/panel` (disponibilidad, viajes e ingresos de hoy, incidencias abiertas y top 3 estaciones); interfaz de reporte y panel con cola del operario. Semilla de la incidencia de B-060.
+- Specs afectadas (creadas): `incidencias`, `efecto-vehiculo`, `panel`, `ui-incidencias`.
+- Deuda no bloqueante (hallazgos QA): documentación desfasada en HU-403 CA7 y HU-407 CA11 (`?estado=DISPONIBLE` frente a `soloDisponibles=true`), e `decisiones.md` frente a `design.md` sobre la estación inactiva al devolver (404 frente a 409). Detalle en `docs/evidencias/trazabilidad.md`.
+
 ## 2026-12-03 · E3 · HU-300, HU-301, HU-302, HU-303, HU-304, HU-305, HU-306, HU-307, HU-308, HU-309
 
 - Change `e3-tarifas-bonos-penalizaciones` archivado en `openspec/changes/archive/2026-12-03-e3-tarifas-bonos-penalizaciones/` tras QA APTO (vuelta 1).

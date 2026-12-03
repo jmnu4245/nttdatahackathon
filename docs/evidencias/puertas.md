@@ -76,3 +76,4 @@ Formato obligatorio de fila aprobada:
 | P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-03 | 5a5970a · spec alineada con el código real de E2 (cobro en finalizarPrestamo, fechas string ISO, GET prestamos/:id con titularidad, botón Contratar bono siempre visible) · HU-300..HU-309 |
 | P2 | e3-tarifas-bonos-penalizaciones | APROBADA | 2026-12-03 | 06c2a66 · bono fijado al desbloquear (tarea 3.0 nueva, 3.1 reabierta, HU-302 CA10) · HU-300..HU-309 |
 | P2 | e4-incidencias-mantenimiento-panel | APROBADA | 2026-12-03 | 6cf9e57 · spec alineada con el código real de main (soloDisponibles, finalizarPrestamo en repo, fechas string ISO, sin_cobro existente, semilla en seed-data, web con apiFetch y /panel) · HU-400..HU-410 |
+| P3 | e4-incidencias-mantenimiento-panel | APROBADA | 2026-12-03 | f2fdaed · APTO · CI verde · PR #55 (código ya en main por PR #54) |
