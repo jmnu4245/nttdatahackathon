@@ -41,3 +41,27 @@ export function validarTipoAplicable(tipo: TipoIncidencia, vehiculoTipo: TipoVeh
     throw new AppError("TIPO_NO_APLICABLE", "La incidencia de batería solo aplica a patinetes");
   }
 }
+
+/**
+ * R3: hay duplicado si existe una incidencia del mismo tipo que no esté RESUELTA.
+ * El usuario y el vehículo se filtran antes, en el repositorio.
+ */
+export function esDuplicada(
+  existentes: ReadonlyArray<{ tipo: TipoIncidencia; estado: EstadoIncidencia }>,
+  tipo: TipoIncidencia,
+): boolean {
+  return existentes.some((i) => i.estado !== "RESUELTA" && i.tipo === tipo);
+}
+
+/** R4: máximo 5 incidencias creadas por el usuario en el día natural; la sexta se rechaza. */
+export function superaLimiteDiario(creadasHoy: number): boolean {
+  return creadasHoy >= 5;
+}
+
+/** Ciclo de vida: ABIERTA -> EN_REPARACION -> RESUELTA. Cualquier otra combinación es inválida. */
+export function esTransicionValida(origen: EstadoIncidencia, destino: EstadoIncidencia): boolean {
+  return (
+    (origen === "ABIERTA" && destino === "EN_REPARACION") ||
+    (origen === "EN_REPARACION" && destino === "RESUELTA")
+  );
+}
