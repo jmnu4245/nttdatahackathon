@@ -14,7 +14,7 @@ Encargo: docs/encargos/Tarea-23.md · Ficheros: apps/web/tests/mensajes-error.te
 | HU-207 CA7 | [HU-207] CA7 Reserva propia (+ borde) | 4.2 · Desbloquear habilitado con reserva local |
 | HU-207 CA8 | [HU-207] CA8 Accesibilidad | 4.2 · nombre accesible |
 | HU-207 CA9 | [HU-207] CA9 Usuario demo seleccionado | `X-User-Id` = u1 por defecto |
-| HU-208 CA1 | [HU-208] CA1 Préstamo en curso (+ borde X-User-Id) | 4.3 · código, vehículo, origen, cronómetro |
+| HU-208 CA1 | [HU-208] CA1 Préstamo en curso (+ borde X-User-Id) | 4.3 · código, vehículo, origen (nombre ETSINF o id ST-01), cronómetro |
 | HU-208 CA2 | [HU-208] CA2 Selector de estación | 4.3 · label + select + Devolver |
 | HU-208 CA3 | [HU-208] CA3 Devolución correcta | 4.3 · POST devolver `{estacionId}`, minutos, panel oculto |
 | HU-208 CA5 | [HU-208] CA5 Sin préstamo | 4.3 · `null` -> sin panel |

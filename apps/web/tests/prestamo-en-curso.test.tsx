@@ -56,7 +56,8 @@ describe("HU-208 Interfaz del préstamo en curso y devolución", () => {
     const { container } = render(<PrestamoEnCurso />);
     await waitFor(() => expect(container.textContent).toContain("BC-7K2Q"));
     expect(container.textContent).toContain("B-001");
-    expect(container.textContent).toContain("ST-01");
+    // estación de origen: nombre de la semilla de los stubs o su id
+    expect(container.textContent).toMatch(/ETSINF|ST-01/);
     expect(container.textContent).toMatch(/12 min|0?0:12(:00)?|12:00/);
   });
 
