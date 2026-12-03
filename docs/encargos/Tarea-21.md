@@ -16,3 +16,8 @@
 - Si la spec es contradictoria o ambigua: responde `SPEC-DESVIADA: <motivo>` y para. Ante cualquier otra duda: `BLOQUEADO: <motivo>`. No supongas.
 - Criterio de aceptación: las líneas 3.1-3.6 cumplen la spec y, si los tests existen, pasan a verde. Comprobación rápida: `npx vitest run --root apps/api` · `npx tsc --noEmit -p apps/api/tsconfig.json`.
 - Al terminar responde solo con: rutas modificadas y resultado de la comprobación (≤5 líneas).
+
+## Corrección de tests (reintento 1 del diseñador, antes de QA)
+- Fallan `tests/bateria.test.ts` → `[HU-205] CA5 Mínimo 0` y `[HU-205] CA8 Patinete con batería 0 tras devolver no es reservable`: el helper `viaje` hace `POST /desbloquear` sobre P-020 con 5 % de batería y obtiene 409 (`BATERIA_INSUFICIENTE`, R5: un patinete necesita ≥ 20 % para desbloquearse). El código es correcto: el test no puede partir de un desbloqueo con batería < 20 %.
+- Corrige solo esos dos tests (mantén sus nombres y el resto del fichero): el escenario de HU-205 CA5 dice "P-020 con 5 % de batería, se devuelve tras 60 minutos", es decir, el préstamo ya está en curso con esa batería. Prepara el préstamo `EN_CURSO` y el vehículo `EN_USO` con `estacion_id = NULL` y batería 5 insertando las filas directamente en la BD en memoria (respeta el esquema de `design.md`), o bien desbloquea con batería suficiente y baja la batería a 5 con un `UPDATE` antes de devolver; después devuelve vía HTTP a los 60 minutos y comprueba batería 0 y, en CA8, `BATERIA_INSUFICIENTE` al reservar. Documenta la decisión en `Tarea-21.tests.md`.
+- No toques `apps/api/src/**`. Alcance: solo `apps/api/tests/**` y `docs/encargos/Tarea-21.tests.md`.
