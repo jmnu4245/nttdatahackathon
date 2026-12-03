@@ -85,6 +85,8 @@ Cuerpo de error siempre `{ code, message }`, con `message` en castellano.
 
 - **Guarda de reloj en `domain/` (2026-12-03, confirmado por la persona)**: el test de E0 `[HU-103] CA5 [borde]` pasa a prohibir solo `new Date()` sin argumento y `Date.now(`, ignorando comentarios. `new Date(<argumento>)` se permite en `domain/` porque no lee el reloj del sistema (HU-103 CA5). Lo ajusta `disenador-tests`; la spec de E3 no cambia.
 
+- **Test de semilla de E1 y datos de E3 (2026-12-03, confirmado por la persona)**: `[HU-001] CA7 [borde]` se acota: tras `seedDatabase` solo pueden existir los bonos y préstamos de HU-300 (bonos de u2 y u3, préstamos de u3); ningún otro usuario ni vehículo tiene bonos o préstamos. Lo ajusta `disenador-tests`; la spec no cambia (HU-001 CA7 ya asigna esos datos a E3).
+
 ### E4 (Incidencias, mantenimiento y panel)
 - **Semilla (HU-400)**: `npm run seed` repetido es idempotente sin sobreescribir el estado de la incidencia semilla si ya existe (coherente con HU-001).
 - **Reportar y límites (HU-401, HU-402)**: precedencia de validación `R1 → R2 → R3 → R4` (`INCIDENCIA_DUPLICADA` antes que `LIMITE_INCIDENCIAS`). Sí se permite reportar sobre vehículos ya `AVERIADO` o en estación inactiva. Un reporte rechazado no cuenta para el límite de 5 diarios.
