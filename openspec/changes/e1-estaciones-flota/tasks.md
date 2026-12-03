@@ -15,10 +15,10 @@
 
 ## 3. API REST (HU-002, HU-004, HU-005, HU-006)
 
-- [ ] 3.1 Crear `apps/api/src/routes/estaciones.ts`: `GET /api/estaciones` -> `EstacionResumen[]` solo `activa = 1`, ordenadas con `Intl.Collator('es')` por nombre, sin `vehiculos`. Cubre HU-002 CA1-CA7, HU-003.
-- [ ] 3.2 En el mismo fichero: `GET /api/estaciones/:id` -> `{ ...EstacionResumen, vehiculos: VehiculoDto[] }` (presentes DISPONIBLE/RESERVADO/AVERIADO, orden por id). Error: inexistente o inactiva -> `404 { code: 'ESTACION_NO_ENCONTRADA', message }` en castellano. Cubre HU-004 CA1-CA5.
-- [ ] 3.3 Crear `apps/api/src/routes/vehiculos.ts`: `GET /api/vehiculos` con zod (`tipo: enum`, `estacionId: string`, `soloDisponibles: 'true'|'false'` default false, `bateriaMin: /^\d+$/` entero 0-100). Excluir vehículos de estaciones inactivas. Error: `422 { code: 'PARAMETRO_INVALIDO', message }` en castellano. Respuesta con `id, tipo, estacionId, estado, bateria, reservable, bateriaBaja` y sin texto de aviso. Cubre HU-005 CA1-CA14, CA20-CA22, HU-006 CA6.
-- [ ] 3.4 Registrar ambos routers en `apps/api/src/app.ts` (`createApp`), reutilizando el manejador de errores `{ code, message }` de E0.
+- [x] 3.1 Crear `apps/api/src/routes/estaciones.ts`: `GET /api/estaciones` -> `EstacionResumen[]` solo `activa = 1`, ordenadas con `Intl.Collator('es')` por nombre, sin `vehiculos`. Cubre HU-002 CA1-CA7, HU-003.
+- [x] 3.2 En el mismo fichero: `GET /api/estaciones/:id` -> `{ ...EstacionResumen, vehiculos: VehiculoDto[] }` (presentes DISPONIBLE/RESERVADO/AVERIADO, orden por id). Error: inexistente o inactiva -> `404 { code: 'ESTACION_NO_ENCONTRADA', message }` en castellano. Cubre HU-004 CA1-CA5.
+- [x] 3.3 Crear `apps/api/src/routes/vehiculos.ts`: `GET /api/vehiculos` con zod (`tipo: enum`, `estacionId: string`, `soloDisponibles: 'true'|'false'` default false, `bateriaMin: /^\d+$/` entero 0-100). Excluir vehículos de estaciones inactivas. Error: `422 { code: 'PARAMETRO_INVALIDO', message }` en castellano. Respuesta con `id, tipo, estacionId, estado, bateria, reservable, bateriaBaja` y sin texto de aviso. Cubre HU-005 CA1-CA14, CA20-CA22, HU-006 CA6.
+- [x] 3.4 Registrar ambos routers en `apps/api/src/app.ts` (`createApp`), reutilizando el manejador de errores `{ code, message }` de E0.
 - [ ] 3.5 Tests Supertest `apps/api/tests/estaciones.test.ts` y `vehiculos.test.ts`, un test por CA con id (`[HU-004] CA4 ...`), incluidos los casos con datos ad-hoc (EN_USO, RESERVADO, batería 0, estación VACIA/LLENA).
 
 ## 4. Frontend (HU-002, HU-004, HU-005, HU-006, HU-007)

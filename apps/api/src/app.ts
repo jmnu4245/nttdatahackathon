@@ -6,6 +6,8 @@ import { errorHandler } from "./middleware/errorHandler";
 import { identificarUsuario } from "./middleware/usuario";
 import { openDb } from "./db/index";
 import { usuariosRouter } from "./routes/usuarios";
+import { estacionesRouter } from "./routes/estaciones";
+import { vehiculosRouter } from "./routes/vehiculos";
 
 export function createApp(opts: { clock?: Clock; db?: Database } = {}): Express {
   const app = express();
@@ -17,6 +19,8 @@ export function createApp(opts: { clock?: Clock; db?: Database } = {}): Express 
   app.use(express.json());
   app.use(identificarUsuario(db));
   app.use("/api", usuariosRouter(db));
+  app.use("/api", estacionesRouter(db));
+  app.use("/api", vehiculosRouter(db));
 
   app.use("/api", (_req, _res, next) => {
     next(new AppError("RUTA_NO_ENCONTRADA", "Ruta no encontrada"));
