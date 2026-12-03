@@ -83,6 +83,8 @@ Cuerpo de error siempre `{ code, message }`, con `message` en castellano.
 - **Titularidad en consulta de préstamo (2026-12-03, confirmado por la persona)**: `GET /api/prestamos/:id` exige ser el titular; si no, 403 `NO_ES_TITULAR` (coherente con `/cuenta` y con `devolver`). Orden: 422 `USUARIO_NO_ENCONTRADO` → 404 `PRESTAMO_NO_ENCONTRADO` → 403 `NO_ES_TITULAR`.
 - **HU-309 CA2 (2026-12-03, confirmado por la persona)**: tras contratar se cierra el formulario (desaparece el botón de confirmar) y «Contratar bono» sigue siempre visible.
 
+- **Guarda de reloj en `domain/` (2026-12-03, confirmado por la persona)**: el test de E0 `[HU-103] CA5 [borde]` pasa a prohibir solo `new Date()` sin argumento y `Date.now(`, ignorando comentarios. `new Date(<argumento>)` se permite en `domain/` porque no lee el reloj del sistema (HU-103 CA5). Lo ajusta `disenador-tests`; la spec de E3 no cambia.
+
 ### E4 (Incidencias, mantenimiento y panel)
 - **Semilla (HU-400)**: `npm run seed` repetido es idempotente sin sobreescribir el estado de la incidencia semilla si ya existe (coherente con HU-001).
 - **Reportar y límites (HU-401, HU-402)**: precedencia de validación `R1 → R2 → R3 → R4` (`INCIDENCIA_DUPLICADA` antes que `LIMITE_INCIDENCIAS`). Sí se permite reportar sobre vehículos ya `AVERIADO` o en estación inactiva. Un reporte rechazado no cuenta para el límite de 5 diarios.
