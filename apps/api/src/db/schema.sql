@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS usuarios (
   id TEXT PRIMARY KEY,
   nombre TEXT NOT NULL,
-  rol TEXT NOT NULL CHECK (rol IN ('USUARIO','OPERARIO','GESTOR'))
+  rol TEXT NOT NULL CHECK (rol IN ('USUARIO','OPERARIO','GESTOR')),
+  bloqueado_hasta TEXT NULL
 );
 
 CREATE TABLE IF NOT EXISTS estaciones (
@@ -17,4 +18,27 @@ CREATE TABLE IF NOT EXISTS vehiculos (
   estacion_id TEXT NULL REFERENCES estaciones(id),
   estado TEXT NOT NULL CHECK (estado IN ('DISPONIBLE','RESERVADO','EN_USO','AVERIADO')),
   bateria INTEGER NULL CHECK (bateria IS NULL OR (bateria BETWEEN 0 AND 100))
+);
+
+CREATE TABLE IF NOT EXISTS reservas (
+  id TEXT PRIMARY KEY,
+  vehiculo_id TEXT NOT NULL REFERENCES vehiculos(id),
+  usuario_id TEXT NOT NULL REFERENCES usuarios(id),
+  creada_en TEXT NOT NULL,
+  expira_en TEXT NOT NULL,
+  estado TEXT NOT NULL CHECK (estado IN ('ACTIVA','CONSUMIDA','CADUCADA'))
+);
+
+CREATE TABLE IF NOT EXISTS prestamos (
+  id TEXT PRIMARY KEY,
+  codigo TEXT NOT NULL UNIQUE,
+  vehiculo_id TEXT NOT NULL REFERENCES vehiculos(id),
+  usuario_id TEXT NOT NULL REFERENCES usuarios(id),
+  estacion_origen_id TEXT NOT NULL REFERENCES estaciones(id),
+  estacion_destino_id TEXT NULL REFERENCES estaciones(id),
+  inicio TEXT NOT NULL,
+  fin TEXT NULL,
+  minutos INTEGER NULL,
+  estado TEXT NOT NULL CHECK (estado IN ('EN_CURSO','FINALIZADO')),
+  excedido INTEGER NOT NULL DEFAULT 0 CHECK (excedido IN (0,1))
 );
