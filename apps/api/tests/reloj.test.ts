@@ -95,8 +95,12 @@ describe("HU-103 Reloj simulable en Europe/Madrid", () => {
     };
     recorrer(dir);
     const infractores = ficheros.filter((f) => {
-      const src = readFileSync(f, "utf8");
-      return src.includes("new Date(") || src.includes("Date.now(");
+      // Ver docs/decisiones.md §6 E3 (Guarda de reloj en domain/): se ignoran
+      // comentarios y solo es infracción `new Date()` sin argumento o `Date.now(`.
+      const src = readFileSync(f, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "");
+      return /new Date\(\s*\)/.test(src) || src.includes("Date.now(");
     });
     expect(infractores).toEqual([]);
   });

@@ -1,4 +1,10 @@
-## ADDED Requirements
+# ui-cuenta Specification
+
+## Purpose
+
+TBD - created by archiving change e3-tarifas-bonos-penalizaciones. Update Purpose after archive.
+
+## Requirements
 
 ### Requirement: Vista Mi cuenta
 La interfaz SHALL ofrecer la pantalla "Mi cuenta" con el título "Mi cuenta · {nombre}", bono, "Hoy has pagado X de 6,00 € (tope diario)", avisos de excesos o bloqueo, viaje en curso e historial (más reciente primero). Los importes MUST mostrarse en euros con coma decimal ("1,00 €"), en castellano, responsive y con labels en los controles.
@@ -74,7 +80,7 @@ La interfaz SHALL permitir contratar un bono desde Mi cuenta con selector de tip
 #### Scenario: HU-309 CA2 Contratación correcta
 - **GIVEN** el reloj en 2026-12-01 y el formulario abierto
 - **WHEN** elige PLUS, desde 2026-12-01 y confirma
-- **THEN** se llama a POST /api/usuarios/u1/bonos, Mi cuenta muestra el bono PLUS hasta el 2026-12-30 y el botón desaparece
+- **THEN** se llama a POST /api/usuarios/u1/bonos, Mi cuenta muestra el bono PLUS hasta el 2026-12-30, el formulario se cierra (desaparece el botón de confirmar) y el botón "Contratar bono" sigue visible
 
 #### Scenario: HU-309 CA3 Fecha pasada
 - **GIVEN** el formulario abierto

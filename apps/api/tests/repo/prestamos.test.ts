@@ -137,6 +137,10 @@ describe("Repositorio de reservas, préstamos y bloqueos", () => {
       minutos: null,
       estado: "EN_CURSO",
       excedido: false,
+      importeCent: null,
+      recargoCent: null,
+      bonoAplicado: null,
+      sinCobro: false,
     };
     expect(prestamoEnCursoDeUsuario(db, "u1")).toEqual(esperado);
     expect(prestamoPorId(db, "p1")).toEqual(esperado);

@@ -40,5 +40,19 @@ CREATE TABLE IF NOT EXISTS prestamos (
   fin TEXT NULL,
   minutos INTEGER NULL,
   estado TEXT NOT NULL CHECK (estado IN ('EN_CURSO','FINALIZADO')),
-  excedido INTEGER NOT NULL DEFAULT 0 CHECK (excedido IN (0,1))
+  excedido INTEGER NOT NULL DEFAULT 0 CHECK (excedido IN (0,1)),
+  importe_cent INTEGER NULL,
+  recargo_cent INTEGER NULL,
+  bono_aplicado TEXT NULL CHECK (bono_aplicado IS NULL OR bono_aplicado IN ('BASICO','PLUS')),
+  sin_cobro INTEGER NOT NULL DEFAULT 0 CHECK (sin_cobro IN (0,1))
 );
+
+CREATE TABLE IF NOT EXISTS bonos (
+  id TEXT PRIMARY KEY,
+  usuario_id TEXT NOT NULL REFERENCES usuarios(id),
+  tipo TEXT NOT NULL CHECK (tipo IN ('BASICO','PLUS')),
+  desde TEXT NOT NULL,
+  hasta TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_bonos_usuario ON bonos(usuario_id);

@@ -9,11 +9,17 @@ import {
   finalizarPrestamo,
   prestamoEnCursoDeUsuario,
   prestamoPorId,
+  type Prestamo,
 } from "../repo/prestamos";
 
 const devolverSchema = z.object({
   estacionId: z.string().min(1),
 });
+
+/** Añade `totalCent` (importe + recargo) a la respuesta; no se persiste. */
+function conTotal(p: Prestamo): Prestamo & { totalCent: number } {
+  return { ...p, totalCent: (p.importeCent ?? 0) + (p.recargoCent ?? 0) };
+}
 
 export function prestamosRouter(db: Database): Router {
   const router = Router();
@@ -21,6 +27,18 @@ export function prestamosRouter(db: Database): Router {
   // Registrada antes de cualquier ruta /:id.
   router.get("/prestamos/en-curso", requireUser, (req, res) => {
     res.status(200).json(prestamoEnCursoDeUsuario(db, req.usuario!.id));
+  });
+
+  // Consulta de un préstamo del titular (HU-301 CA9). Registrada después de /prestamos/en-curso.
+  router.get("/prestamos/:id", requireUser, (req, res) => {
+    const prestamo = prestamoPorId(db, req.params.id as string);
+    if (!prestamo) {
+      throw new AppError("PRESTAMO_NO_ENCONTRADO", "El préstamo indicado no existe.");
+    }
+    if (prestamo.usuarioId !== req.usuario!.id) {
+      throw new AppError("NO_ES_TITULAR", "Solo el titular del préstamo puede consultarlo.");
+    }
+    res.status(200).json(conTotal(prestamo));
   });
 
   router.post("/prestamos/:id/devolver", requireUser, (req, res) => {
@@ -52,7 +70,7 @@ export function prestamosRouter(db: Database): Router {
       now,
     });
 
-    res.status(200).json(finalizado);
+    res.status(200).json(conTotal(finalizado));
   });
 
   return router;

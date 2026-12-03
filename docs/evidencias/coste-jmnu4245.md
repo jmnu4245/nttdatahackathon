@@ -40,3 +40,19 @@ Total: **12.26 $** de 50 $ (25%) · 11 sesiones
 | 2026-12-02 23:35 | Sonnet 5.5 | fe63c356 | 0.14 $ |
 | 2026-12-03 10:03 | Sonnet 5.5 | 421ccc3a | 5.01 $ |
 ```
+
+## 2026-12-03 · e3-tarifas-bonos-penalizaciones · cierre
+
+```
+## Coste de Claude Code en esta máquina
+
+Total: **21.32 $** de 50 $ (43%) · 14 sesiones
+
+| Última actualización | Modelo | Sesión | Coste |
+|---|---|---|---|
+| 2026-12-03 10:11 | Sonnet 5.5 | 421ccc3a | 5.25 $ |
+| 2026-12-03 10:12 | Sonnet 5.5 | 9cf2fdb7 | 0.00 $ |
+| 2026-12-03 11:24 | Sonnet 5.5 | a49ffe79 | 4.03 $ |
+| 2026-12-03 13:29 | Sonnet 5.5 | e6b1c899 | 4.79 $ |
+(resumen: se omiten las 10 sesiones anteriores al 2026-12-03, que ya constan en las secciones previas)
+```

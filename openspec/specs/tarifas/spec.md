@@ -1,4 +1,10 @@
-## ADDED Requirements
+# tarifas Specification
+
+## Purpose
+
+TBD - created by archiving change e3-tarifas-bonos-penalizaciones. Update Purpose after archive.
+
+## Requirements
 
 ### Requirement: Tarifa estándar al devolver
 Al devolver un vehículo (`POST /api/prestamos/:id/devolver`) el sistema SHALL calcular `importeCent` en céntimos a partir de `minutos`. BICI MUST ser gratis los primeros 30 min y después 50 céntimos por bloque de 15 min o fracción. PATINETE MUST costar 50 céntimos de desbloqueo más 15 céntimos por minuto. El cargo SHALL registrarse en el préstamo (`totalCent = importeCent + recargoCent`) sin pasarela de pago.
@@ -48,8 +54,26 @@ Al devolver un vehículo (`POST /api/prestamos/:id/devolver`) el sistema SHALL c
 - **WHEN** se consulta GET /api/prestamos/:id
 - **THEN** totalCent = 50 y no hay llamada a pasarela de pago
 
+### Requirement: Consulta de préstamo solo para el titular
+`GET /api/prestamos/:id` MUST exigir ser el titular del préstamo; en caso contrario SHALL responder 403 `NO_ES_TITULAR`, con orden 422 `USUARIO_NO_ENCONTRADO` -> 404 `PRESTAMO_NO_ENCONTRADO` -> 403 `NO_ES_TITULAR`.
+
+#### Scenario: HU-301 CA9 Solo el titular consulta el préstamo
+- **GIVEN** un préstamo de u1 y u2 como usuario de la cabecera X-User-Id
+- **WHEN** u2 hace GET /api/prestamos/:id
+- **THEN** responde 403 con code NO_ES_TITULAR
+
+#### Scenario: HU-301 CA9 Orden de errores en la consulta
+- **GIVEN** una cabecera X-User-Id inexistente, o un id de préstamo inexistente con usuario válido
+- **WHEN** se hace GET /api/prestamos/:id
+- **THEN** responde 422 USUARIO_NO_ENCONTRADO en el primer caso y 404 PRESTAMO_NO_ENCONTRADO en el segundo, antes de comprobar la titularidad
+
 ### Requirement: Ventajas por bono vigente al inicio
-El sistema SHALL aplicar el bono vigente en el instante de inicio del préstamo, no el de la devolución. La vigencia MUST ser inclusiva en `desde` y `hasta` (día en Europe/Madrid). BASICO y PLUS MUST dar 60 min gratis en bici. PLUS MUST aplicar 50 % al importe del patinete con redondeo al céntimo (.5 hacia arriba). BASICO MUST NOT cambiar el patinete.
+El sistema SHALL fijar al desbloquear (`prestamos.bono_aplicado`) el bono vigente al inicio y MUST usar ese valor al devolver, sin recalcularlo. La vigencia MUST ser inclusiva (día en Europe/Madrid). BASICO y PLUS MUST dar 60 min gratis en bici; PLUS MUST aplicar 50 % al patinete (.5 hacia arriba); BASICO MUST NOT cambiar el patinete.
+
+#### Scenario: HU-302 Bono fijado al desbloquear visible en curso
+- **GIVEN** u2 con BONO_PLUS vigente que desbloquea un vehículo
+- **WHEN** consulta GET /api/prestamos/en-curso
+- **THEN** bonoAplicado = PLUS (o null si no tenía bono vigente al desbloquear)
 
 #### Scenario: HU-302 CA1 Bono Plus en bici
 - **GIVEN** el reloj en 2026-12-01 y u2 con BONO_PLUS vigente
@@ -97,7 +121,7 @@ El sistema SHALL aplicar el bono vigente en el instante de inicio del préstamo,
 - **THEN** bonoAplicado = BASICO
 
 #### Scenario: HU-302 CA10 Bono contratado durante el viaje
-- **GIVEN** un préstamo de u1 iniciado sin bono y u1 contrata un bono con desde = hoy antes de devolver
+- **GIVEN** un préstamo de u1 desbloqueado sin bono (bonoAplicado = null en el préstamo en curso) y u1 contrata un bono con desde = hoy antes de devolver
 - **WHEN** u1 devuelve el vehículo
 - **THEN** bonoAplicado = null
 

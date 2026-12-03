@@ -16,6 +16,11 @@ import {
   type Reserva,
 } from "../domain/prestamos";
 import type { EstadoVehiculo, TipoVehiculo } from "../domain/vehiculos";
+import { bonoVigente, calcularCobro, type TipoBono } from "../domain/tarifas";
+import { calcularBloqueo } from "../domain/penalizaciones";
+import { bonosDeUsuario } from "./bonos";
+import { pagadoHoyCent, excesosDeUsuario } from "./cobros";
+import { guardarBloqueo } from "./bloqueos";
 
 export type { Reserva };
 
@@ -31,6 +36,10 @@ export interface Prestamo {
   minutos: number | null;
   estado: "EN_CURSO" | "FINALIZADO";
   excedido: boolean;
+  importeCent: number | null;
+  recargoCent: number | null;
+  bonoAplicado: TipoBono | null;
+  sinCobro: boolean;
 }
 
 export interface VehiculoCargado {
@@ -71,6 +80,10 @@ interface FilaPrestamo {
   minutos: number | null;
   estado: Prestamo["estado"];
   excedido: number;
+  importe_cent: number | null;
+  recargo_cent: number | null;
+  bono_aplicado: TipoBono | null;
+  sin_cobro: number;
 }
 
 interface FilaVehiculo {
@@ -105,6 +118,10 @@ function aPrestamo(f: FilaPrestamo): Prestamo {
     minutos: f.minutos,
     estado: f.estado,
     excedido: f.excedido === 1,
+    importeCent: f.importe_cent,
+    recargoCent: f.recargo_cent,
+    bonoAplicado: f.bono_aplicado,
+    sinCobro: f.sin_cobro === 1,
   };
 }
 
@@ -205,6 +222,18 @@ export function prestamoPorId(db: Database, id: string): Prestamo | null {
   return f ? aPrestamo(f) : null;
 }
 
+/** Préstamos FINALIZADO del usuario, más reciente primero (por `inicio`, luego rowid). */
+export function prestamosFinalizadosDeUsuario(db: Database, usuarioId: string): Prestamo[] {
+  return db
+    .prepare<[string], FilaPrestamo>(
+      `SELECT * FROM prestamos
+        WHERE usuario_id = ? AND estado = 'FINALIZADO'
+        ORDER BY inicio DESC, rowid DESC`,
+    )
+    .all(usuarioId)
+    .map(aPrestamo);
+}
+
 /**
  * Crea un préstamo EN_CURSO: vehículo a EN_USO sin estación, reserva ACTIVA del
  * usuario sobre ese vehículo a CONSUMIDA (si existe). Reintenta el código ante
@@ -224,18 +253,28 @@ export function crearPrestamo(
     }
 
     const inicio = p.now.toISOString();
+    // Bono fijado al desbloquear (HU-302 CA9-CA11): vigencia evaluada en `p.now`.
+    const bono = bonoVigente(bonosDeUsuario(db, p.usuarioId), p.now)?.tipo ?? null;
     const insertar = db.prepare(
       `INSERT INTO prestamos
          (id, codigo, vehiculo_id, usuario_id, estacion_origen_id, estacion_destino_id,
-          inicio, fin, minutos, estado, excedido)
-       VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, NULL, 'EN_CURSO', 0)`,
+          inicio, fin, minutos, estado, excedido, bono_aplicado)
+       VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, NULL, 'EN_CURSO', 0, ?)`,
     );
 
     let insertado = false;
     for (let intento = 0; intento < MAX_INTENTOS_CODIGO && !insertado; intento++) {
       const codigo = generarCodigo(p.rnd);
       try {
-        insertar.run(p.id, codigo, p.vehiculoId, p.usuarioId, vehiculo.estacionId, inicio);
+        insertar.run(
+          p.id,
+          codigo,
+          p.vehiculoId,
+          p.usuarioId,
+          vehiculo.estacionId,
+          inicio,
+          bono,
+        );
         insertado = true;
       } catch (err) {
         if (!(err instanceof Error) || (err as { code?: string }).code !== "SQLITE_CONSTRAINT_UNIQUE") {
@@ -286,13 +325,41 @@ export function finalizarPrestamo(
 
     const inicio = new Date(prestamo.inicio);
     const minutos = calcularMinutos(inicio, p.now);
-    const excedido = esExcedido(inicio, p.now, prestamo.excedido === 1);
+    const sinCobro = prestamo.sin_cobro === 1;
+    const excedido = sinCobro ? false : esExcedido(inicio, p.now, prestamo.excedido === 1);
+    // Bono fijado al desbloquear en crearPrestamo (no se recalcula al devolver).
+    const bono = prestamo.bono_aplicado;
+    const pagado = pagadoHoyCent(db, prestamo.usuario_id, p.now);
+    const { importeCent, recargoCent } = calcularCobro({
+      tipo: vehiculo.tipo,
+      minutos,
+      bono,
+      pagadoHoyCent: pagado,
+      excedido,
+      sinCobro,
+    });
 
     db.prepare(
       `UPDATE prestamos
-          SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ?
+          SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ?,
+              importe_cent = ?, recargo_cent = ?
         WHERE id = ?`,
-    ).run(p.now.toISOString(), minutos, p.estacionDestinoId, excedido ? 1 : 0, p.prestamoId);
+    ).run(
+      p.now.toISOString(),
+      minutos,
+      p.estacionDestinoId,
+      excedido ? 1 : 0,
+      importeCent,
+      recargoCent,
+      p.prestamoId,
+    );
+
+    if (excedido) {
+      const hasta = calcularBloqueo(
+        excesosDeUsuario(db, prestamo.usuario_id).map((s) => new Date(s)),
+      );
+      if (hasta !== null) guardarBloqueo(db, prestamo.usuario_id, hasta);
+    }
 
     db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE', estacion_id = ? WHERE id = ?").run(
       p.estacionDestinoId,
@@ -361,8 +428,8 @@ export function caducarReservas(db: Database, now: Date): number {
 export function marcarExcedidos(db: Database, now: Date): number {
   return db.transaction((): number => {
     const enCurso = db
-      .prepare<[], { id: string; inicio: string }>(
-        "SELECT id, inicio FROM prestamos WHERE estado = 'EN_CURSO' AND excedido = 0",
+      .prepare<[], { id: string; inicio: string; usuario_id: string }>(
+        "SELECT id, inicio, usuario_id FROM prestamos WHERE estado = 'EN_CURSO' AND excedido = 0 AND sin_cobro = 0",
       )
       .all();
     let cambiados = 0;
@@ -372,6 +439,11 @@ export function marcarExcedidos(db: Database, now: Date): number {
         .prepare("UPDATE prestamos SET excedido = 1 WHERE id = ?")
         .run(prestamo.id);
       cambiados += cambio.changes;
+      const hasta = calcularBloqueo([
+        ...excesosDeUsuario(db, prestamo.usuario_id).map((s) => new Date(s)),
+        now,
+      ]);
+      if (hasta !== null) guardarBloqueo(db, prestamo.usuario_id, hasta);
     }
     return cambiados;
   })();
