@@ -91,8 +91,11 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 ### Worktree del diseñador: fallo 1, base desde `main` y no desde `HEAD`
 - **Decisión:** el worktree de `disenador-tests` debe partir de `HEAD` de la rama de trabajo, con `worktree.baseRef` = `"head"`. Mientras no esté configurado, el encargo se commitea siempre antes de lanzar (Coordinador §5.7.1).
 - **Por qué:** con la base en `main` el worktree no contenía el encargo `Tarea-N.md` recién commiteado ni el código de la rama, y el diseñador terminaba sin ficheros o bloqueado (en E0, 2 lanzamientos fallidos de la Tarea-5 por «worktree sin brief»).
-- **Estado:** pendiente de aplicar por una persona. `.claude/settings.json` no tiene hoy ninguna clave `baseRef` y el coordinador no puede editarlo.
-- **Quién la aplica:** una persona del equipo (`settings.json`); coordinador (commit previo del encargo).
+- **Estado:** aplicado en `.claude/settings.local.json` (personal y en `.gitignore`), con `{ "worktree": { "baseRef": "head" } }`. No va en `.claude/settings.json`, que no se toca. Como el fichero no se versiona, **cada persona que lance `/ciclo` o `/cambio` debe crearlo en su máquina**; si no, el worktree vuelve a partir de `main`.
+- **Cómo crearlo** (desde la raíz del repo, solo si `.claude/settings.local.json` no existe; si ya existe, añade a mano la clave `worktree.baseRef` sin borrar lo que tenga):
+  - bash: `printf '{ "worktree": { "baseRef": "head" } }\n' > .claude/settings.local.json`
+  - PowerShell: `Set-Content -Path .claude/settings.local.json -Value '{ "worktree": { "baseRef": "head" } }'`
+- **Quién la aplica:** cada persona del equipo en su máquina (`settings.local.json`); coordinador (commit previo del encargo).
 
 ### Worktree del diseñador: fallo 2, rutas de los guards relativas al worktree
 - **Decisión:** los guards (`test-files-only`, `no-implementation-reads`, `no-test-reads`) calculan las rutas relativas a la raíz del worktree del agente y no a la del repo principal. Corregido en `05fd7d5`.
