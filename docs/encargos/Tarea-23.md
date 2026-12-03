@@ -16,3 +16,7 @@
 - Si la spec es contradictoria o ambigua: responde `SPEC-DESVIADA: <motivo>` y para. Ante cualquier otra duda: `BLOQUEADO: <motivo>`. No supongas.
 - Criterio de aceptación: las líneas 4.1-4.3 cumplen la spec y, si los tests existen, pasan a verde sin romper los de `apps/web/tests/` ya existentes. Comprobación rápida: `npx vitest run --root apps/web` · `npx tsc --noEmit -p apps/web/tsconfig.json`.
 - Al terminar responde solo con: rutas modificadas y resultado de la comprobación (≤5 líneas).
+
+## Corrección de tests (reintento 1 del diseñador, antes de QA)
+- Falla `tests/prestamo-en-curso.test.tsx` → `[HU-208] CA1 Préstamo en curso`: espera que el panel contenga el id `ST-01`, pero `tasks.md` 4.3 solo dice "estación de origen" y el componente muestra el nombre de la estación (`ETSINF`) resuelto desde `GET /api/estaciones`, que es lo razonable para la persona usuaria. Corrige el test para aceptar el nombre de la estación (el de la semilla de tus stubs) o su id, sin exigir uno concreto; no cambies el resto del fichero.
+- No toques `apps/web/src/**` ni el resto de tests. Alcance: solo `apps/web/tests/**` y `docs/encargos/Tarea-23.tests.md`.
