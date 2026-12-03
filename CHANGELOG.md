@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 · E2 · HU-200, HU-201, HU-202, HU-203, HU-204, HU-205, HU-206, HU-207, HU-208
+
+- Change `e2-reservas-prestamos` archivado en `openspec/changes/archive/2026-12-03-e2-reservas-prestamos/` tras QA APTO (vuelta 1).
+- Reservas y préstamos: `POST /api/vehiculos/:id/reservar` (10 minutos), `POST /api/vehiculos/:id/desbloquear` con precedencia R1-R6, `POST /api/prestamos/:id/devolver` con minutos redondeados hacia arriba, batería de patinetes y marca de préstamos excedidos (más de 4 h), `GET /api/prestamos/en-curso` y `POST /api/mantenimiento/ejecutar` con reloj inyectable; UI de reservar/desbloquear y del préstamo en curso con devolución.
+- Specs afectadas (creadas): `reservas`, `prestamos`, `mantenimiento`, `ui-prestamos`.
+- Desviación: SPEC-DESVIADA en la Tarea-19 (firmas del repositorio), corregida con P2 `4d6ba36`. Huecos de spec abiertos (decisión humana): HU-208 CA6 y HU-207 CA9. Detalle en `docs/evidencias/trazabilidad.md`.
+
 ## 2026-12-03 · E1 · HU-001, HU-002, HU-003, HU-004, HU-005, HU-006, HU-007
 
 - Change `e1-estaciones-flota` archivado en `openspec/changes/archive/2026-12-03-e1-estaciones-flota/` tras QA APTO (vuelta 0).
