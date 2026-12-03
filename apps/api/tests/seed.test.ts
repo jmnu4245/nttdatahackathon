@@ -90,10 +90,24 @@ describe("HU-001 Datos semilla de estaciones, flota y usuarios demo", () => {
     ]);
   });
 
-  it("[HU-001] CA7 [borde] no se cargan bonos ni préstamos", () => {
-    for (const t of ["bonos", "prestamos"]) {
-      const existe = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name = ?").get(t);
-      if (existe) expect(count(t)).toBe(0);
+  it("[HU-001] CA7 [borde] no se cargan bonos ni préstamos fuera de los de HU-300", () => {
+    const existe = (t: string) =>
+      db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name = ?").get(t);
+    if (existe("bonos")) {
+      const ajenos = db.prepare("SELECT id FROM bonos WHERE usuario_id NOT IN ('u2','u3')").all();
+      expect(ajenos).toEqual([]);
+      const sinBonos = db.prepare("SELECT id FROM bonos WHERE usuario_id IN ('u1','u4','u5')").all();
+      expect(sinBonos).toEqual([]);
+    }
+    if (existe("prestamos")) {
+      const ajenos = db
+        .prepare(
+          "SELECT id FROM prestamos WHERE usuario_id <> 'u3' OR id NOT IN ('seed-prestamo-u3-1','seed-prestamo-u3-2')",
+        )
+        .all();
+      expect(ajenos).toEqual([]);
+      const sinPrestamos = db.prepare("SELECT id FROM prestamos WHERE usuario_id IN ('u1','u4','u5')").all();
+      expect(sinPrestamos).toEqual([]);
     }
   });
 
