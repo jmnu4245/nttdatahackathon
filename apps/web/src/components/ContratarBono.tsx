@@ -3,6 +3,9 @@ import type { FormEvent, JSX } from "react";
 import { apiFetch, getUserId } from "../api/client";
 import { mensajeError } from "../lib/mensajesError";
 import type { BonoCuenta } from "../lib/tiposCuenta";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
+import { Campo } from "../ui/Campo";
 
 const ZONA = "Europe/Madrid";
 const MENSAJE_FALLBACK = "No se pudo contratar el bono.";
@@ -84,40 +87,40 @@ export function ContratarBono({ onContratado }: Props): JSX.Element {
 
   return (
     <div>
-      <button type="button" onClick={abrir}>
-        Contratar bono
-      </button>
+      <Boton onClick={abrir}>Contratar bono</Boton>
 
       {abierto && (
         <form onSubmit={(e) => void confirmar(e)} noValidate aria-label="Contratar bono">
-          <div>
-            <label htmlFor={idTipo}>Tipo de bono</label>
-            <select
-              id={idTipo}
-              value={tipo}
-              onChange={(e) => setTipo(e.target.value as BonoCuenta["tipo"])}
-            >
-              <option value="BASICO">BASICO (5 € / 30 días)</option>
-              <option value="PLUS">PLUS (9 € / 30 días)</option>
-            </select>
-          </div>
+          <Campo etiqueta="Tipo de bono" id={idTipo}>
+            {(p) => (
+              <select
+                {...p}
+                value={tipo}
+                onChange={(e) => setTipo(e.target.value as BonoCuenta["tipo"])}
+              >
+                <option value="BASICO">BASICO (5 € / 30 días)</option>
+                <option value="PLUS">PLUS (9 € / 30 días)</option>
+              </select>
+            )}
+          </Campo>
 
-          <div>
-            <label htmlFor={idDesde}>Fecha de inicio</label>
-            <input
-              id={idDesde}
-              type="date"
-              min={hoyMadrid()}
-              value={desde}
-              onChange={(e) => setDesde(e.target.value)}
-            />
-          </div>
+          <Campo etiqueta="Fecha de inicio" id={idDesde}>
+            {(p) => (
+              <input
+                {...p}
+                type="date"
+                min={hoyMadrid()}
+                value={desde}
+                onChange={(e) => setDesde(e.target.value)}
+              />
+            )}
+          </Campo>
 
-          <button type="submit" disabled={ocupado}>
+          <Boton type="submit" disabled={ocupado}>
             Confirmar
-          </button>
+          </Boton>
 
-          {error && <p role="alert">{error}</p>}
+          {error && <Alerta tipo="error">{error}</Alerta>}
         </form>
       )}
     </div>

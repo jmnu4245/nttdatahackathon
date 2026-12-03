@@ -4,8 +4,19 @@ import { EstacionesPage } from "./pages/EstacionesPage";
 import { EstacionPage } from "./pages/EstacionPage";
 import { MiCuentaPage } from "./pages/MiCuentaPage";
 import { PanelPage } from "./pages/PanelPage";
+import { StylebookPage } from "./pages/StylebookPage";
 
 export function App() {
+  return (
+    <Routes>
+      {/* Stylebook estático: fuera de la cabecera, que consulta la API. */}
+      <Route path="/stylebook" element={<StylebookPage />} />
+      <Route path="*" element={<AppConDatos />} />
+    </Routes>
+  );
+}
+
+function AppConDatos() {
   return (
     <>
       <Header />

@@ -6,6 +6,9 @@ import { SemaforoBadge } from "../components/SemaforoBadge";
 import { FILTROS_VACIOS, FiltrosVehiculos } from "../components/FiltrosVehiculos";
 import type { Filtros } from "../components/FiltrosVehiculos";
 import { VehiculosTabla } from "../components/VehiculosTabla";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
+import { Tarjeta } from "../ui/Tarjeta";
 
 type Estado =
   | { fase: "cargando" }
@@ -46,22 +49,24 @@ export function EstacionesPage() {
   return (
     <main>
       <h2>Estaciones</h2>
-      <FiltrosVehiculos value={filtros} onChange={setFiltros} estaciones={estaciones} />
-      <VehiculosTabla filtros={filtros} />
+      <Tarjeta aria-label="Búsqueda de vehículos">
+        <FiltrosVehiculos value={filtros} onChange={setFiltros} estaciones={estaciones} />
+        <VehiculosTabla filtros={filtros} />
+      </Tarjeta>
 
       {estado.fase === "cargando" && <p>Cargando estaciones...</p>}
       {estado.fase === "error" && (
-        <div role="alert">
+        <Alerta tipo="error">
           <p>No se han podido cargar las estaciones</p>
-          <button type="button" onClick={cargar}>
+          <Boton variante="secundario" onClick={cargar}>
             Reintentar
-          </button>
-        </div>
+          </Boton>
+        </Alerta>
       )}
       {estado.fase === "ok" && (
-        <ul>
+        <ul className="ui-lista-estaciones">
           {estado.estaciones.map((e) => (
-            <li key={e.id}>
+            <li key={e.id} className="ui-tarjeta">
               <strong>{e.nombre}</strong>
               <span> Bicis: {e.bicisDisponibles}</span>
               <span> Patinetes: {e.patinetesDisponibles}</span>

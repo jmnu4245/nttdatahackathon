@@ -4,6 +4,10 @@ import { ApiError, apiJson } from "../api/client";
 import type { EstacionDetalle } from "../api/client";
 import { SemaforoBadge } from "../components/SemaforoBadge";
 import { AccionesVehiculo } from "../components/AccionesVehiculo";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
+import { Tabla } from "../ui/Tabla";
+import { Tarjeta } from "../ui/Tarjeta";
 
 type Estado =
   | { fase: "cargando" }
@@ -54,22 +58,22 @@ export function EstacionPage() {
       {estado.fase === "cargando" && <p>Cargando estación...</p>}
       {estado.fase === "no_encontrada" && <p>Estación no encontrada</p>}
       {estado.fase === "error" && (
-        <div role="alert">
+        <Alerta tipo="error">
           <p>No se ha podido cargar la estación</p>
-          <button type="button" onClick={reintentar}>
+          <Boton variante="secundario" onClick={reintentar}>
             Reintentar
-          </button>
-        </div>
+          </Boton>
+        </Alerta>
       )}
       {estado.fase === "ok" && (
-        <section>
+        <Tarjeta>
           <h2>{estado.estacion.nombre}</h2>
           <SemaforoBadge semaforo={estado.estacion.semaforo} />
           <p>
             Bicis: {estado.estacion.bicisDisponibles} · Patinetes: {estado.estacion.patinetesDisponibles} · Docks
             libres: {estado.estacion.docksLibres}
           </p>
-          <table aria-label="Vehículos de la estación">
+          <Tabla aria-label="Vehículos de la estación">
             <thead>
               <tr>
                 <th scope="col">Id</th>
@@ -100,8 +104,8 @@ export function EstacionPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </section>
+          </Tabla>
+        </Tarjeta>
       )}
     </main>
   );

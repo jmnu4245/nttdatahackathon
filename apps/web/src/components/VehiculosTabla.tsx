@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ApiError, apiJson } from "../api/client";
 import type { Vehiculo } from "../api/client";
+import { Alerta } from "../ui/Alerta";
+import { Tabla } from "../ui/Tabla";
 import type { Filtros } from "./FiltrosVehiculos";
 
 type Estado =
@@ -50,11 +52,11 @@ export function VehiculosTabla({ filtros }: { filtros: Filtros }) {
   if (query === null) return null;
 
   if (estado.fase === "cargando") return <p>Buscando vehículos...</p>;
-  if (estado.fase === "error") return <p role="alert">{estado.mensaje}</p>;
+  if (estado.fase === "error") return <Alerta tipo="error">{estado.mensaje}</Alerta>;
   if (estado.vehiculos.length === 0) return <p>No hay vehículos que cumplan los filtros</p>;
 
   return (
-    <table aria-label="Vehículos">
+    <Tabla aria-label="Vehículos">
       <thead>
         <tr>
           <th scope="col">Id</th>
@@ -78,6 +80,6 @@ export function VehiculosTabla({ filtros }: { filtros: Filtros }) {
           </tr>
         ))}
       </tbody>
-    </table>
+    </Tabla>
   );
 }

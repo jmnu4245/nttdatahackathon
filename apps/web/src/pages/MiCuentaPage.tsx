@@ -6,6 +6,8 @@ import { formatEuros } from "../lib/formatEuros";
 import type { Cuenta, HistorialCuenta } from "../lib/tiposCuenta";
 import { EVENTO_PRESTAMOS_CAMBIO } from "../components/AccionesVehiculo";
 import { ContratarBono } from "../components/ContratarBono";
+import { Alerta } from "../ui/Alerta";
+import { Tarjeta } from "../ui/Tarjeta";
 
 const ZONA = "Europe/Madrid";
 
@@ -100,7 +102,7 @@ export function MiCuentaPage(): JSX.Element {
     return (
       <main>
         <h1>Mi cuenta</h1>
-        {error ? <p role="alert">{error}</p> : <p>Cargando cuenta…</p>}
+        {error ? <Alerta tipo="error">{error}</Alerta> : <p>Cargando cuenta…</p>}
       </main>
     );
   }
@@ -111,38 +113,38 @@ export function MiCuentaPage(): JSX.Element {
     <main>
       <h1>Mi cuenta · {nombre}</h1>
 
-      <section aria-label="Bono">
+      <Tarjeta aria-label="Bono">
         {cuenta.bono ? (
           <p>{`Bono: ${cuenta.bono.tipo} (del ${cuenta.bono.desde} al ${cuenta.bono.hasta})`}</p>
         ) : (
           <p>Bono: ninguno</p>
         )}
         <ContratarBono onContratado={() => void cargar()} />
-      </section>
+      </Tarjeta>
 
-      <section aria-label="Tope diario">
+      <Tarjeta aria-label="Tope diario">
         <p>
           {`Hoy has pagado ${formatEuros(cuenta.pagadoHoyCent)} de ${formatEuros(cuenta.topeDiarioCent)} (tope diario)`}
         </p>
-      </section>
+      </Tarjeta>
 
-      {aviso && <p role="alert">{aviso}</p>}
+      {aviso && <Alerta tipo="error">{aviso}</Alerta>}
 
-      <section aria-label="Viaje en curso">
+      <Tarjeta aria-label="Viaje en curso">
         <h2>Viaje en curso</h2>
         {cuenta.viajeEnCurso ? (
           <p>{`Código ${cuenta.viajeEnCurso.codigo} · Vehículo ${cuenta.viajeEnCurso.vehiculoId}`}</p>
         ) : (
           <p>No tienes ningún viaje en curso.</p>
         )}
-      </section>
+      </Tarjeta>
 
-      <section aria-label="Historial">
+      <Tarjeta aria-label="Historial">
         <h2>Historial de viajes</h2>
         {cuenta.historial.length === 0 ? (
           <p>Todavía no tienes viajes finalizados.</p>
         ) : (
-          <ul>
+          <ul className="ui-lista-limpia">
             {cuenta.historial.map((h) => (
               <li key={h.id}>
                 <p>{`Código ${h.codigo} · Vehículo ${h.vehiculoId}`}</p>
@@ -154,7 +156,7 @@ export function MiCuentaPage(): JSX.Element {
             ))}
           </ul>
         )}
-      </section>
+      </Tarjeta>
     </main>
   );
 }

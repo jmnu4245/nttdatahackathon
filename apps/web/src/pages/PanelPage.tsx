@@ -4,6 +4,10 @@ import { ApiError, apiFetch, apiJson, getUserId } from "../api/client";
 import type { Usuario } from "../api/client";
 import { formatEuros } from "../lib/formatEuros";
 import { mensajeError } from "../lib/mensajesError";
+import { Alerta } from "../ui/Alerta";
+import { Boton } from "../ui/Boton";
+import { Tabla } from "../ui/Tabla";
+import { Tarjeta } from "../ui/Tarjeta";
 
 /** Respuesta de `GET /api/panel` (HU-408, solo GESTOR). */
 interface PanelDatos {
@@ -47,9 +51,9 @@ function esSinAcceso(error: unknown): boolean {
 
 function MensajeSinAcceso(): JSX.Element {
   return (
-    <p role="alert">
+    <Alerta tipo="error">
       Acceso no autorizado: no tienes permiso para ver esta pantalla. Solo los gestores y los operarios pueden verla.
-    </p>
+    </Alerta>
   );
 }
 
@@ -76,11 +80,11 @@ function PanelGestor(): JSX.Element {
   }, []);
 
   if (sinAcceso) return <MensajeSinAcceso />;
-  if (error) return <p role="alert">{error}</p>;
+  if (error) return <Alerta tipo="error">{error}</Alerta>;
   if (!datos) return <p>Cargando panel…</p>;
 
   return (
-    <section aria-labelledby="titulo-panel-gestor">
+    <Tarjeta aria-labelledby="titulo-panel-gestor">
       <h2 id="titulo-panel-gestor">Panel del gestor</h2>
       <ul>
         <li>{`Disponibilidad ${formatoPorcentaje(datos.disponibilidadPct)}`}</li>
@@ -100,7 +104,7 @@ function PanelGestor(): JSX.Element {
           ))}
         </ol>
       )}
-    </section>
+    </Tarjeta>
   );
 }
 
@@ -158,14 +162,13 @@ function ColaOperario(): JSX.Element {
   if (cola === null) return <p>Cargando cola…</p>;
 
   return (
-    <section aria-labelledby="titulo-cola-operario">
+    <Tarjeta aria-labelledby="titulo-cola-operario">
       <h2 id="titulo-cola-operario">Cola de incidencias</h2>
-      {error && <p role="alert">{error}</p>}
+      {error && <Alerta tipo="error">{error}</Alerta>}
       {cola.length === 0 ? (
         <p>No hay incidencias pendientes.</p>
       ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table>
+        <Tabla>
             <caption className="sr-only">Incidencias sin resolver</caption>
             <thead>
               <tr>
@@ -189,31 +192,28 @@ function ColaOperario(): JSX.Element {
                   <td>{i.estado}</td>
                   <td>
                     {i.estado === "ABIERTA" && (
-                      <button
-                        type="button"
+                      <Boton
                         disabled={enCurso === i.id}
                         onClick={() => void cambiarEstado(i, "EN_REPARACION")}
                       >
                         Tomar
-                      </button>
+                      </Boton>
                     )}
                     {i.estado === "EN_REPARACION" && (
-                      <button
-                        type="button"
+                      <Boton
                         disabled={enCurso === i.id}
                         onClick={() => void cambiarEstado(i, "RESUELTA")}
                       >
                         Resolver
-                      </button>
+                      </Boton>
                     )}
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
-        </div>
+          </Tabla>
       )}
-    </section>
+    </Tarjeta>
   );
 }
 
@@ -239,7 +239,7 @@ export function PanelPage(): JSX.Element {
   }, []);
 
   let contenido: JSX.Element;
-  if (errorUsuario) contenido = <p role="alert">No se pudo identificar al usuario activo.</p>;
+  if (errorUsuario) contenido = <Alerta tipo="error">No se pudo identificar al usuario activo.</Alerta>;
   else if (rol === null) contenido = <p>Cargando…</p>;
   else if (rol === "GESTOR") contenido = <PanelGestor />;
   else if (rol === "OPERARIO") contenido = <ColaOperario />;

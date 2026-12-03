@@ -1,4 +1,5 @@
 import type { Estacion } from "../api/client";
+import { Campo } from "../ui/Campo";
 
 export type Filtros = {
   tipo: "" | "BICI" | "PATINETE";
@@ -23,46 +24,49 @@ type Props = {
 /** Filtros de la búsqueda de vehículos (HU-005). */
 export function FiltrosVehiculos({ value, onChange, estaciones }: Props) {
   return (
-    <form aria-label="Filtros de vehículos" onSubmit={(e) => e.preventDefault()}>
-      <div>
-        <label htmlFor="filtro-tipo">Tipo</label>
-        <select
-          id="filtro-tipo"
-          value={value.tipo}
-          onChange={(e) => onChange({ ...value, tipo: e.target.value as Filtros["tipo"] })}
-        >
-          <option value="">Todos</option>
-          <option value="BICI">Bici</option>
-          <option value="PATINETE">Patinete</option>
-        </select>
-      </div>
-      <div>
-        <label htmlFor="filtro-estacion">Estación</label>
-        <select
-          id="filtro-estacion"
-          value={value.estacionId}
-          onChange={(e) => onChange({ ...value, estacionId: e.target.value })}
-        >
-          <option value="">Todas</option>
-          {estaciones.map((e) => (
-            <option key={e.id} value={e.id}>
-              {e.nombre}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label htmlFor="filtro-bateria">Batería ≥</label>
-        <input
-          id="filtro-bateria"
-          type="number"
-          min={0}
-          max={100}
-          value={value.bateriaMin}
-          onChange={(e) => onChange({ ...value, bateriaMin: e.target.value })}
-        />
-      </div>
-      <div>
+    <form className="ui-formulario" aria-label="Filtros de vehículos" onSubmit={(e) => e.preventDefault()}>
+      <Campo etiqueta="Tipo" id="filtro-tipo">
+        {(p) => (
+          <select
+            {...p}
+            value={value.tipo}
+            onChange={(e) => onChange({ ...value, tipo: e.target.value as Filtros["tipo"] })}
+          >
+            <option value="">Todos</option>
+            <option value="BICI">Bici</option>
+            <option value="PATINETE">Patinete</option>
+          </select>
+        )}
+      </Campo>
+      <Campo etiqueta="Estación" id="filtro-estacion">
+        {(p) => (
+          <select
+            {...p}
+            value={value.estacionId}
+            onChange={(e) => onChange({ ...value, estacionId: e.target.value })}
+          >
+            <option value="">Todas</option>
+            {estaciones.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.nombre}
+              </option>
+            ))}
+          </select>
+        )}
+      </Campo>
+      <Campo etiqueta="Batería ≥" id="filtro-bateria">
+        {(p) => (
+          <input
+            {...p}
+            type="number"
+            min={0}
+            max={100}
+            value={value.bateriaMin}
+            onChange={(e) => onChange({ ...value, bateriaMin: e.target.value })}
+          />
+        )}
+      </Campo>
+      <div className="ui-casilla">
         <input
           id="filtro-disponibles"
           type="checkbox"
