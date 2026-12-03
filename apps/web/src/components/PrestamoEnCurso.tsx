@@ -51,15 +51,15 @@ export function PrestamoEnCurso(): JSX.Element | null {
 
   const cargar = useCallback(async (): Promise<void> => {
     try {
-      const [actual, lista] = await Promise.all([
-        apiJson<Prestamo | null>("/api/prestamos/en-curso"),
-        apiJson<EstacionOpcion[]>("/api/estaciones"),
-      ]);
+      const actual = await apiJson<Prestamo | null>("/api/prestamos/en-curso");
       setPrestamo(actual);
-      setEstaciones(lista);
-      setEstacionId((previo) => previo || lista[0]?.id || "");
       setAhora(Date.now());
-      if (actual) setFinalizado(null);
+      if (actual) {
+        setFinalizado(null);
+        const lista = await apiJson<EstacionOpcion[]>("/api/estaciones");
+        setEstaciones(lista);
+        setEstacionId((previo) => previo || lista[0]?.id || "");
+      }
     } catch {
       setPrestamo(null);
       setError("No se pudo cargar el préstamo en curso.");
