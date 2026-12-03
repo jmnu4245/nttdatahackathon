@@ -241,18 +241,28 @@ export function crearPrestamo(
     }
 
     const inicio = p.now.toISOString();
+    // Bono fijado al desbloquear (HU-302 CA9-CA11): vigencia evaluada en `p.now`.
+    const bono = bonoVigente(bonosDeUsuario(db, p.usuarioId), p.now)?.tipo ?? null;
     const insertar = db.prepare(
       `INSERT INTO prestamos
          (id, codigo, vehiculo_id, usuario_id, estacion_origen_id, estacion_destino_id,
-          inicio, fin, minutos, estado, excedido)
-       VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, NULL, 'EN_CURSO', 0)`,
+          inicio, fin, minutos, estado, excedido, bono_aplicado)
+       VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, NULL, 'EN_CURSO', 0, ?)`,
     );
 
     let insertado = false;
     for (let intento = 0; intento < MAX_INTENTOS_CODIGO && !insertado; intento++) {
       const codigo = generarCodigo(p.rnd);
       try {
-        insertar.run(p.id, codigo, p.vehiculoId, p.usuarioId, vehiculo.estacionId, inicio);
+        insertar.run(
+          p.id,
+          codigo,
+          p.vehiculoId,
+          p.usuarioId,
+          vehiculo.estacionId,
+          inicio,
+          bono,
+        );
         insertado = true;
       } catch (err) {
         if (!(err instanceof Error) || (err as { code?: string }).code !== "SQLITE_CONSTRAINT_UNIQUE") {
@@ -305,7 +315,8 @@ export function finalizarPrestamo(
     const minutos = calcularMinutos(inicio, p.now);
     const sinCobro = prestamo.sin_cobro === 1;
     const excedido = sinCobro ? false : esExcedido(inicio, p.now, prestamo.excedido === 1);
-    const bono = bonoVigente(bonosDeUsuario(db, prestamo.usuario_id), inicio)?.tipo ?? null;
+    // Bono fijado al desbloquear en crearPrestamo (no se recalcula al devolver).
+    const bono = prestamo.bono_aplicado;
     const pagado = pagadoHoyCent(db, prestamo.usuario_id, p.now);
     const { importeCent, recargoCent } = calcularCobro({
       tipo: vehiculo.tipo,
@@ -319,7 +330,7 @@ export function finalizarPrestamo(
     db.prepare(
       `UPDATE prestamos
           SET estado = 'FINALIZADO', fin = ?, minutos = ?, estacion_destino_id = ?, excedido = ?,
-              importe_cent = ?, recargo_cent = ?, bono_aplicado = ?
+              importe_cent = ?, recargo_cent = ?
         WHERE id = ?`,
     ).run(
       p.now.toISOString(),
@@ -328,7 +339,6 @@ export function finalizarPrestamo(
       excedido ? 1 : 0,
       importeCent,
       recargoCent,
-      bono,
       p.prestamoId,
     );
 
