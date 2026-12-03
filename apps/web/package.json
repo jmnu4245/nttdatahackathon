@@ -11,13 +11,18 @@
   },
   "dependencies": {
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "react-router-dom": "latest"
   },
   "devDependencies": {
     "typescript": "latest",
     "vite": "latest",
     "@vitejs/plugin-react": "latest",
     "vitest": "latest",
+    "jsdom": "latest",
+    "@testing-library/react": "latest",
+    "@testing-library/user-event": "latest",
+    "@testing-library/jest-dom": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest"
   }
