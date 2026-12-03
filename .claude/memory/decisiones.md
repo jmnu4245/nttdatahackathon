@@ -117,3 +117,34 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 - **Desbloqueos fuera de 07:00–22:00 devuelven 409:** los tests de tarifas que necesitan un instante fuera de horario insertan el préstamo EN_CURSO directamente en la BD (helper `viajeDirecto`) y devuelven por la API. Lo aplica `disenador-tests`. (E3, 2026-12-03)
 - **El bono se fija al desbloquear:** `crearPrestamo` guarda `prestamos.bono_aplicado` y `finalizarPrestamo` lo lee; el bono contratado durante el viaje no cuenta (HU-302 CA10). Salió del P2 06c2a66 porque «vigente en el día de inicio» daba PLUS. Lo aplica `autor-specs` al redactar reglas por instante. (E3, 2026-12-03)
 - **Corrección de tests sin mapa de traza → commit «Tarea-desconocida»:** el hook nombra así el commit si el diseñador no crea `Tarea-N.tests.md`; el veredicto va a `latest-disenador-tests.txt`. Pedir siempre el mapa (aunque sea mínimo) en los briefs de corrección. Lo aplica el coordinador. (E3, 2026-12-03)
+
+## 2026-12-03 · E4 (incidencias, mantenimiento y panel) · lecciones
+
+### Alinear la spec con el código real antes de implementar
+- **Decisión:** antes de lanzar briefs de una épica cuya P2 es anterior a las anteriores, se pasa `autor-specs` para alinear la spec con `main` y se pide una P2 nueva (E4: `6cf9e57`). Halló 8 discrepancias (filtro real `soloDisponibles=true`, devolución en `finalizarPrestamo`, fechas string ISO, `sin_cobro` ya existente, `apiFetch` en web…).
+- **Por qué:** evita `SPEC-DESVIADA` a mitad de implementación; en E4 las 24 tareas salieron sin ninguna.
+- **Quién la aplica:** coordinador (antes de la primera tarea) y `autor-specs`.
+
+### zod 4: campos ausentes
+- **Decisión:** en zod 4 una clave `z.unknown()` es obligatoria; un campo que puede faltar y debe llegar a una regla de dominio (p. ej. `descripcion` → `DESCRIPCION_INVALIDA`) se declara `.optional()`. Costó un intento 2 en la tarea 4.1; se avisa en los briefs de rutas posteriores.
+- **Quién la aplica:** implementador (briefs de rutas con zod).
+
+### Un PR puede fusionarse antes del cierre de docs
+- **Hecho:** el PR #54 se abrió y fusionó (cabeza `65e760f`, QA APTO) antes del commit de cierre (`f2fdaed`: archivo del change, specs vivas, CHANGELOG, trazabilidad, coste). Se cerró con un PR #55 solo de documentación y `Closes #34..#44`; la P3 se registró sobre el #55.
+- **Cómo evitarlo:** empujar la rama y abrir el PR solo después del commit de cierre; no empujar la rama antes de que el `documentador` y el coste estén commiteados, o avisar de que nadie la fusione hasta P3.
+- **Quién la aplica:** coordinador (§5.9: push tras el commit de cierre).
+
+### Comprobar la rama antes de cada commit
+- **Hecho:** tras la fusión el árbol quedó en `main` y el commit de la fila P3 se hizo ahí por error (no llegó a empujarse: push rechazado). Se rehízo en la rama y `main` local volvió a `origin/main`.
+- **Cómo evitarlo:** `git branch --show-current` antes de cada commit de cierre; nunca commitear en `main`.
+- **Quién la aplica:** coordinador.
+
+### Criterios con el mismo número en dos historias
+- **Hecho:** HU-407 CA12 («vehículo no AVERIADO no se modifica») no es el CA12 que `tasks.md` 4.3 le atribuía (la devolución con grave sin resolver); el brief 5.3 lo incluyó con su criterio real y los dos tests con prefijo `[HU-407] CA12` se complementan.
+- **Cómo evitarlo:** contrastar los `CAn` de `tasks.md` con el `Escenario: CAn` de la historia al escribir cada brief.
+- **Quién la aplica:** coordinador (briefs) y `autor-specs`.
+
+### Pendientes de reconciliar (no son de E4)
+- `docs/decisiones.md` dice 404 para devolver en estación inactiva; E2/HU-404 CA8 y los tests usan 409 `ESTACION_NO_OPERATIVA`.
+- HU-403 CA7 y HU-407 CA11 citan `?estado=DISPONIBLE`; el filtro real es `soloDisponibles=true`.
+- HU-401 CA14 (estación inactiva) quedó en `it.todo` por un hueco de columna en la spec.
