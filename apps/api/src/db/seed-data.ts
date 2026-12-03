@@ -93,3 +93,82 @@ export const USUARIOS: readonly SeedUsuario[] = [
   { id: "u4", nombre: "Pau Gisbert", rol: "OPERARIO" },
   { id: "u5", nombre: "Joan Martí", rol: "GESTOR" },
 ];
+
+export type SeedBono = {
+  id: string;
+  usuarioId: string;
+  tipo: "BASICO" | "PLUS";
+  desde: string; // YYYY-MM-DD (día de calendario)
+  hasta: string; // YYYY-MM-DD (día de calendario)
+};
+
+export type SeedPrestamo = {
+  id: string;
+  codigo: string;
+  vehiculoId: string;
+  usuarioId: string;
+  estacionOrigenId: string;
+  estacionDestinoId: string | null;
+  inicio: string; // ISO 8601 UTC
+  fin: string | null; // ISO 8601 UTC
+  minutos: number | null;
+  estado: "EN_CURSO" | "FINALIZADO";
+  excedido: 0 | 1;
+  importeCent: number | null;
+  recargoCent: number | null;
+  bonoAplicado: "BASICO" | "PLUS" | null;
+  sinCobro: 0 | 1;
+};
+
+export type SeedBloqueo = {
+  usuarioId: string;
+  hasta: string; // ISO 8601 UTC
+};
+
+export const BONOS_SEMILLA: readonly SeedBono[] = [
+  { id: "seed-bono-u2", usuarioId: "u2", tipo: "PLUS", desde: "2026-11-15", hasta: "2026-12-14" },
+  { id: "seed-bono-u3", usuarioId: "u3", tipo: "BASICO", desde: "2026-11-01", hasta: "2026-11-30" },
+];
+
+// Horas 10:00-14:30 Europe/Madrid (CET, UTC+1) = 09:00Z-13:30Z.
+export const PRESTAMOS_SEMILLA: readonly SeedPrestamo[] = [
+  {
+    id: "seed-prestamo-u3-1",
+    codigo: "BC-S001",
+    vehiculoId: "B-001",
+    usuarioId: "u3",
+    estacionOrigenId: "ST-01",
+    estacionDestinoId: "ST-01",
+    inicio: "2026-11-02T09:00:00.000Z",
+    fin: "2026-11-02T13:30:00.000Z",
+    minutos: 270,
+    estado: "FINALIZADO",
+    excedido: 1,
+    importeCent: 0,
+    recargoCent: 500,
+    bonoAplicado: "BASICO",
+    sinCobro: 0,
+  },
+  {
+    id: "seed-prestamo-u3-2",
+    codigo: "BC-S002",
+    vehiculoId: "B-002",
+    usuarioId: "u3",
+    estacionOrigenId: "ST-01",
+    estacionDestinoId: "ST-01",
+    inicio: "2026-11-20T09:00:00.000Z",
+    fin: "2026-11-20T13:30:00.000Z",
+    minutos: 270,
+    estado: "FINALIZADO",
+    excedido: 1,
+    importeCent: 0,
+    recargoCent: 500,
+    bonoAplicado: "BASICO",
+    sinCobro: 0,
+  },
+];
+
+// Bloqueo de u3: último exceso 2026-11-20 14:30 Madrid + 7 días.
+export const BLOQUEOS_SEMILLA: readonly SeedBloqueo[] = [
+  { usuarioId: "u3", hasta: "2026-11-27T13:30:00.000Z" },
+];
