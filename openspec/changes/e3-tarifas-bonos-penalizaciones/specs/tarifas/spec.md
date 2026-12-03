@@ -62,7 +62,12 @@ Al devolver un vehículo (`POST /api/prestamos/:id/devolver`) el sistema SHALL c
 - **THEN** responde 422 USUARIO_NO_ENCONTRADO en el primer caso y 404 PRESTAMO_NO_ENCONTRADO en el segundo, antes de comprobar la titularidad
 
 ### Requirement: Ventajas por bono vigente al inicio
-El sistema SHALL aplicar el bono vigente en el instante de inicio del préstamo, no el de la devolución. La vigencia MUST ser inclusiva en `desde` y `hasta` (día en Europe/Madrid). BASICO y PLUS MUST dar 60 min gratis en bici. PLUS MUST aplicar 50 % al importe del patinete con redondeo al céntimo (.5 hacia arriba). BASICO MUST NOT cambiar el patinete.
+El sistema SHALL fijar al desbloquear (`prestamos.bono_aplicado`) el bono vigente al inicio y MUST usar ese valor al devolver, sin recalcularlo. La vigencia MUST ser inclusiva (día en Europe/Madrid). BASICO y PLUS MUST dar 60 min gratis en bici; PLUS MUST aplicar 50 % al patinete (.5 hacia arriba); BASICO MUST NOT cambiar el patinete.
+
+#### Scenario: HU-302 Bono fijado al desbloquear visible en curso
+- **GIVEN** u2 con BONO_PLUS vigente que desbloquea un vehículo
+- **WHEN** consulta GET /api/prestamos/en-curso
+- **THEN** bonoAplicado = PLUS (o null si no tenía bono vigente al desbloquear)
 
 #### Scenario: HU-302 CA1 Bono Plus en bici
 - **GIVEN** el reloj en 2026-12-01 y u2 con BONO_PLUS vigente
@@ -110,7 +115,7 @@ El sistema SHALL aplicar el bono vigente en el instante de inicio del préstamo,
 - **THEN** bonoAplicado = BASICO
 
 #### Scenario: HU-302 CA10 Bono contratado durante el viaje
-- **GIVEN** un préstamo de u1 iniciado sin bono y u1 contrata un bono con desde = hoy antes de devolver
+- **GIVEN** un préstamo de u1 desbloqueado sin bono (bonoAplicado = null en el préstamo en curso) y u1 contrata un bono con desde = hoy antes de devolver
 - **WHEN** u1 devuelve el vehículo
 - **THEN** bonoAplicado = null
 
