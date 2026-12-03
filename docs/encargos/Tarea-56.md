@@ -1,10 +1,10 @@
 - Épica: docs/epicas/E4.md
-- Historia: docs/historias/HU-407.md → criterios CA1..CA11 (CA12 ya está cubierto por la tarea 4.3); docs/historias/HU-406.md → criterio CA9
+- Historia: docs/historias/HU-407.md → criterios CA1..CA12 (el CA12 de la historia es "Vehículo que no está AVERIADO no se modifica"; el test de devolución de la tarea 4.3 lleva el mismo prefijo pero prueba otro caso); docs/historias/HU-406.md → criterio CA9
 - Change: openspec/changes/e4-incidencias-mantenimiento-panel/ (contrato en design.md y specs/)
 - Tarea: 5.3 de tasks.md (los tests corresponden a la 5.5)
 - Alcance: api · PATCH /api/incidencias/:id (efecto al resolver sobre el vehículo)
 - Fichero de tests: tests/incidencias-resolver.test.ts
-- Nombres: it("[HU-407] CAn <título del criterio>") para n = 1..11 y it("[HU-406] CA9 <título>"); bordes: it("[HU-40X] CAn [borde] …")
+- Nombres: it("[HU-407] CAn <título del criterio>") para n = 1..12 y it("[HU-406] CA9 <título>"); bordes: it("[HU-40X] CAn [borde] …")
 
 ## Para el implementador (el diseñador de tests no usa esta sección)
 - Unidad: e4-incidencias-mantenimiento-panel · Vuelta: 0/2 (implementación) · Intento: 1 (haiku)
