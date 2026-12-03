@@ -169,7 +169,25 @@ export function reportarIncidencia(db: Database, p: ReportarIncidenciaParams): I
   })();
 }
 
-/** Cambia el estado de una incidencia; al pasar a RESUELTA fija `resuelta_en` con `now`. */
+/**
+ * Efecto al resolver (R11), tras marcar la incidencia RESUELTA (misma transacción):
+ * - Si el vehículo está AVERIADO y no quedan GRAVE sin resolver -> DISPONIBLE (conserva estación).
+ * - Si el tipo es BATERIA y el vehículo tiene batería -> batería 100 (estado intacto).
+ */
+function aplicarEfectoResolver(db: Database, incidencia: Incidencia): void {
+  const vehiculo = db
+    .prepare("SELECT estado, bateria FROM vehiculos WHERE id = ?")
+    .get(incidencia.vehiculoId) as { estado: string; bateria: number | null } | undefined;
+  if (!vehiculo) return;
+  if (incidencia.tipo === "BATERIA" && vehiculo.bateria !== null) {
+    db.prepare("UPDATE vehiculos SET bateria = 100 WHERE id = ?").run(incidencia.vehiculoId);
+  }
+  if (vehiculo.estado === "AVERIADO" && !hayGravesSinResolver(db, incidencia.vehiculoId)) {
+    db.prepare("UPDATE vehiculos SET estado = 'DISPONIBLE' WHERE id = ?").run(incidencia.vehiculoId);
+  }
+}
+
+/** Cambia el estado de una incidencia; al pasar a RESUELTA fija `resuelta_en` con `now` y aplica el efecto sobre el vehículo. */
 export function cambiarEstadoIncidencia(
   db: Database,
   id: string,
@@ -187,9 +205,11 @@ export function cambiarEstadoIncidencia(
         now.toISOString(),
         id,
       );
-    } else {
-      db.prepare("UPDATE incidencias SET estado = ? WHERE id = ?").run(estado, id);
+      const tras = incidenciaPorId(db, id) as Incidencia;
+      aplicarEfectoResolver(db, tras);
+      return tras;
     }
+    db.prepare("UPDATE incidencias SET estado = ? WHERE id = ?").run(estado, id);
     return incidenciaPorId(db, id) as Incidencia;
   })();
 }
