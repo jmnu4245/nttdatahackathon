@@ -85,3 +85,29 @@ Formato: fecha · decisión · por qué · quién/qué agente la aplica.
 - **Decisión:** `.claude/skills/openspec*` son copias de `.agents/skills/`. Si alguien ejecuta `openspec update`, debe volver a copiar las 7 carpetas.
 - **Por qué:** los symlinks no funcionan en Windows ni en NTFS desde Linux.
 - **Quién la aplica:** todo el equipo.
+
+## 2026-12-03 · Lecciones del cierre de E1 (e1-estaciones-flota, PR #49)
+
+### Worktree del diseñador: fallo 1, base desde `main` y no desde `HEAD`
+- **Decisión:** el worktree de `disenador-tests` debe partir de `HEAD` de la rama de trabajo, con `worktree.baseRef` = `"head"`. Mientras no esté configurado, el encargo se commitea siempre antes de lanzar (Coordinador §5.7.1).
+- **Por qué:** con la base en `main` el worktree no contenía el encargo `Tarea-N.md` recién commiteado ni el código de la rama, y el diseñador terminaba sin ficheros o bloqueado (en E0, 2 lanzamientos fallidos de la Tarea-5 por «worktree sin brief»).
+- **Estado:** pendiente de aplicar por una persona. `.claude/settings.json` no tiene hoy ninguna clave `baseRef` y el coordinador no puede editarlo.
+- **Quién la aplica:** una persona del equipo (`settings.json`); coordinador (commit previo del encargo).
+
+### Worktree del diseñador: fallo 2, rutas de los guards relativas al worktree
+- **Decisión:** los guards (`test-files-only`, `no-implementation-reads`, `no-test-reads`) calculan las rutas relativas a la raíz del worktree del agente y no a la del repo principal. Corregido en `05fd7d5`.
+- **Por qué:** con rutas absolutas del repo principal los guards no reconocían los ficheros del worktree. El primer lanzamiento del diseñador de la Tarea-11 terminó con 0 ficheros y sin veredicto, y no se supo si era un fallo del encargo o de los guards.
+- **Quién la aplica:** `.claude/agents/guards/*` (equipo); el coordinador comprueba el veredicto `Tarea-N.txt` tras cada lanzamiento.
+
+### Desviación HU-005 CA15: se corrige primero la spec
+- **Decisión:** el texto de la opción sin filtro de los desplegables Tipo y Estación no estaba fijado («opción vacía»). El implementador puso `Todos`/`Todas` y el test esperaba una opción sin texto. Se corrigió la spec antes que el test o el código: `tasks.md` 4.4 fija `value=""` y texto `Todos` (Tipo) y `Todas` (Estación) más las 8 estaciones activas. Nuevo P2 (`baf822c`). Después el diseñador ajustó el test (Tarea-17) y el código no se tocó.
+- **Por qué:** si el código y la spec divergen no se parchea el código alrededor de la spec (Coordinador §1.4). Una ambigüedad de spec la resuelve una persona y queda escrita antes de tocar nada más.
+- **Dónde consta:** `docs/evidencias/trazabilidad.md` (nota de desviación) y `docs/evidencias/qa/e1-estaciones-flota.md`.
+- **Quién la aplica:** autor-specs, disenador-tests; el coordinador pide el P2.
+
+### Otras lecciones de E1
+- **Tests de infraestructura web fuera de `tests/`:** el setup de vitest va en `apps/web/vitest.setup.ts`. El guard `no-tests` del implementador bloquea `tests/**`, así que un setup dentro de `tests/` rompía `npm test` de web. (P2 rechazado una vez por esto.)
+- **Dependencias nuevas = tarea propia con P2:** `npm install` lo ejecuta el coordinador tras la tarea de infraestructura; el implementador no lo hace.
+- **Agrupar encargos por sección** de `tasks.md` cuando las tareas son independientes; dividir si dependen (4.0, luego 4.1–4.2, luego 4.3–4.5).
+- **Stubs de `fetch` realistas:** un stub que devuelve `[]` para toda ruta rompe las páginas reales. Los tests de UI deben devolver formas válidas para cada endpoint.
+- **Verificar lo que afirma un subagente:** `autor-specs` dijo que `GET /api/usuarios` no existía; sí existía en `apps/api/src/routes/usuarios.ts`. No cambió la spec, pero se comprobó con `Read`.
