@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 · E1 · HU-001, HU-002, HU-003, HU-004, HU-005, HU-006, HU-007
+
+- Change `e1-estaciones-flota` archivado en `openspec/changes/archive/2026-12-03-e1-estaciones-flota/` tras QA APTO (vuelta 0).
+- Estaciones y flota: datos semilla (`npm run seed` y carga automática en dev con BD vacía), `GET /api/estaciones` y `GET /api/estaciones/:id` con disponibilidad y semáforo VACIA/NORMAL/LLENA, `GET /api/vehiculos` con filtros combinables y marca de batería baja (`reservable`, `bateriaBaja`), y UI de listado, ficha, filtros y selector de usuario demo (cabecera `X-User-Id`).
+- Specs afectadas (creadas): `estaciones`, `seed`, `ui-catalogo`, `vehiculos`.
+- Desviación registrada en HU-005 CA15 (opción sin filtro en Tipo y Estación): ver `docs/evidencias/trazabilidad.md`.
+
 ## 2026-12-03 · E0 · HU-100, HU-101, HU-102, HU-103, HU-104
 
 - Change `e0-base` archivado en `openspec/changes/archive/2026-12-03-e0-base/` tras QA APTO (vuelta 2).
