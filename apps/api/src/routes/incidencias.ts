@@ -9,6 +9,7 @@ import {
   esDuplicada,
   gravedadDeTipo,
   ordenarCola,
+  esTransicionValida,
   superaLimiteDiario,
   validarDescripcion,
   validarTipoAplicable,
@@ -18,6 +19,8 @@ import {
 import { cargarVehiculo } from "../repo/prestamos";
 import {
   contarCreadasHoy,
+  cambiarEstadoIncidencia,
+  incidenciaPorId,
   incidenciasDe,
   listarIncidencias,
   reportarIncidencia,
@@ -28,6 +31,10 @@ const TIPOS = ["FRENOS", "PINCHAZO", "BATERIA", "LUCES", "CADENA", "OTRO"] as co
 const esquemaReporte = z.object({
   tipo: z.enum(TIPOS),
   descripcion: z.unknown().optional(),
+});
+
+const esquemaEstado = z.object({
+  estado: z.enum(["ABIERTA", "EN_REPARACION", "RESUELTA"]),
 });
 
 const esquemaCola = z.object({
@@ -104,6 +111,36 @@ export function incidenciasRouter(db: Database): Router {
         resueltaEn: i.resueltaEn,
       })),
     );
+  });
+
+  // Ciclo de vida (HU-406): solo OPERARIO. Orden: 403 rol -> 404 incidencia -> 422 estado -> 409 transición.
+  router.patch("/incidencias/:id", requireRole("OPERARIO"), (req, res) => {
+    const id = req.params.id as string;
+    const now: Date = req.app.locals.clock.now();
+
+    const actual = incidenciaPorId(db, id);
+    if (!actual) {
+      throw new AppError("INCIDENCIA_NO_ENCONTRADA", "La incidencia no existe");
+    }
+
+    const cuerpo = parse(esquemaEstado, req.body ?? {});
+    const destino = cuerpo.estado as EstadoIncidencia;
+    if (!esTransicionValida(actual.estado, destino)) {
+      throw new AppError("TRANSICION_INVALIDA", "La transición de estado no está permitida");
+    }
+
+    const incidencia = cambiarEstadoIncidencia(db, id, destino, now);
+    res.status(200).json({
+      id: incidencia.id,
+      vehiculoId: incidencia.vehiculoId,
+      usuarioId: incidencia.usuarioId,
+      tipo: incidencia.tipo,
+      gravedad: incidencia.gravedad,
+      descripcion: incidencia.descripcion,
+      estado: incidencia.estado,
+      creadaEn: incidencia.creadaEn,
+      resueltaEn: incidencia.resueltaEn,
+    });
   });
 
   return router;
