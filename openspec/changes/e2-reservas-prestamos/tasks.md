@@ -36,7 +36,7 @@ Todas las funciones reciben `db: Database` primero, son síncronas (better-sqlit
   - `marcarExcedidos(db, now: Date): number`: para cada préstamo `EN_CURSO` con `excedido = 0` y `esExcedido(new Date(inicio), now, false)` pone `excedido = 1`; devuelve el nº de filas cambiadas.
   Cubre HU-203 CA8, CA9, HU-206 CA8.
 - [x] 2.2 Crear `apps/api/src/repo/bloqueos.ts`: `estaBloqueado(db: Database, usuarioId: string, now: Date): boolean` (`true` si `bloqueado_hasta` no es NULL y `Date.parse(bloqueado_hasta) > now.getTime()`; usuario inexistente o NULL -> `false`). Cubre HU-201 CA14.
-- [ ] 2.3 Tests `apps/api/tests/repo/prestamos.test.ts` (BD en memoria con `openDb(":memory:")`, nombres `[HU-203] CA8 ...`, `[HU-206] CA8 ...`, `[HU-201] CA14 ...`) que verifican: `crearReserva` fija `expiraEn = creadaEn + 10 min` y vehículo `RESERVADO`; `crearPrestamo` deja `EN_USO` con `estacion_id` NULL y reserva `CONSUMIDA`; `finalizarPrestamo` aplica minutos, `excedido` y batería; `caducarReservas`/`marcarExcedidos` devuelven conteos y son idempotentes; error en la transacción no deja efectos.
+- [x] 2.3 Tests `apps/api/tests/repo/prestamos.test.ts` (BD en memoria con `openDb(":memory:")`, nombres `[HU-203] CA8 ...`, `[HU-206] CA8 ...`, `[HU-201] CA14 ...`) que verifican: `crearReserva` fija `expiraEn = creadaEn + 10 min` y vehículo `RESERVADO`; `crearPrestamo` deja `EN_USO` con `estacion_id` NULL y reserva `CONSUMIDA`; `finalizarPrestamo` aplica minutos, `excedido` y batería; `caducarReservas`/`marcarExcedidos` devuelven conteos y son idempotentes; error en la transacción no deja efectos.
 
 ## 3. API REST (HU-200 a HU-206)
 
