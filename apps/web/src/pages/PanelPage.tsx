@@ -48,7 +48,7 @@ function esSinAcceso(error: unknown): boolean {
 function MensajeSinAcceso(): JSX.Element {
   return (
     <p role="alert">
-      No tienes acceso a esta pantalla. Solo los gestores y los operarios pueden verla.
+      Acceso no autorizado: no tienes permiso para ver esta pantalla. Solo los gestores y los operarios pueden verla.
     </p>
   );
 }
